@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Reguero</title>
+  <!-- Icono de Reguero. Obra propia del equipo, CC0. Fondo a sangre, sin mascara: iOS redondea las esquinas. -->
+  <defs><linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16293A"/><stop offset="1" stop-color="#0A1219"/></linearGradient></defs>
+  <rect width="1024" height="1024" fill="url(#agua)"/>
+  <circle cx="278.8" cy="390.4" r="156" fill="#ECEFF1"/>
+  <circle cx="449.1" cy="618.6" r="102" fill="#E8337F"/>
+  <circle cx="624.3" cy="713.0" r="72" fill="#E8337F"/>
+  <circle cx="765.4" cy="739.6" r="50" fill="#E8337F"/>
+  <circle cx="867.2" cy="736.3" r="34" fill="#E8337F"/>
+</svg>
