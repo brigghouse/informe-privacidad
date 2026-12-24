@@ -1,0 +1,57 @@
+{
+  "sourceLanguage" : "es",
+  "strings" : {
+    "inicio.vacio.formato %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It reads .%@ files and does not connect to the internet."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee ficheros .%@ y no se conecta a internet."
+          }
+        }
+      }
+    },
+    "inicio.vacio.texto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No reports yet. Soon you will be able to import the App Privacy Report you export from Settings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no hay informes. Pronto podrás importar el Informe de privacidad de las apps que exportas desde Ajustes."
+          }
+        }
+      }
+    },
+    "inicio.vacio.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reguero"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reguero"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
