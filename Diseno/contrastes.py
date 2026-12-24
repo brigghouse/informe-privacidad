@@ -1,20 +1,46 @@
-def lum(h):
-    h=h.lstrip('#');r,g,b=[int(h[i:i+2],16)/255 for i in (0,2,4)]
-    f=lambda c:c/12.92 if c<=0.04045 else ((c+0.055)/1.055)**2.4
-    return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b)
-def cr(a,b):
-    la,lb=lum(a),lum(b)
-    if la<lb: la,lb=lb,la
-    return (la+0.05)/(lb+0.05)
-L=dict(papel='#ECEDE7',hoja='#FAFAF6',hundido='#E1E2DB',tinta='#1A1C22',tinta2='#474B54',tinta3='#5F636C',regla='#C7C9BF',reglaFuerte='#858880',bermellon='#B3301B',azul='#23406B',seleccion='#D6DCE3')
-D=dict(papel='#14161B',hoja='#1D2027',hundido='#0E1014',tinta='#ECEBE4',tinta2='#B7B9BF',tinta3='#989BA3',regla='#343842',reglaFuerte='#6F7382',bermellon='#FF8266',azul='#A3BDEB',seleccion='#2A3447')
-for n,P in (('CLARO',L),('OSCURO',D)):
-    print(n)
-    for fg in ('tinta','tinta2','tinta3','bermellon','azul'):
-        print(' ',fg,P[fg],' '.join(f"{bg}:{cr(P[fg],P[bg]):.2f}" for bg in ('papel','hoja','hundido','seleccion')))
-    for fg in ('regla','reglaFuerte'):
-        print(' ',fg,P[fg],' '.join(f"{bg}:{cr(P[fg],P[bg]):.2f}" for bg in ('papel','hoja')))
-    for fg,bg in (('papel','tinta'),('hoja','tinta'),('hoja','bermellon'),('papel','bermellon'),('hoja','azul'),('papel','azul')):
-        print('  inv',fg,'sobre',bg,f"{cr(P[fg],P[bg]):.2f}")
-# icon
-print('icono papel/bermellon', cr('#F4F2EA','#B3301B'), cr('#F4F2EA','#C4321C'))
+#!/usr/bin/env python3
+"""Razones de contraste WCAG 2 de la paleta de Reguero (DISENO.md, sección 5)."""
+
+def _lin(c):
+    c /= 255
+    return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+
+def luminancia(h):
+    h = h.lstrip('#')
+    r, g, b = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return 0.2126 * _lin(r) + 0.7152 * _lin(g) + 0.0722 * _lin(b)
+
+def contraste(a, b):
+    x, y = sorted((luminancia(a), luminancia(b)), reverse=True)
+    return (x + 0.05) / (y + 0.05)
+
+PALETA = {
+    'claro': dict(fondo='#ECEFF1', superficie='#FAFBFC', hundido='#DFE5E9', linea='#8A98A3',
+                  lineaSuave='#CBD3D9', tinta='#0F1B25', tinta2='#3D4C58', tinta3='#566572',
+                  tinte='#B4105A', tinteRelleno='#C4166A', sobreTinte='#FFFFFF', tinteMarca='#C4166A',
+                  tinteVelo='#F6DCE8', agua='#1C6FA8', aguaMarca='#1C6FA8', aguaVelo='#D9E6EE',
+                  oxido='#9C3410', oxidoVelo='#F6E1D8'),
+    'oscuro': dict(fondo='#0A1117', superficie='#121C25', hundido='#060B0F', linea='#6B7B88',
+                   lineaSuave='#283642', tinta='#E9EEF2', tinta2='#AEBBC6', tinta3='#8C9AA6',
+                   tinte='#FF7AB0', tinteRelleno='#C4166A', sobreTinte='#FFFFFF', tinteMarca='#E8508F',
+                   tinteVelo='#3A1227', agua='#8AC0E8', aguaMarca='#5AA6DA', aguaVelo='#16303F',
+                   oxido='#FF9A70', oxidoVelo='#3A1C10'),
+}
+PARES = [('tinta', 'fondo'), ('tinta', 'superficie'), ('tinta', 'hundido'),
+         ('tinta2', 'fondo'), ('tinta2', 'superficie'), ('tinta2', 'hundido'),
+         ('tinta3', 'fondo'), ('tinta3', 'superficie'), ('tinta3', 'hundido'),
+         ('tinte', 'fondo'), ('tinte', 'superficie'), ('tinte', 'tinteVelo'), ('tinta', 'tinteVelo'),
+         ('sobreTinte', 'tinteRelleno'), ('tinteRelleno', 'fondo'),
+         ('agua', 'fondo'), ('agua', 'superficie'), ('agua', 'aguaVelo'), ('tinta', 'aguaVelo'),
+         ('oxido', 'fondo'), ('oxido', 'superficie'), ('oxido', 'oxidoVelo'), ('tinta', 'oxidoVelo'),
+         ('tinteMarca', 'superficie'), ('tinteMarca', 'fondo'),
+         ('aguaMarca', 'superficie'), ('aguaMarca', 'fondo'),
+         ('linea', 'fondo'), ('linea', 'superficie'), ('lineaSuave', 'superficie'), ('fondo', 'tinta')]
+
+if __name__ == '__main__':
+    for modo, p in PALETA.items():
+        print(f'## {modo}')
+        for a, b in PARES:
+            r = contraste(p[a], p[b])
+            nivel = 'AAA' if r >= 7 else 'AA' if r >= 4.5 else '3:1' if r >= 3 else 'decorativo'
+            print(f'{a} {p[a]} sobre {b} {p[b]}: {r:.2f} {nivel}')
