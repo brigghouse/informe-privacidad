@@ -46,17 +46,17 @@ public struct AlmacenFicheros: Sendable {
     /// omite.
     public func listar() -> [ResumenInforme] {
         let enDisco = Set(idsEnDisco())
-        var indice = leerIndice() ?? []
+        let guardado = leerIndice()
+        if guardado == nil && enDisco.isEmpty { return [] }
+        var indice = guardado ?? []
         indice.removeAll { !enDisco.contains($0.id) }
         var vistos = Set<UUID>()
         indice.removeAll { !vistos.insert($0.id).inserted }
         let faltan = enDisco.subtracting(vistos)
-        if !faltan.isEmpty || leerIndice()?.count != indice.count {
-            for id in faltan {
-                if let informe = try? cargar(id) { indice.append(informe.resumen) }
-            }
-            try? escribirIndice(indice)
+        for id in faltan {
+            if let informe = try? cargar(id) { indice.append(informe.resumen) }
         }
+        if guardado != indice { try? escribirIndice(indice) }
         return indice.sorted { ($1.importado, $0.id.uuidString) < ($0.importado, $1.id.uuidString) }
     }
 

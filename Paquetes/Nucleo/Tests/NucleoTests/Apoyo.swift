@@ -67,21 +67,16 @@ enum Apoyo {
                                    calendario: calendario)
     }
 
-    /// Memoria residente del proceso, en bytes.
+    /// Memoria del proceso, en bytes. En Linux, la residente actual; en Apple, el máximo
+    /// alcanzado (lo que da `getrusage` sin tocar variables globales de Mach).
     static func memoriaResidente() -> Int {
-        #if canImport(Darwin)
-        var info = mach_task_basic_info()
-        var cuenta = mach_msg_type_number_t(MemoryLayout<mach_task_basic_info>.size / MemoryLayout<natural_t>.size)
-        let resultado = withUnsafeMutablePointer(to: &info) {
-            $0.withMemoryRebound(to: integer_t.self, capacity: Int(cuenta)) {
-                task_info(mach_task_self_, task_flavor_t(MACH_TASK_BASIC_INFO), $0, &cuenta)
-            }
-        }
-        return resultado == KERN_SUCCESS ? Int(info.resident_size) : 0
-        #else
+        #if os(Linux)
         guard let texto = try? String(contentsOfFile: "/proc/self/statm", encoding: .utf8) else { return 0 }
         let campos = texto.split(separator: " ")
         return campos.count > 1 ? (Int(campos[1]) ?? 0) * 4096 : 0
+        #else
+        var uso = rusage()
+        return getrusage(RUSAGE_SELF, &uso) == 0 ? Int(uso.ru_maxrss) : 0
         #endif
     }
 }

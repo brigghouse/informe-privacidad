@@ -82,22 +82,34 @@ public struct LectorNDJSON: Sendable {
         progreso?(ProgresoLectura(bytesLeidos: 0, bytesTotales: total))
         while true {
             if cancelado() { throw ErrorLectura.cancelado }
-            let bloque: Data
-            do {
-                bloque = try fichero.read(upToCount: LectorNDJSON.tamanoBloque) ?? Data()
-            } catch {
-                throw ErrorLectura.sinPermiso
+            // En Apple, `FileHandle` devuelve datos autoliberados: sin esto se acumularían.
+            let cuantos: Int = try enPiscina {
+                let bloque: Data
+                do {
+                    bloque = try fichero.read(upToCount: LectorNDJSON.tamanoBloque) ?? Data()
+                } catch {
+                    throw ErrorLectura.sinPermiso
+                }
+                bloque.withUnsafeBytes { acumulador.anadir(bloque: $0) }
+                return bloque.count
             }
-            if bloque.isEmpty { break }
-            leidos += Int64(bloque.count)
+            if cuantos == 0 { break }
+            leidos += Int64(cuantos)
             guard leidos <= limiteBytes else {
                 throw ErrorLectura.demasiadoGrande(bytes: leidos, limite: limiteBytes)
             }
-            bloque.withUnsafeBytes { acumulador.anadir(bloque: $0) }
             progreso?(ProgresoLectura(bytesLeidos: leidos, bytesTotales: max(total, leidos)))
         }
         return try acumulador.terminar()
     }
+}
+
+private func enPiscina<T>(_ cuerpo: () throws -> T) rethrows -> T {
+    #if canImport(ObjectiveC)
+    return try autoreleasepool(invoking: cuerpo)
+    #else
+    return try cuerpo()
+    #endif
 }
 
 /// Parte los bloques en líneas y convierte cada línea en un registro.
@@ -109,23 +121,23 @@ struct Acumulador {
     private var sinIdentificador = 0
 
     mutating func anadir(bloque: UnsafeRawBufferPointer) {
-        var inicio = 0
+        guard let base = bloque.baseAddress else { return }
         let n = bloque.count
-        var i = 0
-        while i < n {
-            if bloque[i] == 10 {
-                let trozo = UnsafeRawBufferPointer(rebasing: bloque[inicio..<i])
-                if resto.isEmpty {
-                    linea(trozo)
-                } else {
-                    resto.append(contentsOf: trozo)
-                    let completa = resto
-                    resto.removeAll(keepingCapacity: true)
-                    completa.withUnsafeBytes { linea($0) }
-                }
-                inicio = i + 1
+        var inicio = 0
+        while inicio < n {
+            // `memchr` busca el salto de línea mucho más deprisa que un bucle byte a byte.
+            guard let salto = memchr(base + inicio, 10, n - inicio) else { break }
+            let fin = base.distance(to: UnsafeRawPointer(salto))
+            let trozo = UnsafeRawBufferPointer(rebasing: bloque[inicio..<fin])
+            if resto.isEmpty {
+                linea(trozo)
+            } else {
+                resto.append(contentsOf: trozo)
+                let completa = resto
+                resto.removeAll(keepingCapacity: true)
+                completa.withUnsafeBytes { linea($0) }
             }
-            i += 1
+            inicio = fin + 1
         }
         if inicio < n {
             resto.append(contentsOf: UnsafeRawBufferPointer(rebasing: bloque[inicio..<n]))
@@ -156,17 +168,13 @@ struct Acumulador {
         guard desde < hasta else { return }
         resultado.lineasTotales += 1
 
-        guard cruda[desde] == 123, let base = cruda.baseAddress else {  // «{»
+        guard cruda[desde] == 123,   // «{»
+              let objeto = ValorJSON.analizar(UnsafeRawBufferPointer(rebasing: cruda[desde..<hasta]))?.objeto
+        else {
             resultado.lineasIlegibles += 1
             return
         }
-        let datos = Data(bytesNoCopy: UnsafeMutableRawPointer(mutating: base + desde),
-                         count: hasta - desde, deallocator: .none)
-        guard let objeto = (try? JSONSerialization.jsonObject(with: datos)) as? [String: Any] else {
-            resultado.lineasIlegibles += 1
-            return
-        }
-        switch objeto["type"] as? String {
+        switch objeto["type"]?.texto {
         case "access":
             if let registro = acceso(objeto) {
                 resultado.accesos.append(registro)
@@ -188,40 +196,39 @@ struct Acumulador {
 
     private static func esBlanco(_ c: UInt8) -> Bool { c == 32 || c == 13 || c == 9 }
 
-    private static func fecha(_ objeto: [String: Any], _ claves: String...) -> Date? {
+    private static func fecha(_ objeto: [String: ValorJSON], _ claves: String...) -> Date? {
         for clave in claves {
-            if let texto = objeto[clave] as? String, let fecha = FechaISO.interpretar(texto) {
+            if let texto = objeto[clave]?.texto, let fecha = FechaISO.interpretar(texto) {
                 return fecha
             }
         }
         return nil
     }
 
-    private mutating func acceso(_ o: [String: Any]) -> RegistroAcceso? {
-        let accesor = o["accessor"] as? [String: Any]
-        guard let app = (accesor?["identifier"] as? String) ?? (o["bundleID"] as? String),
+    private mutating func acceso(_ o: [String: ValorJSON]) -> RegistroAcceso? {
+        guard let app = o["accessor"]?.objeto?["identifier"]?.texto ?? o["bundleID"]?.texto,
               !app.isEmpty,
-              let categoria = o["category"] as? String,
+              let categoria = o["category"]?.texto,
               let fecha = Acumulador.fecha(o, "timeStamp", "timestamp")
         else { return nil }
 
         let clase: ClaseAcceso
-        switch o["kind"] as? String {
+        switch o["kind"]?.texto {
         case "intervalBegin": clase = .inicio
         case "intervalEnd": clase = .fin
         default: clase = .instante      // «event» de las betas y cualquier valor desconocido
         }
         let id: String
-        if let propio = o["identifier"] as? String, !propio.isEmpty {
+        if let propio = o["identifier"]?.texto, !propio.isEmpty {
             id = propio
         } else {
             sinIdentificador += 1
             id = "sin-identificador-\(sinIdentificador)"
         }
-        let emisor = ((o["broadcaster"] as? [String: Any])?["identifier"] as? String)
         return RegistroAcceso(app: app, categoria: Categoria(crudo: categoria), idIntervalo: id,
-                              clase: clase, fecha: fecha, emisor: emisor,
-                              fueraDeProceso: o["outOfProcess"] as? Bool)
+                              clase: clase, fecha: fecha,
+                              emisor: o["broadcaster"]?.objeto?["identifier"]?.texto,
+                              fueraDeProceso: o["outOfProcess"]?.booleano)
     }
 
     private static let clavesDeRed: Set<String> = [
@@ -229,45 +236,29 @@ struct Acumulador {
         "timestamp", "hits", "initiatedType", "domainType"
     ]
 
-    private static func red(_ o: [String: Any]) -> RegistroRed? {
-        guard let app = o["bundleID"] as? String, !app.isEmpty,
-              let dominio = o["domain"] as? String, !dominio.isEmpty
+    private static func red(_ o: [String: ValorJSON]) -> RegistroRed? {
+        guard let app = o["bundleID"]?.texto, !app.isEmpty,
+              let dominio = o["domain"]?.texto, !dominio.isEmpty
         else { return nil }
         let ultima = fecha(o, "timeStamp", "timestamp")
         let primera = fecha(o, "firstTimeStamp", "firstTimestamp")
         guard let unaFecha = ultima ?? primera else { return nil }
 
         var extras: [String: String] = [:]
-        for (clave, valor) in o where !clavesDeRed.contains(clave) {
-            extras[clave] = texto(valor)
+        if o.count > 10 || o.keys.contains(where: { !clavesDeRed.contains($0) }) {
+            for (clave, valor) in o where !clavesDeRed.contains(clave) {
+                extras[clave] = valor.descripcion
+            }
         }
         return RegistroRed(
             app: app, dominio: dominio,
-            dueno: o["domainOwner"] as? String ?? "",
-            contexto: o["context"] as? String ?? "",
+            dueno: o["domainOwner"]?.texto ?? "",
+            contexto: o["context"]?.texto ?? "",
             primera: min(primera ?? unaFecha, ultima ?? unaFecha),
             ultima: max(primera ?? unaFecha, ultima ?? unaFecha),
-            veces: max(0, entero(o["hits"]) ?? 1),
-            iniciadaPor: Iniciador(crudo: o["initiatedType"] as? String ?? ""),
-            tipoApple: entero(o["domainType"]),
+            veces: max(0, o["hits"]?.entero ?? 1),
+            iniciadaPor: Iniciador(crudo: o["initiatedType"]?.texto ?? ""),
+            tipoApple: o["domainType"]?.entero,
             extras: extras)
-    }
-
-    private static func entero(_ valor: Any?) -> Int? {
-        if let texto = valor as? String { return Int(texto) }
-        if let numero = valor as? NSNumber { return numero.intValue }
-        return nil
-    }
-
-    private static func texto(_ valor: Any) -> String {
-        if let texto = valor as? String { return texto }
-        if let numero = valor as? NSNumber { return numero.stringValue }
-        if valor is NSNull { return "null" }
-        if JSONSerialization.isValidJSONObject(valor),
-           let datos = try? JSONSerialization.data(withJSONObject: valor, options: [.sortedKeys]),
-           let texto = String(data: datos, encoding: .utf8) {
-            return texto
-        }
-        return String(describing: valor)
     }
 }

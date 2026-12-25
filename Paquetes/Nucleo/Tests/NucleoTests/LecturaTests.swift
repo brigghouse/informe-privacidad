@@ -252,3 +252,57 @@ final class Caja<T>: @unchecked Sendable {
     var valor: T { cerrojo.withLock { guardado } }
     func cambiar(_ cambio: (inout T) -> Void) { cerrojo.withLock { cambio(&guardado) } }
 }
+
+final class ValorJSONTests: XCTestCase {
+    private func analizar(_ texto: String) -> ValorJSON? {
+        Array(texto.utf8).withUnsafeBytes { ValorJSON.analizar($0) }
+    }
+
+    func testValores() {
+        XCTAssertEqual(analizar(#"{"a":"b","n":12,"f":-1.5e2,"v":true,"x":false,"z":null,"l":[1,[2]],"o":{}}"#),
+                       .objeto(["a": .texto("b"), "n": .numero(12), "f": .numero(-150), "v": .booleano(true),
+                                "x": .booleano(false), "z": .nulo, "l": .lista([.numero(1), .lista([.numero(2)])]),
+                                "o": .objeto([:])]))
+        XCTAssertEqual(analizar(" [ ] "), .lista([]))
+        XCTAssertEqual(analizar(#"{ "a" : 1 , "b" : [ 1 , 2 ] }"#), .objeto(["a": .numero(1), "b": .lista([.numero(1), .numero(2)])]))
+    }
+
+    func testCadenasConEscapes() {
+        XCTAssertEqual(analizar(#""a\"b\\c\/d\n\t\u00e9\u00F1""#), .texto("a\"b\\c/d\n\té\u{F1}"))
+        XCTAssertEqual(analizar(#""\ud83d\ude00""#), .texto("😀"), "par subrogado")
+        XCTAssertEqual(analizar(#""\ud83d""#), .texto("\u{FFFD}"), "subrogado suelto")
+        XCTAssertEqual(analizar("\"cámara ñ 日本\""), .texto("cámara ñ 日本"))
+    }
+
+    func testRechazaLoQueNoEsJSON() {
+        for malo in ["", "{", "{\"a\":}", "{\"a\":1,}", "[1,]", "{\"a\" 1}", "{'a':1}", "tru", "nul", "01x",
+                     "{\"a\":1} sobra", "\"sin cerrar", "\"mal \\q escape\"", "\"\\u12\"", "{\"a\":\"\u{01}\"}", "--1", "+1"] {
+            XCTAssertNil(analizar(malo), malo)
+        }
+        XCTAssertNil(analizar(String(repeating: "[", count: 100) + String(repeating: "]", count: 100)),
+                     "profundidad acotada: no desborda la pila")
+    }
+
+    func testEnterosYDescripcion() {
+        XCTAssertEqual(ValorJSON.numero(7).entero, 7)
+        XCTAssertEqual(ValorJSON.texto("7").entero, 7)
+        XCTAssertNil(ValorJSON.texto("siete").entero)
+        XCTAssertNil(ValorJSON.numero(.infinity).entero)
+        XCTAssertNil(ValorJSON.booleano(true).entero)
+        XCTAssertEqual(ValorJSON.texto("tal cual").descripcion, "tal cual")
+        XCTAssertEqual(ValorJSON.numero(3).descripcion, "3")
+        XCTAssertEqual(ValorJSON.numero(1.5).descripcion, "1.5")
+        XCTAssertEqual(ValorJSON.booleano(true).descripcion, "true")
+        XCTAssertEqual(ValorJSON.objeto(["b": .lista([.nulo, .texto("x\"y")]), "a": .numero(1)]).descripcion,
+                       #"{"a":1,"b":[null,"x\"y"]}"#)
+    }
+
+    func testBOMYCRLFSinDependerDeGit() throws {
+        let texto = "\u{FEFF}" + #"{"type":"networkActivity","bundleID":"a.b","domain":"x.test","timeStamp":"2026-11-02T10:00:00Z"}"#
+            + "\r\n\r\n" + #"{"type":"networkActivity","bundleID":"a.b","domain":"y.test","timeStamp":"2026-11-02T10:00:00Z"}"# + "\r\n"
+        let r = try LectorNDJSON().leer(datos: Data(texto.utf8))
+        XCTAssertEqual(r.red.map(\.dominio), ["x.test", "y.test"])
+        XCTAssertEqual(r.lineasTotales, 2)
+        XCTAssertEqual(r.lineasIlegibles, 0)
+    }
+}
