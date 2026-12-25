@@ -93,6 +93,7 @@ final class MotorNucleoTests: XCTestCase {
         XCTAssertEqual(dias.last, Formato.inicioDelDia(hoy))
     }
 
+    @MainActor
     func testLaFranjaCondensaMilesDeSesionesSinPerderDias() {
         let tramos = (0..<5_000).map { i in
             FranjaSesiones.Tramo(
