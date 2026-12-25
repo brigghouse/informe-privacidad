@@ -1,0 +1,11 @@
+{
+  "nombre": "otra cosa",
+  "lista": [
+    1,
+    2,
+    3
+  ],
+  "anidado": {
+    "a": true
+  }
+}

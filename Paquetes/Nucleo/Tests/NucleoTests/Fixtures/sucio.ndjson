@@ -1,0 +1,11 @@
+﻿{"accessor":{"identifier":"com.example.app","identifierType":"bundleID"},"category":"camera","identifier":"A1","kind":"intervalBegin","timeStamp":"2026-11-02T10:00:00.000+01:00","type":"access"}
+{"accessor":{"identifier":"com.example.app","identifierType":"bundleID"},"category":"camera","identifier":"A1","kind":"intervalEnd","timeStamp":"2026-11-02T10:05:00.000+01:00","type":"access"}
+
+{"type":"access","accessor":{"identifier":"com.example.app"},"categ
+{"type":"futuro","dato":1}
+{"accessor":{"identifier":"com.example.app","identifierType":"bundleID"},"category":"bluetooth","identifier":"A2","kind":"intervalBegin","timeStamp":"2026-11-02T11:00:00+01:00","type":"access"}
+{"accessor":{"identifier":"com.example.app","identifierType":"bundleID"},"category":"camera","identifier":"A3","kind":"intervalEnd","timeStamp":"2026-11-02T12:00:00Z","type":"access"}
+   
+{"domain":"Tracker.Example.COM.","firstTimeStamp":"2021-06-06T16:15:59Z","context":"","timeStamp":"2021-06-06T16:17:10Z","domainType":1,"initiatedType":"AppInitiated","hits":3,"type":"networkActivity","domainOwner":"","bundleID":"com.example.app","contextVerificationType":3,"domainClassification":2,"claveNueva":{"a":1}}
+esto no es JSON
+{"accessor":{"identifier":"com.example.app","identifierType":"bundleID"},"category":"camera","identifier":"A4","kind":"intervalBegin","timeStamp":"no-es-una-fecha","type":"access"}

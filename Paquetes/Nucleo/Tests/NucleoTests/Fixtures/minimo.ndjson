@@ -1,0 +1,3 @@
+{"accessor":{"identifier":"com.example.calendar","identifierType":"bundleID"},"category":"contacts","identifier":"6FD9A6E9-B3F0-4A0A-9B62-6E0A1D2C3B4F","kind":"intervalBegin","timeStamp":"2021-08-06T15:46:13.532-07:00","type":"access"}
+{"accessor":{"identifier":"com.example.calendar","identifierType":"bundleID"},"category":"contacts","identifier":"6FD9A6E9-B3F0-4A0A-9B62-6E0A1D2C3B4F","kind":"intervalEnd","timeStamp":"2021-08-06T15:46:14.031-07:00","type":"access"}
+{"domain":"example.com","firstTimeStamp":"2021-06-06T16:15:59Z","context":"","timeStamp":"2021-06-06T16:17:10Z","domainType":2,"initiatedType":"AppInitiated","hits":3,"type":"networkActivity","domainOwner":"","bundleID":"com.example.calendar"}

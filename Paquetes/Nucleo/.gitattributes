@@ -1,0 +1,4 @@
+# Este fichero de prueba lleva BOM y finales CRLF a propósito: git no debe tocarlos.
+Tests/NucleoTests/Fixtures/sucio.ndjson -text
+# La Public Suffix List se empaqueta sin modificar.
+Sources/Nucleo/Recursos/sufijos.txt -text

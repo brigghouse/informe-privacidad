@@ -1,0 +1,4 @@
+{"_marker":"<metadata>","exportTimestamp":"2021-07-01T10:00:00.000+02:00"}
+{"accessor":{"identifier":"com.example.app","identifierType":"bundleID"},"category":"photos","identifier":"B1","kind":"event","timestamp":"2021-07-01T09:30:00.250+02:00","type":"access","outOfProcess":true}
+{"accessor":{"identifier":"com.example.app","identifierType":"bundleID"},"category":"location","identifier":"B2","kind":"event","timestamp":"2021-07-01T09:31:00+0200","type":"access","outOfProcess":false}
+{"domain":"example.com","context":"","domainType":2,"initiatedType":"AppInitiated","hits":3,"type":"networkActivity","domainOwner":"","bundleID":"com.example.app","timestamp":"2021-07-01T07:00:00Z"}

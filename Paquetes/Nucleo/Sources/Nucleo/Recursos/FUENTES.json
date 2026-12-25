@@ -1,0 +1,60 @@
+{
+  "versionListas": "2026-12-25",
+  "fuentes": [
+    {
+      "id": "apple",
+      "nombre": "Marca de Apple en el propio informe (domainType = 1)",
+      "url": "https://developer.apple.com/documentation/network/inspecting-app-activity-data",
+      "licencia": "No aplica",
+      "urlLicencia": "",
+      "fecha": "",
+      "sha256": null,
+      "entradas": 0,
+      "atribucion": "El dato viene en el fichero que exporta iOS; Reguero solo lo muestra."
+    },
+    {
+      "id": "easyprivacy",
+      "nombre": "EasyPrivacy",
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "fecha": "2026-12-25",
+      "sha256": "8115fb82608508fcf1ce9285566d1e4bc91b04ee9f85896e2a4f5b17b8c2b4e9",
+      "entradas": 47536,
+      "atribucion": "The EasyList authors (https://easylist.to/). Modificado: solo reglas de dominio puro, reducidas al nombre del dominio."
+    },
+    {
+      "id": "easylist",
+      "nombre": "EasyList (servidores de anuncios)",
+      "url": "https://raw.githubusercontent.com/easylist/easylist/master/easylist/easylist_adservers.txt",
+      "licencia": "CC BY-SA 3.0",
+      "urlLicencia": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "fecha": "2026-12-25",
+      "sha256": "cec79f8eb4a177000bf5a792b13f8350d4035443df69b5cebbcdc95858193d15",
+      "entradas": 50387,
+      "atribucion": "The EasyList authors (https://easylist.to/). Modificado: solo reglas de dominio puro, reducidas al nombre del dominio."
+    },
+    {
+      "id": "psl",
+      "nombre": "Public Suffix List",
+      "url": "https://publicsuffix.org/list/public_suffix_list.dat",
+      "licencia": "MPL-2.0",
+      "urlLicencia": "https://mozilla.org/MPL/2.0/",
+      "fecha": "2026-12-25",
+      "sha256": "1e517643606d13f3eff2f0b10e76e2617a257784f0737cd1e75e11134b6b52c7",
+      "entradas": 10637,
+      "atribucion": "Public Suffix List, de Mozilla y colaboradores (https://publicsuffix.org/). Fichero sin modificar."
+    },
+    {
+      "id": "catalogo",
+      "nombre": "Catálogo propio de Reguero",
+      "url": "https://github.com/brigghouse/informe-privacidad",
+      "licencia": "CC0-1.0",
+      "urlLicencia": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "fecha": "2026-12-25",
+      "sha256": null,
+      "entradas": 215,
+      "atribucion": "Escrito por el equipo de Reguero a partir de la documentación pública de cada servicio."
+    }
+  ]
+}

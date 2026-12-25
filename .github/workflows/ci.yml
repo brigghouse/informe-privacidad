@@ -18,6 +18,32 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # La lógica se valida en Linux: hay 20 runners sin cola y tarda 2 o 3 minutos. El Mac queda
+  # para compilar la app y pasar las pruebas de interfaz.
+  nucleo-linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Versiones
+        run: |
+          swift --version
+          node --version
+
+      - name: Pruebas del paquete Nucleo
+        run: swift test --package-path Paquetes/Nucleo
+
+      - name: Prueba del conversor de listas
+        run: node --test Paquetes/Nucleo/Herramientas/generar-listas.test.mjs
+
+      - name: El ejemplo y los ficheros de prueba se regeneran sin cambios
+        run: |
+          node Paquetes/Nucleo/Herramientas/generar-ejemplo.mjs
+          git diff --exit-code -- Paquetes/Nucleo
+
   pruebas:
     runs-on: macos-26
     timeout-minutes: 40
