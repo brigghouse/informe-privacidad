@@ -99,9 +99,13 @@ public enum Exportador {
         l.append("")
         l.append("- " + t("Apps", "Apps") + ": \(a.totales.apps)")
         l.append("- " + t("Accesos a sensores y datos", "Sensor and data accesses") + ": \(a.totales.accesos)")
-        l.append("- " + t("Dominios contactados", "Domains contacted") + ": \(a.totales.dominios)")
+        // Las mismas cifras que enseña la app (agrupadas por dominio registrable) y, entre
+        // paréntesis, los nombres de host que hay detrás.
+        l.append("- " + t("Dominios contactados", "Domains contacted") + ": \(a.totales.registrables) ("
+                 + t("\(a.totales.dominios) nombres de host", "\(a.totales.dominios) host names") + ")")
         l.append("- " + t("Dominios con alguna señal de rastreo", "Domains with a tracking signal")
-                 + ": \(a.totales.dominiosRastreo)")
+                 + ": \(a.totales.registrablesRastreo) ("
+                 + t("\(a.totales.dominiosRastreo) nombres de host", "\(a.totales.dominiosRastreo) host names") + ")")
         l.append("")
 
         let conRastreo = a.apps.filter { $0.dominiosRastreo > 0 }.prefix(5)

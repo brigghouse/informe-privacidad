@@ -1,12 +1,29 @@
 import Foundation
 
-/// Las cuatro cifras del resumen.
+/// Las cifras del resumen.
 public struct Totales: Sendable, Equatable, Hashable {
     public let apps: Int
     /// Accesos a sensores y datos, contados como sesiones (un par inicio–fin cuenta una vez).
     public let accesos: Int
+    /// Nombres de host distintos (`a.ejemplo.com` y `b.ejemplo.com` son dos).
     public let dominios: Int
+    /// Nombres de host con alguna señal de rastreo.
     public let dominiosRastreo: Int
+    /// Dominios registrables distintos (`a.ejemplo.com` y `b.ejemplo.com` son uno): lo que la
+    /// interfaz enseña cuando agrupa.
+    public let registrables: Int
+    /// Dominios registrables con algún nombre de host con señal de rastreo.
+    public let registrablesRastreo: Int
+
+    public init(apps: Int, accesos: Int, dominios: Int, dominiosRastreo: Int,
+                registrables: Int, registrablesRastreo: Int) {
+        self.apps = apps
+        self.accesos = accesos
+        self.dominios = dominios
+        self.dominiosRastreo = dominiosRastreo
+        self.registrables = registrables
+        self.registrablesRastreo = registrablesRastreo
+    }
 }
 
 /// Cuánto habló una app con un dominio.
@@ -365,8 +382,14 @@ public enum Analizador {
         }
         .sorted { ($1.veces, $0.contexto) < ($0.veces, $1.contexto) }
 
+        var rastreoPorRegistrable: [String: Bool] = [:]
+        for d in dominios {
+            rastreoPorRegistrable[d.registrable] = (rastreoPorRegistrable[d.registrable] ?? false) || d.esRastreo
+        }
         let totales = Totales(apps: apps.count, accesos: sesiones.count, dominios: dominios.count,
-                              dominiosRastreo: dominios.filter(\.esRastreo).count)
+                              dominiosRastreo: dominios.filter(\.esRastreo).count,
+                              registrables: rastreoPorRegistrable.count,
+                              registrablesRastreo: rastreoPorRegistrable.values.filter { $0 }.count)
         return Analisis(informe: informe, totales: totales, apps: apps, dominios: dominios,
                         sesiones: sesiones, categorias: categorias, matrizSensores: celdas,
                         dias: dias, webs: actividadWeb,

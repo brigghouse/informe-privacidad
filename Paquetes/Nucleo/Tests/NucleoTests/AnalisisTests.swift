@@ -18,7 +18,10 @@ final class AnalisisDelEjemploTests: XCTestCase {
         XCTAssertEqual(a.informe.lectura.registrosNoReconocidos, 0)
         // 14 apps; 300 sesiones normales + la de 45 min + la de madrugada; 66 dominios distintos.
         // Rastreo: los 19 dominios de terceros que no son infraestructura, mapas, pagos ni Apple.
-        XCTAssertEqual(a.totales, Totales(apps: 14, accesos: 302, dominios: 66, dominiosRastreo: 19))
+        XCTAssertEqual(a.totales, Totales(apps: 14, accesos: 302, dominios: 66, dominiosRastreo: 19,
+                                          registrables: 27, registrablesRastreo: 17))
+        XCTAssertEqual(a.grupos().count, 27, "los totales agrupados coinciden con grupos()")
+        XCTAssertEqual(a.grupos().filter(\.esRastreo).count, 17)
         XCTAssertEqual(a.dominios.reduce(0) { $0 + $1.vecesTotales }, 18_916, "suma de hits del fichero")
         XCTAssertEqual(a.dominios.reduce(0) { $0 + $1.porApp.count }, 88, "pares app–dominio")
         XCTAssertEqual(a.dias.count, 7)
@@ -223,7 +226,7 @@ final class HallazgosTests: XCTestCase {
 
     func testInformeSinNada() {
         let a = Apoyo.analisis()
-        XCTAssertEqual(a.totales, Totales(apps: 0, accesos: 0, dominios: 0, dominiosRastreo: 0))
+        XCTAssertEqual(a.totales, Totales(apps: 0, accesos: 0, dominios: 0, dominiosRastreo: 0, registrables: 0, registrablesRastreo: 0))
         XCTAssertEqual(a.hallazgos, [])
         XCTAssertEqual(a.dias.count, 1)
         XCTAssertEqual(a.vecesMaximasPorRegistrable, 0)
@@ -236,6 +239,7 @@ final class HallazgosTests: XCTestCase {
             Apoyo.red("otra", "sdk.analitica.test", veces: 1),
             Apoyo.red("app", "", veces: 9)
         ])
+        XCTAssertEqual(a.totales.registrables, 1)
         XCTAssertEqual(a.totales.dominios, 1, "mayúsculas y punto final son el mismo dominio; el vacío se ignora")
         let d = a.dominios[0]
         XCTAssertEqual(d.dominio, "sdk.analitica.test")
