@@ -63,6 +63,19 @@ struct AjustesVista: View {
                 Enlace(titulo: L("ajustes.borrar"), id: "ajustes.borrar", color: .oxido) {
                     confirmando = true
                 }
+                // Anclado al botón: en iOS 26 sale como globo desde la vista que lo lleva.
+                .confirmationDialog(L("ajustes.borrar"), isPresented: $confirmando, titleVisibility: .visible) {
+                    Button(L("ajustes.borrar.confirmar"), role: .destructive) {
+                        Task {
+                            await almacen.borrarTodo()
+                            cerrar()
+                        }
+                    }
+                    .accessibilityIdentifier("ajustes.borrar.confirmar")
+                    Button(L("comun.cancelar"), role: .cancel) {}
+                } message: {
+                    Text(Ln("ajustes.borrar.texto", almacen.indice.count))
+                }
                 .padding(.top, 16)
                 Text(version)
                     .tipo(.pie)
@@ -92,18 +105,6 @@ struct AjustesVista: View {
                         cerrar()
                     }
                 }
-            }
-            .confirmationDialog(L("ajustes.borrar"), isPresented: $confirmando, titleVisibility: .visible) {
-                Button(L("ajustes.borrar.confirmar"), role: .destructive) {
-                    Task {
-                        await almacen.borrarTodo()
-                        cerrar()
-                    }
-                }
-                .accessibilityIdentifier("ajustes.borrar.confirmar")
-                Button(L("comun.cancelar"), role: .cancel) {}
-            } message: {
-                Text(Ln("ajustes.borrar.texto", almacen.indice.count))
             }
         }
         .accessibilityElement(children: .contain)

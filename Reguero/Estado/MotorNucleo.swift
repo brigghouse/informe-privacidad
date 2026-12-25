@@ -14,7 +14,25 @@ actor MotorNucleo: MotorInformes {
 
     /// El motor de la app: informes en `Application Support/Informes`.
     static func porDefecto() throws -> MotorNucleo {
-        MotorNucleo(almacen: try AlmacenFicheros.porDefecto())
+        let motor = MotorNucleo(almacen: try AlmacenFicheros.porDefecto())
+        borrarTemporales()
+        return motor
+    }
+
+    private static var carpetaDeExportacion: URL {
+        FileManager.default.temporaryDirectory.appendingPathComponent("Exportacion", isDirectory: true)
+    }
+
+    /// Las exportaciones y las copias de una importación interrumpida llevan los mismos dominios
+    /// que los informes: no se dejan en la carpeta temporal.
+    private static func borrarTemporales() {
+        let gestor = FileManager.default
+        try? gestor.removeItem(at: carpetaDeExportacion)
+        let sueltos = (try? gestor.contentsOfDirectory(at: gestor.temporaryDirectory, includingPropertiesForKeys: nil)) ?? []
+        for fichero in sueltos where fichero.pathExtension == "ndjson"
+            && UUID(uuidString: fichero.deletingPathExtension().lastPathComponent) != nil {
+            try? gestor.removeItem(at: fichero)
+        }
     }
 
     // MARK: Protocolo
@@ -46,6 +64,8 @@ actor MotorNucleo: MotorInformes {
         let temporal = gestor.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".ndjson")
         do {
             try gestor.copyItem(at: fichero, to: temporal)
+        } catch let error as CocoaError where error.code == .fileWriteOutOfSpace {
+            throw ErrorImportacion.interno
         } catch {
             throw ErrorImportacion.sinPermiso
         }
@@ -70,8 +90,12 @@ actor MotorNucleo: MotorInformes {
             lectura: lectura, nombreFichero: fichero.lastPathComponent, esEjemplo: false,
             importado: ahora, versionListas: Fuentes.versionListas
         )
+        // Guardar es lo último: si se cancela durante el análisis, no queda en el historial un
+        // informe que el usuario canceló.
+        let vista = MotorNucleo.vista(try analizar(informe))
+        try Task.checkCancellation()
         try almacen.guardar(informe)
-        return MotorNucleo.vista(try analizar(informe))
+        return vista
     }
 
     func importarEjemplo(ahora: Date) async throws -> InformeVista {
@@ -87,6 +111,7 @@ actor MotorNucleo: MotorInformes {
 
     func borrarTodo() async {
         try? almacen.borrarTodo()
+        MotorNucleo.borrarTemporales()
         analizados = [:]
     }
 
@@ -114,7 +139,7 @@ actor MotorNucleo: MotorInformes {
             nombres: NombresApps.empaquetado(alias: alias), calendario: .current
         )
         let idioma: Idioma = Bundle.main.preferredLocalizations.first?.hasPrefix("es") == true ? .es : .en
-        let carpeta = FileManager.default.temporaryDirectory.appendingPathComponent("Exportacion", isDirectory: true)
+        let carpeta = MotorNucleo.carpetaDeExportacion
         try? FileManager.default.removeItem(at: carpeta)
         try FileManager.default.createDirectory(at: carpeta, withIntermediateDirectories: true)
         let partes: [(FormatoExportacion, String, String)] = [
@@ -126,7 +151,7 @@ actor MotorNucleo: MotorInformes {
         for (formato, nombre, texto) in partes {
             let datos = Data(texto.utf8)
             let direccion = carpeta.appendingPathComponent(nombre)
-            try datos.write(to: direccion, options: .atomic)
+            try datos.write(to: direccion, options: [.atomic, .completeFileProtection])
             ficheros.append(FicheroExportado(formato: formato, direccion: direccion, bytes: Int64(datos.count)))
         }
         return ficheros
@@ -225,11 +250,13 @@ actor MotorNucleo: MotorInformes {
             var bruto: [String: Set<String>] = [:]
             var dueno = ""
             var apple = false
+            var tipos: Set<Int> = []
+            var hosts: [SenalVista: [String]] = [:]
             for dominio in grupo.dominios {
                 for cruda in dominio.senales {
                     let traducida = senal(cruda)
-                    let repetida = senales.contains { $0.clave == traducida.clave }
-                    if !repetida { senales.append(traducida) }
+                    if hosts[traducida] == nil { senales.append(traducida) }
+                    hosts[traducida, default: []].append(dominio.dominio)
                 }
                 for (app, uso) in dominio.porApp {
                     if let previo = usos[app] {
@@ -247,10 +274,13 @@ actor MotorNucleo: MotorInformes {
                 }
                 if dueno.isEmpty { dueno = dominio.dueno }
                 apple = apple || dominio.marcadoPorApple
+                tipos.formUnion(dominio.tiposApple)
             }
-            let orden = ["apple", "rastreo", "publicidad", "catalogo"]
-            senales.sort { (orden.firstIndex(of: $0.clave) ?? 9) < (orden.firstIndex(of: $1.clave) ?? 9) }
-            var pares = [ParBruto(clave: "domainType", valor: apple ? "1" : "2")]
+            senales = ordenadas(senales)
+            var pares: [ParBruto] = []
+            if !tipos.isEmpty {
+                pares.append(ParBruto(clave: "domainType", valor: tipos.sorted().map(String.init).joined(separator: ", ")))
+            }
             pares += bruto.keys.sorted().map { clave in
                 ParBruto(clave: clave, valor: (bruto[clave] ?? []).sorted().joined(separator: ", "))
             }
@@ -259,11 +289,10 @@ actor MotorNucleo: MotorInformes {
                 subdominios: grupo.dominios.map(\.dominio).sorted(),
                 senales: senales, senaladoPorApple: apple, dueno: dueno,
                 porApp: usos.values.sorted { $0.veces != $1.veces ? $0.veces > $1.veces : $0.app < $1.app },
-                contextos: contextos.sorted(), bruto: pares
+                contextos: contextos.sorted(), bruto: pares, hostsPorSenal: hosts.mapValues { $0.sorted() }
             )
         }
         .sorted { $0.veces != $1.veces ? $0.veces > $1.veces : $0.registrable < $1.registrable }
-        let deRastreo = Set(dominios.filter(\.esRastreo).map(\.registrable))
 
         let apps: [AppVista] = analisis.apps.map { app in
             let sesiones: [SesionVista] = app.sesiones.map { sesion in
@@ -275,28 +304,34 @@ actor MotorNucleo: MotorInformes {
                     tocaMadrugada: sesion.esDeMadrugada(calendario)
                 )
             }
-            let puntos = app.reguero.map {
-                PuntoReguero(veces: $0.veces, esRastreo: deRastreo.contains($0.registrable))
+            // Las señales son las de los hosts que contactó esta app, no las del grupo entero: que
+            // otra app hable con `analytics.google.com` no dice nada de quien usa `maps.google.com`.
+            var senales: [String: [SenalVista]] = [:]
+            for dominio in analisis.dominios(de: app.id) {
+                var suyas = senales[dominio.registrable] ?? []
+                for cruda in dominio.senales {
+                    let traducida = senal(cruda)
+                    if !suyas.contains(traducida) { suyas.append(traducida) }
+                }
+                senales[dominio.registrable] = suyas
             }
-            let registrables = app.reguero.map(\.registrable)
             return AppVista(
                 id: app.id, nombreDeducido: app.nombre, sesiones: sesiones,
-                dominios: registrables,
-                dominiosRastreo: registrables.filter(deRastreo.contains).count,
-                reguero: puntos
+                dominios: app.reguero.map(\.registrable),
+                dominiosRastreo: app.registrablesRastreo,
+                reguero: app.reguero.map { PuntoReguero(veces: $0.veces, esRastreo: $0.esRastreo) },
+                senales: senales.mapValues(ordenadas)
             )
         }
-        let rastreoPorApp = Dictionary(uniqueKeysWithValues: apps.map { ($0.id, $0.dominiosRastreo) })
 
         var hallazgos: [HallazgoVista] = []
         for hallazgo in analisis.hallazgos {
             let posicion = hallazgos.count + 1
             switch hallazgo.regla {
             case .masRastreo:
-                let cuantos = hallazgo.app.flatMap { rastreoPorApp[$0] } ?? Int(hallazgo.valor)
                 hallazgos.append(HallazgoVista(
                     id: posicion, regla: .masRastreo, app: hallazgo.app, categoria: nil, dominio: nil,
-                    valor: Double(cuantos), detalle: hallazgo.detalle
+                    valor: hallazgo.valor, detalle: hallazgo.detalle
                 ))
             case .sensorDeMadrugada:
                 hallazgos.append(HallazgoVista(
@@ -334,7 +369,13 @@ actor MotorNucleo: MotorInformes {
             esEjemplo: informe.esEjemplo, desde: informe.desde, hasta: informe.hasta,
             lineasIlegibles: informe.lectura.lineasIlegibles + informe.lectura.registrosNoReconocidos,
             apps: apps, dominios: dominios, hallazgos: hallazgos,
-            versionListas: informe.versionListas
+            // Las señales salen de las listas de esta versión, no de las del día en que se importó.
+            versionListas: Fuentes.versionListas
         )
+    }
+
+    private static func ordenadas(_ senales: [SenalVista]) -> [SenalVista] {
+        let orden = ["apple", "rastreo", "publicidad", "catalogo"]
+        return orden.flatMap { clave in senales.filter { $0.clave == clave } }
     }
 }

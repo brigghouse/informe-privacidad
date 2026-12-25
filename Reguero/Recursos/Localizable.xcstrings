@@ -517,13 +517,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You export that report from Settings. Reguero reads it on your iPhone and tells you who owns each domain and who flags it."
+            "value" : "You export that report from Settings. Reguero reads it on your iPhone and tells you who flags each domain and, when known, who owns it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tú exportas ese informe desde Ajustes. Reguero lo lee en tu iPhone y te dice de quién es cada dominio y quién lo señala."
+            "value" : "Tú exportas ese informe desde Ajustes. Reguero lo lee en tu iPhone y te dice quién señala cada dominio y, si se sabe, de quién es."
           }
         }
       }
@@ -1894,13 +1894,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reguero reads reports of up to 300 MB."
+            "value" : "Reguero reads reports of up to 300 MB or 500,000 records."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reguero lee informes de hasta 300 MB."
+            "value" : "Reguero lee informes de hasta 300 MB o 500.000 registros."
           }
         }
       }
@@ -1918,6 +1918,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El fichero es demasiado grande"
+          }
+        }
+      }
+    },
+    "error.interno.texto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check that your iPhone has free space and try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba que queda espacio libre en el iPhone y prueba otra vez."
+          }
+        }
+      }
+    },
+    "error.interno.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The report could not be saved"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No se pudo guardar el informe"
           }
         }
       }
@@ -2047,13 +2081,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This file contains the domains you visited. Share it only with people you want to see them."
+            "value" : "These files say which apps you use and which domains they talked to, including websites you opened. Share them only with people you want to see that."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Este fichero contiene los dominios que visitaste. Compártelo solo con quien quieras que los vea."
+            "value" : "Estos ficheros dicen qué apps usas y con qué dominios hablaron, también las webs que abriste. Compártelos solo con quien quieras que lo vea."
           }
         }
       }
@@ -2370,13 +2404,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It used no sensors or data in this period."
+            "value" : "No sensor or data use is recorded in this period."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No usó sensores ni datos en este periodo."
+            "value" : "No consta uso de sensores ni datos en este periodo."
           }
         }
       }
@@ -3968,13 +4002,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Two saved reports are needed to compare."
+            "value" : "Another saved report from earlier dates is needed. The sample is not compared with yours."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hacen falta dos informes guardados para comparar."
+            "value" : "Hace falta otro informe guardado de fechas anteriores. El de ejemplo no se compara con los tuyos."
           }
         }
       }
@@ -4818,13 +4852,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ lines could not be read. The rest is complete."
+            "value" : "%@ lines could not be read and are not in the figures."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ líneas no se pudieron leer. El resto está completo."
+            "value" : "%@ líneas no se pudieron leer y no están en las cifras."
           }
         }
       }
@@ -4835,13 +4869,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ line could not be read. The rest is complete."
+            "value" : "%@ line could not be read and is not in the figures."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ línea no se pudo leer. El resto está completo."
+            "value" : "%@ línea no se pudo leer y no está en las cifras."
           }
         }
       }
@@ -5135,6 +5169,23 @@
         }
       }
     },
+    "senal.solo.hosts" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only on %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo en %@"
+          }
+        }
+      }
+    },
     "sensor.sesiones.todas" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5199,6 +5250,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Se usó %2$@ %1$@ veces, %3$@ en total."
+          }
+        }
+      }
+    },
+    "sensor.titular.sintiempo.otros" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It used %2$@ %1$@ times. The report does not say for how long."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se usó %2$@ %1$@ veces. El informe no dice cuánto duraron."
+          }
+        }
+      }
+    },
+    "sensor.titular.sintiempo.uno" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It used %2$@ %1$@ time. The report does not say for how long."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se usó %2$@ %1$@ vez. El informe no dice cuánto duró."
           }
         }
       }
@@ -5386,6 +5471,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@, %2$@, sin cierre registrado"
+          }
+        }
+      }
+    },
+    "sesion.accesible.varias" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: several accesses between %2$@ and %3$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: varios accesos entre las %2$@ y las %3$@"
           }
         }
       }

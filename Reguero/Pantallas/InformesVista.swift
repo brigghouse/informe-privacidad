@@ -10,8 +10,8 @@ struct InformesVista: View {
     @State private var comparacion: ComparacionVista?
     @State private var enComparacion = false
 
-    private var confirmando: Binding<Bool> {
-        Binding(get: { porBorrar != nil }, set: { if !$0 { porBorrar = nil } })
+    private func confirmando(_ entrada: EntradaIndice) -> Binding<Bool> {
+        Binding(get: { porBorrar?.id == entrada.id }, set: { if !$0 { porBorrar = nil } })
     }
 
     var body: some View {
@@ -68,20 +68,6 @@ struct InformesVista: View {
             .importadorDeInformes(mostrar: $eligiendo) { direccion in
                 cerrar()
                 almacen.importar(direccion)
-            }
-            .confirmationDialog(L("informes.borrar.titulo"), isPresented: confirmando, titleVisibility: .visible) {
-                Button(L("informes.borrar.confirmar"), role: .destructive) {
-                    if let entrada = porBorrar {
-                        Task { await almacen.borrar(entrada.id) }
-                    }
-                    porBorrar = nil
-                }
-                .accessibilityIdentifier("informes.borrar.confirmar")
-                Button(L("comun.cancelar"), role: .cancel) {
-                    porBorrar = nil
-                }
-            } message: {
-                Text(L("informes.borrar.texto"))
             }
         }
         .accessibilityElement(children: .contain)
@@ -145,6 +131,18 @@ struct InformesVista: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel(L("informes.borrar"))
                 .accessibilityIdentifier("informes.borrar")
+                .confirmationDialog(L("informes.borrar.titulo"), isPresented: confirmando(entrada), titleVisibility: .visible) {
+                    Button(L("informes.borrar.confirmar"), role: .destructive) {
+                        Task { await almacen.borrar(entrada.id) }
+                        porBorrar = nil
+                    }
+                    .accessibilityIdentifier("informes.borrar.confirmar")
+                    Button(L("comun.cancelar"), role: .cancel) {
+                        porBorrar = nil
+                    }
+                } message: {
+                    Text(L("informes.borrar.texto"))
+                }
             }
             .padding(.vertical, 12)
             .frame(minHeight: Medida.filaMinima)

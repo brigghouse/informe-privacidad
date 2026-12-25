@@ -113,6 +113,11 @@ struct ResumenVista: View {
                 .environment(almacen)
                 .presentationDetents([.medium, .large])
         }
+        .onChange(of: almacen.importacionesIniciadas) {
+            enInformes = false
+            enAjustes = false
+            enExportar = false
+        }
         .navigationDestination(isPresented: $enQueNoDice) {
             TextoLargoVista(titulo: L("ajustes.quenodice"), id: "quenodice", parrafos: Textos.queNoDice)
         }

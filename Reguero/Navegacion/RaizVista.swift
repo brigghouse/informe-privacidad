@@ -4,49 +4,51 @@ import SwiftUI
 struct RaizVista: View {
     @Environment(AlmacenInformes.self) private var almacen
 
-    private var importando: Binding<Bool> {
-        Binding(
-            get: { almacen.importacion != nil },
-            set: { mostrar in
-                if !mostrar { almacen.cancelarImportacion() }
-            }
-        )
-    }
-
     var body: some View {
-        Group {
-            switch almacen.fase {
-            case .arrancando:
-                Color.fondo.ignoresSafeArea()
-            case .lista:
-                if !almacen.bienvenidaVista {
-                    BienvenidaVista {
-                        almacen.marcarBienvenida(vista: true)
-                    }
-                } else if let informe = almacen.activo {
-                    PestanasVista(informe: informe)
-                } else {
-                    NavigationStack {
-                        InicioVacioVista()
-                    }
-                }
+        // La importación es una capa y no una `fullScreenCover`: si se lanza desde una hoja que se
+        // está cerrando (Informes) y acaba enseguida, la presentación llega tarde y se quedaba
+        // una pantalla en blanco para siempre.
+        ZStack {
+            contenido
+                .accessibilityHidden(almacen.importacion != nil)
+            if almacen.importacion != nil {
+                ImportandoVista()
             }
         }
         .background(Color.fondo)
         .task {
             await almacen.arrancar()
+            #if DEBUG
+            almacen.importarFicheroDePrueba()
+            #endif
         }
         .onOpenURL { direccion in
             // «Abrir en Reguero» desde la hoja de compartir o desde Archivos.
             almacen.marcarBienvenida(vista: true)
             almacen.importar(direccion)
         }
-        .fullScreenCover(isPresented: importando) {
-            ImportandoVista()
-                .environment(almacen)
-        }
         .sensoryFeedback(.success, trigger: almacen.importacionesBien)
         .sensoryFeedback(.error, trigger: almacen.importacionesMal)
+    }
+
+    @ViewBuilder
+    private var contenido: some View {
+        switch almacen.fase {
+        case .arrancando:
+            Color.fondo.ignoresSafeArea()
+        case .lista:
+            if !almacen.bienvenidaVista {
+                BienvenidaVista {
+                    almacen.marcarBienvenida(vista: true)
+                }
+            } else if let informe = almacen.activo {
+                PestanasVista(informe: informe)
+            } else {
+                NavigationStack {
+                    InicioVacioVista()
+                }
+            }
+        }
     }
 }
 

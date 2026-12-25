@@ -14,8 +14,9 @@ struct BarrasDia: View {
 
     init(categoria: CategoriaVista, dias: [Date], sesiones: [SesionVista]) {
         var cuenta: [Date: Int] = [:]
+        var cache = Formato.CacheDeDias()
         for sesion in sesiones {
-            cuenta[Formato.inicioDelDia(sesion.momento), default: 0] += 1
+            cuenta[cache.inicio(de: sesion.momento), default: 0] += 1
         }
         self.categoria = categoria
         self.datos = dias.map { Dia(dia: $0, accesos: cuenta[$0] ?? 0) }

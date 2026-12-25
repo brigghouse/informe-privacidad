@@ -95,6 +95,8 @@ struct FilaDominio: View {
     let dominio: DominioVista
     /// Si se pasa, las veces son las de esa app y no el total.
     var soloApp: String?
+    /// Señales de los hosts que contactó esa app; si no se pasan, las de todo el grupo.
+    var senalesDeLaApp: [SenalVista]?
     @Environment(\.dynamicTypeSize) private var tamanoTipo
 
     private var veces: Int {
@@ -109,12 +111,12 @@ struct FilaDominio: View {
         return Ln("dominio.apps", dominio.porApp.count) + " · " + Ln("veces", veces)
     }
 
+    private var senales: [SenalVista] { senalesDeLaApp ?? dominio.senales }
+
     private var quien: String { dominio.quien ?? L("dominio.dueno.desconocido") }
 
     private var fraseAccesible: String {
-        let senales = dominio.senales.isEmpty
-            ? L("senal.ninguna") : Formato.lista(dominio.senales.map(\.nombre))
-        return [quien, senales, cuenta].joined(separator: ". ")
+        return [quien, GlifosSenales.frase(senales), cuenta].joined(separator: ". ")
     }
 
     var body: some View {
@@ -123,7 +125,7 @@ struct FilaDominio: View {
                 if tamanoTipo >= .accessibility1 {
                     VStack(alignment: .leading, spacing: 4) {
                         izquierda
-                        GlifosSenales(senales: dominio.senales)
+                        GlifosSenales(senales: senales)
                         Text(cuenta).tipo(.pie).foregroundStyle(Color.tinta3)
                     }
                 } else {
@@ -131,7 +133,7 @@ struct FilaDominio: View {
                         izquierda
                             .frame(maxWidth: .infinity, alignment: .leading)
                         VStack(alignment: .trailing, spacing: 6) {
-                            GlifosSenales(senales: dominio.senales)
+                            GlifosSenales(senales: senales)
                             Text(cuenta)
                                 .tipo(.pie)
                                 .foregroundStyle(Color.tinta3)

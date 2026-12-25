@@ -74,6 +74,19 @@ enum Formato {
         calendario.startOfDay(for: fecha)
     }
 
+    /// `startOfDay` para muchas fechas seguidas: solo consulta el calendario al cambiar de día.
+    struct CacheDeDias {
+        private var dia = Date.distantFuture
+        private var siguiente = Date.distantFuture
+
+        mutating func inicio(de fecha: Date) -> Date {
+            if fecha >= dia && fecha < siguiente { return dia }
+            dia = Formato.inicioDelDia(fecha)
+            siguiente = Formato.calendario.date(byAdding: .day, value: 1, to: dia) ?? dia
+            return dia
+        }
+    }
+
     /// Hora del día como número decimal (23,5 = 23:30).
     static func horaDecimal(_ fecha: Date) -> Double {
         let c = calendario.dateComponents([.hour, .minute, .second], from: fecha)
@@ -85,11 +98,13 @@ enum Formato {
         calendario.component(.hour, from: fecha) < 6
     }
 
-    /// Los días naturales entre dos fechas, ambos incluidos (como mucho 31).
+    /// Los días naturales entre dos fechas, ambos incluidos. Como mucho los 31 últimos: un
+    /// registro suelto con una fecha antigua no debe sacar del gráfico los días recientes.
     static func dias(desde: Date, hasta: Date) -> [Date] {
         var resultado: [Date] = []
         var dia = inicioDelDia(desde)
         let fin = inicioDelDia(hasta)
+        if let tope = calendario.date(byAdding: .day, value: -30, to: fin), dia < tope { dia = tope }
         while dia <= fin && resultado.count < 31 {
             resultado.append(dia)
             guard let siguiente = calendario.date(byAdding: .day, value: 1, to: dia) else { break }

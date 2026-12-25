@@ -56,7 +56,20 @@ struct GlifoSenal: View {
 
 /// Hilera de glifos de 14 pt para las filas de lista.
 struct GlifosSenales: View {
-    let senales: [SenalVista]
+    private let senales: [SenalVista]
+
+    init(senales: [SenalVista]) {
+        // Varios servicios del catálogo se dibujan una vez, salvo que unos cuenten como rastreo y
+        // otros no: el glifo cambia de color.
+        var vistos = Set<String>()
+        self.senales = senales.filter { vistos.insert($0.clave + String($0.cuentaComoRastreo)).inserted }
+    }
+
+    static func frase(_ senales: [SenalVista]) -> String {
+        var nombres: [String] = []
+        for senal in senales where !nombres.contains(senal.nombre) { nombres.append(senal.nombre) }
+        return nombres.isEmpty ? L("senal.ninguna") : Formato.lista(nombres)
+    }
 
     var body: some View {
         HStack(spacing: 4) {
@@ -69,9 +82,7 @@ struct GlifosSenales: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(
-            senales.isEmpty ? L("senal.ninguna") : Formato.lista(senales.map(\.nombre))
-        )
+        .accessibilityLabel(GlifosSenales.frase(senales))
     }
 }
 
@@ -79,13 +90,16 @@ struct GlifosSenales: View {
 struct FilaSenal: View {
     let senal: SenalVista
     let versionListas: String
+    /// Hosts que tienen esta señal, si no son todos los del grupo.
+    var soloHosts: [String] = []
 
     private var fuente: String {
         switch senal {
         case .apple: return L("senal.apple.fuente")
         case .listaRastreo: return L("senal.rastreo.fuente", versionListas)
         case .listaPublicidad: return L("senal.publicidad.fuente", versionListas)
-        case .catalogo(_, _, let categoria): return L("senal.catalogo.fuente", categoria.nombre)
+        case .catalogo(_, let servicio, let categoria):
+            return L("senal.catalogo.fuente", servicio.isEmpty ? categoria.nombre : servicio + ", " + categoria.nombre)
         }
     }
 
@@ -102,6 +116,14 @@ struct FilaSenal: View {
                     .tipo(.pie)
                     .foregroundStyle(Color.tinta3)
                     .accessibilityIdentifier("dominio.senal.fuente")
+                if !soloHosts.isEmpty {
+                    Text(
+                        L("senal.solo.hosts", Formato.lista(Array(soloHosts.prefix(3))))
+                            + (soloHosts.count > 3 ? " +\(soloHosts.count - 3)" : "")
+                    )
+                    .tipo(.pie)
+                    .foregroundStyle(Color.tinta2)
+                }
             }
         }
         .padding(.vertical, 8)

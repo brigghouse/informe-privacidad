@@ -112,7 +112,7 @@ final class InicioUITests: XCTestCase {
         let app = lanzar(["-reiniciar", "-ejemplo"])
         buscar(app, "resumen.ajustes", espera: 30).tap()
         buscar(app, "ajustes.borrar").tap()
-        let confirmar = app.buttons["Borrar todo"]
+        let confirmar = app.buttons["Borrar todo"].firstMatch
         XCTAssertTrue(confirmar.waitForExistence(timeout: 10), "No aparece la confirmación")
         confirmar.tap()
         buscar(app, "inicio.vacio.titulo", espera: 20)

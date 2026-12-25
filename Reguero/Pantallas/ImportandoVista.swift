@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// P3: progreso de la lectura con un reguero de siete puntos, o uno de los cuatro errores.
+/// P3: progreso de la lectura con un reguero de siete puntos, o el error que la paró.
 struct ImportandoVista: View {
     @Environment(AlmacenInformes.self) private var almacen
     @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
@@ -86,6 +86,7 @@ struct ImportandoVista: View {
         case .vacio: return "vacio"
         case .demasiadoGrande: return "grande"
         case .sinPermiso: return "permiso"
+        case .interno: return "interno"
         }
     }
 

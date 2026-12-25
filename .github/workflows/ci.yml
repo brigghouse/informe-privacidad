@@ -39,6 +39,9 @@ jobs:
       - name: Prueba del conversor de listas
         run: node --test Paquetes/Nucleo/Herramientas/generar-listas.test.mjs
 
+      - name: El código de la app y del núcleo no usa la red
+        run: node Paquetes/Nucleo/Herramientas/comprobar-sin-red.mjs
+
       - name: El ejemplo y los ficheros de prueba se regeneran sin cambios
         run: |
           node Paquetes/Nucleo/Herramientas/generar-ejemplo.mjs
@@ -46,7 +49,7 @@ jobs:
 
   pruebas:
     runs-on: macos-26
-    timeout-minutes: 40
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
         with:
@@ -94,8 +97,25 @@ jobs:
           [ -f "$RUNNER_TEMP/xcodebuild.log" ] && grep -nE "error:|failed|FAILED" "$RUNNER_TEMP/xcodebuild.log" | head -80 || true
           [ -f "$RUNNER_TEMP/xcodebuild.log" ] && tail -60 "$RUNNER_TEMP/xcodebuild.log" || true
 
-      - name: Guardar el resultado de las pruebas si falla
-        if: failure()
+      # Capturas de cada pantalla (RecorridoUITests), con nombre: se miran sin simulador ni Mac.
+      - name: Extraer las capturas de las pruebas de interfaz
+        if: always()
+        run: |
+          [ -d "$RUNNER_TEMP/Reguero.xcresult" ] || exit 0
+          xcrun xcresulttool export attachments --path "$RUNNER_TEMP/Reguero.xcresult" \
+            --output-path "$RUNNER_TEMP/capturas" || true
+
+      - name: Guardar las capturas
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: capturas
+          path: ${{ runner.temp }}/capturas
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Guardar el resultado de las pruebas
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: resultado-pruebas

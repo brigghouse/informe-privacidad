@@ -22,11 +22,11 @@ struct MatrizSensores: View {
     @AppStorage("matriz.explicada") private var explicada = false
 
     init(informe: InformeVista) {
-        let calendario = Formato.calendario
+        var cache = Formato.CacheDeDias()
         var cuenta: [CategoriaVista: [Date: Int]] = [:]
         var totales: [CategoriaVista: Int] = [:]
         for sesion in informe.sesiones {
-            let dia = calendario.startOfDay(for: sesion.momento)
+            let dia = cache.inicio(de: sesion.momento)
             cuenta[sesion.categoria, default: [:]][dia, default: 0] += 1
             totales[sesion.categoria, default: 0] += 1
         }
@@ -162,7 +162,8 @@ struct MatrizSensores: View {
         }
         .chartXSelection(value: $seleccion)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-        .frame(height: CGFloat(28 + 44 * categorias.count))
+        // 56 por fila y no 44: el rótulo va encima de los puntos y el mayor lo pisaba.
+        .frame(height: CGFloat(28 + 56 * categorias.count))
         .accessibilityLabel(L("matriz.accesible", total.formatted()))
         .accessibilityIdentifier("resumen.grafico")
         .onAppear {

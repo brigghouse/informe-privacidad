@@ -37,7 +37,7 @@ struct FichaAppVista: View {
                     } else {
                         ForEach(app.dominios, id: \.self) { nombre in
                             if let dominio = informe.dominio(nombre) {
-                                FilaDominio(dominio: dominio, soloApp: app.id)
+                                FilaDominio(dominio: dominio, soloApp: app.id, senalesDeLaApp: app.senales[nombre])
                             }
                         }
                     }
@@ -135,7 +135,10 @@ struct BloqueSensor: View {
     }
 
     private var titular: String {
-        var frase = Ln("sensor.titular", sesiones.count, categoria.nombreEnFrase, Formato.duracion(tiempo))
+        // Sin duraciones conocidas no se dice «0 s en total».
+        var frase = tiempo > 0
+            ? Ln("sensor.titular", sesiones.count, categoria.nombreEnFrase, Formato.duracion(tiempo))
+            : Ln("sensor.titular.sintiempo", sesiones.count, categoria.nombreEnFrase)
         if madrugada > 0 {
             frase += " " + Ln("sensor.titular.madrugada", madrugada)
         }
@@ -151,19 +154,22 @@ struct BloqueSensor: View {
                         .foregroundStyle(Color.tinta)
                     FranjaSesiones(dias: dias, sesiones: sesiones)
                     let ordenadas = sesiones.sorted { $0.momento > $1.momento }
-                    ForEach(todas ? ordenadas : Array(ordenadas.prefix(20))) { sesion in
-                        HStack(alignment: .firstTextBaseline, spacing: 6) {
-                            Text(TextoSesion.linea(sesion))
-                                .tipo(.nota)
-                                .foregroundStyle(Color.tinta)
-                            if sesion.esDeMadrugada {
-                                Image(systemName: "moon.stars")
-                                    .font(Tipo.pie.fuente)
-                                    .foregroundStyle(Color.tinta2)
-                                    .accessibilityLabel(L("madrugada.rotulo"))
+                    // Perezoso: una app de mapas puede tener miles de sesiones.
+                    LazyVStack(alignment: .leading, spacing: 12) {
+                        ForEach(todas ? ordenadas : Array(ordenadas.prefix(20))) { sesion in
+                            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                                Text(TextoSesion.linea(sesion))
+                                    .tipo(.nota)
+                                    .foregroundStyle(Color.tinta)
+                                if sesion.esDeMadrugada {
+                                    Image(systemName: "moon.stars")
+                                        .font(Tipo.pie.fuente)
+                                        .foregroundStyle(Color.tinta2)
+                                        .accessibilityLabel(L("madrugada.rotulo"))
+                                }
                             }
+                            .accessibilityElement(children: .combine)
                         }
-                        .accessibilityElement(children: .combine)
                     }
                     if ordenadas.count > 20 && !todas {
                         Enlace(titulo: L("sensor.sesiones.todas", ordenadas.count.formatted()), id: "sensor.sesiones.todas") {

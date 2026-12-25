@@ -146,6 +146,9 @@ struct DominioVista: Identifiable, Hashable, Sendable {
     let porApp: [UsoDominioVista]
     let contextos: [String]
     let bruto: [ParBruto]
+    /// Para cada señal, los nombres de host que la tienen: una lista puede señalar solo uno de los
+    /// subdominios agrupados, y la ficha tiene que decir cuál.
+    var hostsPorSenal: [SenalVista: [String]] = [:]
 
     var esRastreo: Bool { senales.contains { $0.cuentaComoRastreo } }
     var veces: Int { porApp.reduce(0) { $0 + $1.veces } }
@@ -160,9 +163,15 @@ struct DominioVista: Identifiable, Hashable, Sendable {
         return nil
     }
 
+    /// El catálogo conoce más de un servicio bajo este dominio (por ejemplo, `google.com`).
+    var tieneVariosServicios: Bool {
+        senales.filter { $0.clave == "catalogo" }.count > 1
+    }
+
     /// «Google · Firebase Analytics», el dueño que declara iOS, o nada.
     var quien: String? {
         if let ficha {
+            if tieneVariosServicios { return ficha.empresa }
             return ficha.servicio.isEmpty || ficha.servicio == ficha.empresa
                 ? ficha.empresa : ficha.empresa + " · " + ficha.servicio
         }
@@ -189,6 +198,9 @@ struct AppVista: Identifiable, Hashable, Sendable {
     let dominios: [String]
     let dominiosRastreo: Int
     let reguero: [PuntoReguero]
+    /// Señales de los hosts con los que habló esta app, por dominio registrable. Otra app puede
+    /// haber hablado con un subdominio señalado que esta no tocó.
+    var senales: [String: [SenalVista]] = [:]
 
     var accesos: Int { sesiones.count }
 
@@ -297,4 +309,6 @@ struct FicheroExportado: Identifiable, Sendable {
 
 enum ErrorImportacion: Error, Sendable, Equatable {
     case noEsInforme, vacio, demasiadoGrande, sinPermiso
+    /// El fichero se leyó pero no se pudo guardar o analizar (por ejemplo, sin espacio libre).
+    case interno
 }

@@ -134,7 +134,8 @@ struct BandaEjemplo: View {
             .padding(.horizontal, 12)
             .padding(.vertical, 6)
             .frame(maxWidth: .infinity, minHeight: 32)
-            .background(Color.tinta)
+            // Sin invadir la barra de estado: la hora se dibuja en negro y no se leería.
+            .background(Color.tinta, ignoresSafeAreaEdges: [])
             .accessibilityIdentifier("banda.ejemplo")
     }
 }

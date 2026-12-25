@@ -32,6 +32,8 @@ final class AlmacenInformes {
     /// Sube en uno con cada importación terminada o fallida: dispara la respuesta háptica.
     private(set) var importacionesBien = 0
     private(set) var importacionesMal = 0
+    /// Sube al empezar una importación: cierra las hojas abiertas, que taparían el progreso.
+    private(set) var importacionesIniciadas = 0
     private(set) var bienvenidaVista: Bool
 
     private let motor: any MotorInformes
@@ -93,7 +95,8 @@ final class AlmacenInformes {
         } else {
             let guardado = preferencias.string(forKey: Clave.activo).flatMap(UUID.init(uuidString:))
             let candidato = indice.first { $0.id == guardado } ?? indice.first
-            if let candidato, let informe = try? await motor.cargar(candidato.id) {
+            // Si «Abrir en Reguero» ya trajo un informe mientras se arrancaba, manda ese.
+            if let candidato, let informe = try? await motor.cargar(candidato.id), activo == nil {
                 fijarActivo(informe)
             }
         }
@@ -114,6 +117,7 @@ final class AlmacenInformes {
     /// Importa un fichero elegido en Archivos o recibido con «Abrir en Reguero».
     func importar(_ fichero: URL) {
         tarea?.cancel()
+        importacionesIniciadas += 1
         importacion = .leyendo(leidos: 0, total: 0)
         let motor = self.motor
         let momento = ahora
@@ -133,7 +137,7 @@ final class AlmacenInformes {
                 self?.fallarImportacion(error)
             } catch {
                 if Task.isCancelled || error is CancellationError { return }
-                self?.fallarImportacion(.noEsInforme)
+                self?.fallarImportacion(.interno)
             }
         }
     }
@@ -141,6 +145,7 @@ final class AlmacenInformes {
     /// Carga el informe de ejemplo incluido en la app.
     func cargarEjemplo() {
         tarea?.cancel()
+        importacionesIniciadas += 1
         importacion = .leyendo(leidos: 0, total: 0)
         let motor = self.motor
         let momento = ahora
@@ -151,10 +156,20 @@ final class AlmacenInformes {
                 await self?.terminarImportacion(informe)
             } catch {
                 if Task.isCancelled { return }
-                self?.fallarImportacion(.noEsInforme)
+                self?.fallarImportacion(.interno)
             }
         }
     }
+
+    #if DEBUG
+    /// Las pruebas de interfaz no pueden manejar el selector de Archivos: con `-importar <ruta>`
+    /// se importa ese fichero al arrancar por el mismo camino que uno elegido a mano.
+    func importarFicheroDePrueba() {
+        guard let posicion = argumentos.firstIndex(of: "-importar"), posicion + 1 < argumentos.count else { return }
+        marcarBienvenida(vista: true)
+        importar(URL(fileURLWithPath: argumentos[posicion + 1]))
+    }
+    #endif
 
     func cancelarImportacion() {
         tarea?.cancel()
@@ -209,7 +224,8 @@ final class AlmacenInformes {
     func borrarTodo() async {
         tarea?.cancel()
         await motor.borrarTodo()
-        indice = []
+        // Se vuelve a leer: si algo no se pudo borrar, tiene que seguir a la vista.
+        indice = await motor.indice()
         alias = [:]
         preferencias.removeObject(forKey: Clave.alias)
         avisoLineas = nil
@@ -217,11 +233,18 @@ final class AlmacenInformes {
         fijarActivo(nil)
     }
 
-    /// El informe importado justo antes del activo, si lo hay.
+    /// El informe anterior al activo, si lo hay: el que acaba más tarde de los que acaban antes que
+    /// él (a igualdad, el importado antes). Cuenta el periodo y no la fecha de importación, porque
+    /// se puede importar un informe viejo después de uno nuevo. El ejemplo, que es inventado, no se
+    /// mezcla con los informes del usuario.
     var anteriorAlActivo: EntradaIndice? {
-        guard let activo, let posicion = indice.firstIndex(where: { $0.id == activo.id }) else { return nil }
-        let siguiente = indice.index(after: posicion)
-        return siguiente < indice.endIndex ? indice[siguiente] : nil
+        guard let activo else { return nil }
+        return indice
+            .filter {
+                $0.id != activo.id && $0.esEjemplo == activo.esEjemplo
+                    && ($0.hasta, $0.importado) < (activo.hasta, activo.importado)
+            }
+            .max { ($0.hasta, $0.importado) < ($1.hasta, $1.importado) }
     }
 
     func compararConAnterior() async -> ComparacionVista? {

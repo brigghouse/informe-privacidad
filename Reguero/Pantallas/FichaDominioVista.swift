@@ -25,7 +25,10 @@ struct FichaDominioVista: View {
                         }
                     } else {
                         ForEach(dominio.senales, id: \.self) { senal in
-                            FilaSenal(senal: senal, versionListas: informe.versionListas)
+                            FilaSenal(
+                                senal: senal, versionListas: informe.versionListas,
+                                soloHosts: soloHosts(senal, dominio)
+                            )
                         }
                     }
                 }
@@ -88,18 +91,28 @@ struct FichaDominioVista: View {
         .accessibilityIdentifier("dominio.ficha")
     }
 
+    /// Los hosts que tienen la señal cuando el grupo tiene otros que no la tienen.
+    private func soloHosts(_ senal: SenalVista, _ dominio: DominioVista) -> [String] {
+        let hosts = dominio.hostsPorSenal[senal] ?? []
+        return hosts.count < dominio.subdominios.count ? hosts : []
+    }
+
     private func cabecera(_ dominio: DominioVista) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             TextoDominio(texto: dominio.registrable, estilo: .dominioFuerte, enLista: false)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("dominio.ficha.nombre")
-            if let ficha = dominio.ficha {
+            if let ficha = dominio.ficha, !dominio.tieneVariosServicios {
                 Text((dominio.quien ?? ficha.empresa) + " · " + ficha.categoria.nombre)
                     .tipo(.cuerpo)
                     .foregroundStyle(Color.tinta2)
                 Text(ficha.categoria.explicacion)
                     .tipo(.cuerpo)
                     .foregroundStyle(Color.tinta)
+            } else if let ficha = dominio.ficha {
+                Text(ficha.empresa)
+                    .tipo(.cuerpo)
+                    .foregroundStyle(Color.tinta2)
             } else if let quien = dominio.quien {
                 Text(L("ficha.dominio.dueno", quien))
                     .tipo(.cuerpo)
