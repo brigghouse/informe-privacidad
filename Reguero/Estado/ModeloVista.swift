@@ -107,10 +107,14 @@ struct SesionVista: Identifiable, Hashable, Sendable {
     let inicio: Date?
     let fin: Date?
     let emisor: String?
+    /// Registro de un solo instante (sin intervalo), como los `event` de las betas de iOS 15.
+    var esInstante = false
+    /// Si el motor ya sabe que la sesión toca la franja de 00:00 a 06:00; si no, se deduce.
+    var tocaMadrugada: Bool?
 
     /// Duración conocida solo si están los dos extremos.
     var duracion: TimeInterval? {
-        guard let inicio, let fin, fin >= inicio else { return nil }
+        guard !esInstante, let inicio, let fin, fin >= inicio else { return nil }
         return fin.timeIntervalSince(inicio)
     }
 
@@ -118,9 +122,9 @@ struct SesionVista: Identifiable, Hashable, Sendable {
     var momento: Date { inicio ?? fin ?? Date(timeIntervalSince1970: 0) }
 
     /// Inicio sin fin: «sin cierre registrado».
-    var sinCierre: Bool { inicio != nil && fin == nil }
+    var sinCierre: Bool { !esInstante && inicio != nil && fin == nil }
 
-    var esDeMadrugada: Bool { Formato.esMadrugada(momento) }
+    var esDeMadrugada: Bool { tocaMadrugada ?? Formato.esMadrugada(momento) }
 }
 
 /// Cuánto habló una app con un dominio.
@@ -275,6 +279,8 @@ struct FuenteDatos: Identifiable, Hashable, Sendable {
     let fecha: String
     let dominios: Int?
     let direccion: String
+    /// Texto de atribución que pide la licencia, si lo hay.
+    var atribucion = ""
 }
 
 enum FormatoExportacion: String, CaseIterable, Sendable, Identifiable {

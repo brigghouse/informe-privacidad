@@ -228,6 +228,7 @@ struct FuentesVista: View {
                             L("fuentes.licencia", fuente.licencia),
                             fuente.fecha.isEmpty ? "" : L("fuentes.fecha", fuente.fecha),
                             fuente.dominios.map { Ln("fuentes.entradas", $0) } ?? "",
+                            fuente.atribucion,
                             fuente.direccion
                         ]
                     )

@@ -36,7 +36,7 @@ struct FranjaSesiones: View {
             )
         }
         for sesion in sesiones {
-            if let inicio = sesion.inicio, let fin = sesion.fin, fin > inicio {
+            if !sesion.esInstante, let inicio = sesion.inicio, let fin = sesion.fin, fin > inicio {
                 let texto = L(
                     "sesion.accesible", Formato.diaLargo(inicio), Formato.hora(inicio), Formato.hora(fin),
                     Formato.duracion(fin.timeIntervalSince(inicio))
