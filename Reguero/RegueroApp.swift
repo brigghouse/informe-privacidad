@@ -2,9 +2,18 @@ import SwiftUI
 
 @main
 struct RegueroApp: App {
+    @State private var almacen: AlmacenInformes
+
+    init() {
+        Barras.configurar()
+        _almacen = State(initialValue: AlmacenInformes(motor: FabricaMotor.crear()))
+    }
+
     var body: some Scene {
         WindowGroup {
-            InicioVacioVista()
+            RaizVista()
+                .environment(almacen)
+                .tint(Color.tinte)
         }
     }
 }

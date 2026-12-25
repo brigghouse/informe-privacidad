@@ -1,0 +1,100 @@
+import Foundation
+
+/// Formatos de fecha, duración y listas que comparten las pantallas.
+enum Formato {
+    static var calendario: Calendar { Calendar.current }
+
+    /// «2–8 de noviembre de 2026», en el idioma del dispositivo.
+    static func periodo(_ desde: Date, _ hasta: Date) -> String {
+        let f = DateIntervalFormatter()
+        f.dateStyle = .long
+        f.timeStyle = .none
+        return f.string(from: desde, to: hasta)
+    }
+
+    /// «2–8 nov», para filas estrechas.
+    static func periodoCorto(_ desde: Date, _ hasta: Date) -> String {
+        let f = DateIntervalFormatter()
+        f.dateTemplate = "dMMM"
+        return f.string(from: desde, to: hasta)
+    }
+
+    /// «24 dic».
+    static func diaCorto(_ fecha: Date) -> String {
+        fecha.formatted(.dateTime.day().month(.abbreviated))
+    }
+
+    /// «sábado, 23:40».
+    static func diaYHora(_ fecha: Date) -> String {
+        fecha.formatted(.dateTime.weekday(.wide).hour().minute())
+    }
+
+    /// «sáb 7 nov, 23:40».
+    static func fechaYHora(_ fecha: Date) -> String {
+        fecha.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute())
+    }
+
+    static func hora(_ fecha: Date) -> String {
+        fecha.formatted(.dateTime.hour().minute())
+    }
+
+    /// «jueves 5».
+    static func diaLargo(_ fecha: Date) -> String {
+        fecha.formatted(.dateTime.weekday(.wide).day())
+    }
+
+    /// «J 5»: inicial del día y número, para los ejes.
+    static func diaEje(_ fecha: Date) -> String {
+        let inicial = fecha.formatted(.dateTime.weekday(.narrow)).uppercased()
+        let numero = calendario.component(.day, from: fecha)
+        return "\(inicial) \(numero)"
+    }
+
+    /// «45 s», «38 min», «2 h 10 min».
+    static func duracion(_ segundos: TimeInterval) -> String {
+        let total = Int(segundos.rounded())
+        if total < 60 { return L("duracion.s", max(total, 0).formatted()) }
+        let minutos = total / 60
+        if minutos < 60 { return L("duracion.min", minutos.formatted()) }
+        let horas = minutos / 60
+        let resto = minutos % 60
+        if resto == 0 { return L("duracion.h", horas.formatted()) }
+        return L("duracion.h.min", horas.formatted(), resto.formatted())
+    }
+
+    static func lista(_ elementos: [String]) -> String {
+        ListFormatter.localizedString(byJoining: elementos)
+    }
+
+    static func bytes(_ cantidad: Int64) -> String {
+        ByteCountFormatter.string(fromByteCount: cantidad, countStyle: .file)
+    }
+
+    static func inicioDelDia(_ fecha: Date) -> Date {
+        calendario.startOfDay(for: fecha)
+    }
+
+    /// Hora del día como número decimal (23,5 = 23:30).
+    static func horaDecimal(_ fecha: Date) -> Double {
+        let c = calendario.dateComponents([.hour, .minute, .second], from: fecha)
+        return Double(c.hour ?? 0) + Double(c.minute ?? 0) / 60 + Double(c.second ?? 0) / 3600
+    }
+
+    /// Madrugada: de 00:00 a 06:00, hora local.
+    static func esMadrugada(_ fecha: Date) -> Bool {
+        calendario.component(.hour, from: fecha) < 6
+    }
+
+    /// Los días naturales entre dos fechas, ambos incluidos (como mucho 31).
+    static func dias(desde: Date, hasta: Date) -> [Date] {
+        var resultado: [Date] = []
+        var dia = inicioDelDia(desde)
+        let fin = inicioDelDia(hasta)
+        while dia <= fin && resultado.count < 31 {
+            resultado.append(dia)
+            guard let siguiente = calendario.date(byAdding: .day, value: 1, to: dia) else { break }
+            dia = siguiente
+        }
+        return resultado
+    }
+}

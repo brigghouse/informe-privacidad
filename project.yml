@@ -78,6 +78,19 @@ targets:
         SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
         SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
 
+  RegueroTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: RegueroTests
+    dependencies:
+      - target: Reguero
+    info:
+      path: RegueroTests/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.reguero.tests
+
   RegueroUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -97,12 +110,14 @@ schemes:
     build:
       targets:
         Reguero: all
+        RegueroTests: [test]
         RegueroUITests: [test]
     run:
       config: Debug
     test:
       config: Debug
       targets:
+        - RegueroTests
         - RegueroUITests
     archive:
       config: Release

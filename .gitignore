@@ -2,6 +2,7 @@
 *.xcodeproj
 Reguero/Info.plist
 RegueroUITests/Info.plist
+RegueroTests/Info.plist
 
 # Xcode y SwiftPM
 DerivedData/
