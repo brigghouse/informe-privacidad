@@ -41,7 +41,14 @@ targets:
         CFBundleDevelopmentRegion: es
         CFBundleLocalizations: [es, en]
         ITSAppUsesNonExemptEncryption: false
-        UILaunchScreen: {}
+        UILaunchScreen:
+          UIColorName: fondo
+        UIAppFonts:
+          - AtkinsonHyperlegibleNext-Regular.ttf
+          - AtkinsonHyperlegibleNext-SemiBold.ttf
+          - AtkinsonHyperlegibleNext-ExtraBold.ttf
+          - AtkinsonHyperlegibleMono-Regular.ttf
+          - AtkinsonHyperlegibleMono-Bold.ttf
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UIApplicationSceneManifest:
