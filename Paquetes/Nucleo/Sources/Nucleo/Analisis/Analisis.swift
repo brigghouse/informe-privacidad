@@ -46,6 +46,8 @@ public struct DominioAnalizado: Sendable, Identifiable, Hashable {
     public let senales: [Senal]
     public let esRastreo: Bool
     public let marcadoPorApple: Bool
+    /// Valores de `domainType` vistos en sus registros; vacío si el fichero no trae la clave.
+    public let tiposApple: [Int]
     /// Clave: identificador de la app.
     public let porApp: [String: UsoDominio]
     /// Webs (`context`) desde las que se contactó, sin repetir, ordenadas.
@@ -93,9 +95,13 @@ public struct AppAnalizada: Sendable, Identifiable, Hashable {
     public let sensores: [UsoSensor]
     /// Dominios contactados, de más a menos veces.
     public let dominios: [String]
+    /// Nombres de host con señal de rastreo. Para enseñar, usa `registrablesRastreo`.
     public let dominiosRastreo: Int
     /// Un punto por dominio registrable, de más a menos veces.
     public let reguero: [PuntoReguero]
+    /// Dominios registrables con los que esta app habló a través de algún host con señal de
+    /// rastreo. Es la cuenta que enseñan la interfaz y el resumen exportado.
+    public var registrablesRastreo: Int { reguero.lazy.filter(\.esRastreo).count }
     /// Conexiones totales (suma de `hits`).
     public let vecesRed: Int
 }
@@ -163,7 +169,7 @@ public struct GrupoDominios: Sendable, Hashable, Identifiable {
 public struct Analisis: Sendable {
     public let informe: Informe
     public let totales: Totales
-    /// Orden: más dominios de rastreo, luego más accesos, luego nombre.
+    /// Orden: más dominios registrables de rastreo, luego más accesos, luego nombre.
     public let apps: [AppAnalizada]
     /// Orden: más veces.
     public let dominios: [DominioAnalizado]
@@ -240,6 +246,7 @@ public enum Analizador {
         struct Acumulado {
             var dueno = ""
             var apple = false
+            var tipos = Set<Int>()
             var porApp: [String: UsoDominio] = [:]
             var contextos = Set<String>()
             var extras: [String: Set<String>] = [:]
@@ -251,6 +258,7 @@ public enum Analizador {
             guard !nombre.isEmpty else { continue }
             var a = acumulados[nombre] ?? Acumulado()
             if a.dueno.isEmpty { a.dueno = r.dueno }
+            if let tipo = r.tipoApple { a.tipos.insert(tipo) }
             if r.tipoApple == 1 { a.apple = true }
             let deUsuario = r.iniciadaPor == .usuario ? r.veces : 0
             if var uso = a.porApp[r.app] {
@@ -280,7 +288,7 @@ public enum Analizador {
             return DominioAnalizado(
                 dominio: nombre, registrable: clasificador.registrable(nombre), dueno: a.dueno,
                 senales: senales, esRastreo: senales.contains(where: \.cuentaComoRastreo),
-                marcadoPorApple: a.apple, porApp: a.porApp, contextos: a.contextos.sorted(),
+                marcadoPorApple: a.apple, tiposApple: a.tipos.sorted(), porApp: a.porApp, contextos: a.contextos.sorted(),
                 vecesTotales: a.porApp.values.reduce(0) { $0 + $1.veces },
                 primera: a.porApp.values.map(\.primera).min() ?? informe.desde,
                 ultima: a.porApp.values.map(\.ultima).max() ?? informe.hasta,
@@ -327,7 +335,8 @@ public enum Analizador {
                                 vecesRed: contactados.reduce(0) { $0 + $1.1 })
         }
         apps.sort {
-            if $0.dominiosRastreo != $1.dominiosRastreo { return $0.dominiosRastreo > $1.dominiosRastreo }
+            let r0 = $0.registrablesRastreo, r1 = $1.registrablesRastreo
+            if r0 != r1 { return r0 > r1 }
             if $0.sesiones.count != $1.sesiones.count { return $0.sesiones.count > $1.sesiones.count }
             let a = $0.nombre.lowercased(), b = $1.nombre.lowercased()
             return a != b ? a < b : $0.id < $1.id

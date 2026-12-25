@@ -38,10 +38,30 @@ public struct LectorNDJSON: Sendable {
     public static let limitePorDefecto: Int64 = 300 * 1024 * 1024
     static let tamanoBloque = 64 * 1024
 
-    public let limiteBytes: Int64
+    /// Un registro real ocupa unos cientos de bytes. Una línea mayor que esto se descarta sin
+    /// guardarla: un fichero sin saltos de línea no debe acabar entero en memoria.
+    static let lineaMaxima = 256 * 1024
+    /// Un nombre de dominio tiene como mucho 253 caracteres; se deja margen.
+    static let nombreMaximo = 1024
+    /// Tope de `hits` por registro: sumar valores absurdos desbordaría `Int`.
+    static let vecesMaximas = 1_000_000_000
+    /// Un informe de 7 días tiene decenas de miles de registros. Guardar un millón llegó
+    /// a 1,6 GB de memoria (medido en Linux), y iOS cerraría la app: el tope es la mitad.
+    public static let limiteRegistrosPorDefecto = 500_000
 
-    public init(limiteBytes: Int64 = LectorNDJSON.limitePorDefecto) {
+    public let limiteBytes: Int64
+    public let limiteRegistros: Int
+
+    public init(limiteBytes: Int64 = LectorNDJSON.limitePorDefecto,
+                limiteRegistros: Int = LectorNDJSON.limiteRegistrosPorDefecto) {
         self.limiteBytes = limiteBytes
+        self.limiteRegistros = limiteRegistros
+    }
+
+    private func comprobar(_ acumulador: Acumulador, bytes: Int64) throws {
+        guard acumulador.registros <= limiteRegistros else {
+            throw ErrorLectura.demasiadoGrande(bytes: bytes, limite: limiteBytes)
+        }
     }
 
     /// Lee un fichero. Se puede cancelar cancelando la tarea que lo llama.
@@ -58,7 +78,9 @@ public struct LectorNDJSON: Sendable {
         }
         var acumulador = Acumulador()
         datos.withUnsafeBytes { acumulador.anadir(bloque: $0) }
-        return try acumulador.terminar()
+        let resultado = try acumulador.terminar()
+        try comprobar(acumulador, bytes: Int64(datos.count))
+        return resultado
     }
 
     func leerBloqueando(url: URL, progreso: (@Sendable (ProgresoLectura) -> Void)?,
@@ -95,12 +117,15 @@ public struct LectorNDJSON: Sendable {
             }
             if cuantos == 0 { break }
             leidos += Int64(cuantos)
+            try comprobar(acumulador, bytes: total)
             guard leidos <= limiteBytes else {
                 throw ErrorLectura.demasiadoGrande(bytes: leidos, limite: limiteBytes)
             }
             progreso?(ProgresoLectura(bytesLeidos: leidos, bytesTotales: max(total, leidos)))
         }
-        return try acumulador.terminar()
+        let resultado = try acumulador.terminar()
+        try comprobar(acumulador, bytes: total)
+        return resultado
     }
 }
 
@@ -119,6 +144,10 @@ struct Acumulador {
     private var resto: [UInt8] = []
     private var primeraLinea = true
     private var sinIdentificador = 0
+    /// La línea en curso ya pasó de `lineaMaxima`: se salta hasta el siguiente salto de línea.
+    private var descartando = false
+
+    var registros: Int { resultado.accesos.count + resultado.red.count }
 
     mutating func anadir(bloque: UnsafeRawBufferPointer) {
         guard let base = bloque.baseAddress else { return }
@@ -129,7 +158,12 @@ struct Acumulador {
             guard let salto = memchr(base + inicio, 10, n - inicio) else { break }
             let fin = base.distance(to: UnsafeRawPointer(salto))
             let trozo = UnsafeRawBufferPointer(rebasing: bloque[inicio..<fin])
-            if resto.isEmpty {
+            if descartando {
+                descartando = false
+            } else if resto.count + trozo.count > LectorNDJSON.lineaMaxima {
+                descartar()
+                descartando = false
+            } else if resto.isEmpty {
                 linea(trozo)
             } else {
                 resto.append(contentsOf: trozo)
@@ -139,9 +173,22 @@ struct Acumulador {
             }
             inicio = fin + 1
         }
-        if inicio < n {
-            resto.append(contentsOf: UnsafeRawBufferPointer(rebasing: bloque[inicio..<n]))
+        if inicio < n, !descartando {
+            if resto.count + n - inicio > LectorNDJSON.lineaMaxima {
+                descartar()
+            } else {
+                resto.append(contentsOf: UnsafeRawBufferPointer(rebasing: bloque[inicio..<n]))
+            }
         }
+    }
+
+    /// Cuenta la línea en curso como ilegible y suelta lo que se había guardado de ella.
+    private mutating func descartar() {
+        resto = []
+        descartando = true
+        primeraLinea = false
+        resultado.lineasTotales += 1
+        resultado.lineasIlegibles += 1
     }
 
     mutating func terminar() throws -> ResultadoLectura {
@@ -207,7 +254,7 @@ struct Acumulador {
 
     private mutating func acceso(_ o: [String: ValorJSON]) -> RegistroAcceso? {
         guard let app = o["accessor"]?.objeto?["identifier"]?.texto ?? o["bundleID"]?.texto,
-              !app.isEmpty,
+              !app.isEmpty, app.utf8.count <= LectorNDJSON.nombreMaximo,
               let categoria = o["category"]?.texto,
               let fecha = Acumulador.fecha(o, "timeStamp", "timestamp")
         else { return nil }
@@ -237,8 +284,9 @@ struct Acumulador {
     ]
 
     private static func red(_ o: [String: ValorJSON]) -> RegistroRed? {
-        guard let app = o["bundleID"]?.texto, !app.isEmpty,
-              let dominio = o["domain"]?.texto, !dominio.isEmpty
+        guard let app = o["bundleID"]?.texto, !app.isEmpty, app.utf8.count <= LectorNDJSON.nombreMaximo,
+              let dominio = o["domain"]?.texto, !dominio.isEmpty,
+              dominio.utf8.count <= LectorNDJSON.nombreMaximo
         else { return nil }
         let ultima = fecha(o, "timeStamp", "timestamp")
         let primera = fecha(o, "firstTimeStamp", "firstTimestamp")
@@ -256,7 +304,7 @@ struct Acumulador {
             contexto: o["context"]?.texto ?? "",
             primera: min(primera ?? unaFecha, ultima ?? unaFecha),
             ultima: max(primera ?? unaFecha, ultima ?? unaFecha),
-            veces: max(0, o["hits"]?.entero ?? 1),
+            veces: min(max(0, o["hits"]?.entero ?? 1), LectorNDJSON.vecesMaximas),
             iniciadaPor: Iniciador(crudo: o["initiatedType"]?.texto ?? ""),
             tipoApple: o["domainType"]?.entero,
             extras: extras)

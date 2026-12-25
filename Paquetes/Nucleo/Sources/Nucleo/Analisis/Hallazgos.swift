@@ -4,6 +4,7 @@ import Foundation
 /// condicionales («puede ser normal si…»).
 public enum ReglaHallazgo: String, Sendable, Codable, CaseIterable, Hashable {
     /// H1. La app con más dominios de rastreo, si tiene 3 o más.
+    /// Cuenta dominios registrables, como la interfaz.
     /// `app`: la app. `valor`: cuántos. `detalle`: esos dominios, de más a menos veces.
     case masRastreo
     /// H2. Una app usó un sensor de madrugada (00:00–06:00, hora local). Un hallazgo por app.
@@ -51,13 +52,11 @@ enum Hallazgos {
     static func calcular(apps: [AppAnalizada], dominios: [DominioAnalizado],
                          calendario: Calendar) -> [Hallazgo] {
         var lista: [Hallazgo] = []
-        let rastreo = Set(dominios.filter(\.esRastreo).map(\.dominio))
-
         // H1: `apps` ya viene ordenada por dominios de rastreo.
-        if let primera = apps.first, primera.dominiosRastreo >= Umbrales.dominiosRastreoMinimos {
+        if let primera = apps.first, primera.registrablesRastreo >= Umbrales.dominiosRastreoMinimos {
             lista.append(Hallazgo(regla: .masRastreo, app: primera.id,
-                                  valor: Double(primera.dominiosRastreo),
-                                  detalle: primera.dominios.filter(rastreo.contains)))
+                                  valor: Double(primera.registrablesRastreo),
+                                  detalle: primera.reguero.filter(\.esRastreo).map(\.registrable)))
         }
 
         // H2.
@@ -121,7 +120,7 @@ enum Hallazgos {
 public struct Comparacion: Sendable, Codable, Equatable {
     /// Ids de apps que no aparecían en el informe anterior, ordenados.
     public var appsNuevas: [String]
-    /// Por app presente en los dos informes: dominios de rastreo que antes no contactaba.
+    /// Por app presente en los dos informes: dominios registrables de rastreo que antes no contactaba.
     public var rastreoNuevo: [String: [String]]
     /// Por app presente en los dos informes: sensores que antes no usaba.
     public var sensoresNuevos: [String: [Categoria]]
@@ -148,10 +147,10 @@ public enum Comparador {
                 cambios.appsNuevas.append(app.id)
                 continue
             }
-            let vistos = Set(antes.dominios)
-            let nuevos = app.dominios.filter {
-                !vistos.contains($0) && actual.dominio($0)?.esRastreo == true
-            }.sorted()
+            // Por dominio registrable: muchos servicios cambian de nombre de host cada día.
+            let vistos = Set(antes.reguero.filter(\.esRastreo).map(\.registrable))
+            let nuevos = app.reguero.filter { $0.esRastreo && !vistos.contains($0.registrable) }
+                .map(\.registrable).sorted()
             if !nuevos.isEmpty { cambios.rastreoNuevo[app.id] = nuevos }
             let usados = Set(antes.sensores.map(\.categoria))
             let sensores = app.sensores.map(\.categoria).filter { !usados.contains($0) }.sorted()

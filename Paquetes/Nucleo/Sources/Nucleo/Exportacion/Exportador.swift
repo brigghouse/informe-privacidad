@@ -108,13 +108,13 @@ public enum Exportador {
                  + t("\(a.totales.dominiosRastreo) nombres de host", "\(a.totales.dominiosRastreo) host names") + ")")
         l.append("")
 
-        let conRastreo = a.apps.filter { $0.dominiosRastreo > 0 }.prefix(5)
+        let conRastreo = a.apps.filter { $0.registrablesRastreo > 0 }.prefix(5)
         if !conRastreo.isEmpty {
             l.append("## " + t("Apps con más dominios de rastreo", "Apps with the most tracking domains"))
             l.append("")
             for app in conRastreo {
-                l.append("- \(limpio(app.nombre)) (`\(limpio(app.id))`): \(app.dominiosRastreo) "
-                         + t("de", "of") + " \(app.dominios.count)")
+                l.append("- \(limpio(app.nombre)) (`\(limpio(app.id))`): \(app.registrablesRastreo) "
+                         + t("de", "of") + " \(app.reguero.count)")
             }
             l.append("")
         }
@@ -171,7 +171,7 @@ public enum Exportador {
         l.append(t("Una señal de rastreo indica que Apple, una lista pública o el catálogo de Reguero señalan el dominio. No dice qué datos se enviaron ni que haya nada indebido: puede ser normal según la app.",
                    "A tracking signal means that Apple, a public list or Reguero's catalogue flags the domain. It does not say what data was sent or that anything is wrong: it can be normal depending on the app."))
         l.append("")
-        l.append(t("Fuentes", "Sources") + " (\(a.informe.versionListas)): "
+        l.append(t("Fuentes", "Sources") + " (\(Fuentes.versionListas)): "
                  + Fuentes.todas().filter { $0.id != "psl" }.map { "\($0.nombre) [\($0.licencia)]" }
                     .joined(separator: "; ") + ".")
         l.append(t("Listas EasyPrivacy y EasyList: © The EasyList authors (https://easylist.to/), CC BY-SA 3.0.",

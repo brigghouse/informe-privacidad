@@ -166,9 +166,9 @@ final class HallazgosTests: XCTestCase {
     private func reglas(_ a: Analisis) -> [ReglaHallazgo] { a.hallazgos.map(\.regla) }
 
     func testH1MasRastreo() {
-        let tres = Apoyo.analisis(red: ["a", "b", "c"].map { Apoyo.red("app", "\($0).rastreador.test") })
+        let tres = Apoyo.analisis(red: ["rastreador.test", "anuncios.test", "analitica.test"].map { Apoyo.red("app", $0) })
         XCTAssertEqual(tres.hallazgos.first { $0.regla == .masRastreo }?.valor, 3)
-        let dos = Apoyo.analisis(red: ["a", "b"].map { Apoyo.red("app", "\($0).rastreador.test") })
+        let dos = Apoyo.analisis(red: ["rastreador.test", "anuncios.test"].map { Apoyo.red("app", $0) })
         XCTAssertFalse(reglas(dos).contains(.masRastreo), "con 2 no llega al umbral")
     }
 
@@ -293,8 +293,8 @@ final class ComparadorTests: XCTestCase {
                   Apoyo.red("b", "api.nube.test"), Apoyo.red("c", "api.nube.test")])
         let c = Comparador.comparar(actual: nuevo, anterior: base)
         XCTAssertEqual(c.appsNuevas, ["c"])
-        XCTAssertEqual(c.rastreoNuevo, ["a": ["b.anuncios.test", "z.rastreador.test"]],
-                       "solo dominios de rastreo que antes no contactaba")
+        XCTAssertEqual(c.rastreoNuevo, ["a": ["anuncios.test"]],
+                       "solo dominios registrables de rastreo que antes no contactaba")
         XCTAssertEqual(c.sensoresNuevos, ["a": [.ubicacion, .otra("bluetooth")]])
         // Lo que desaparece no es un cambio que se muestre.
         XCTAssertTrue(Comparador.comparar(actual: base, anterior: nuevo).sinCambios)
