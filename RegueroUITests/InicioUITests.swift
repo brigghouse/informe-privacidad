@@ -38,25 +38,21 @@ final class InicioUITests: XCTestCase {
     }
 
     @MainActor
-    func testAlArrancarSinInformesSeVeLaBienvenidaYLuegoElInicioVacio() {
+    func testSinInformesSeOfreceImportarElEjemploYLaGuia() {
         let app = lanzar(["-reiniciar"])
-        buscar(app, "bienvenida.siguiente", espera: 30).tap()
-        buscar(app, "bienvenida.siguiente").tap()
-        buscar(app, "bienvenida.empezar").tap()
-        buscar(app, "inicio.vacio.titulo")
+        buscar(app, "inicio.vacio.titulo", espera: 30)
         XCTAssertTrue(elemento(app, "inicio.importar").exists)
-        XCTAssertTrue(elemento(app, "inicio.guia").exists)
+        buscar(app, "inicio.guia").tap()
+        buscar(app, "guia.paso.1")
     }
 
     @MainActor
-    func testDeLaBienvenidaAlResumenDelEjemplo() {
+    func testDelInicioAlResumenDelEjemplo() {
         let app = lanzar(["-reiniciar"])
-        buscar(app, "bienvenida.saltar", espera: 30).tap()
-        buscar(app, "inicio.ejemplo").tap()
+        buscar(app, "inicio.ejemplo", espera: 30).tap()
         buscar(app, "banda.ejemplo", espera: 30)
-        for cifra in ["apps", "accesos", "dominios", "rastreo"] {
-            let casilla = buscar(app, "resumen.cifra." + cifra)
-            let valor = (casilla.value as? String) ?? ""
+        for cifra in ["resumen.grafico.total", "resumen.rastreo"] {
+            let valor = (buscar(app, cifra).value as? String) ?? ""
             XCTAssertFalse(valor.isEmpty || valor == "0", "La cifra \(cifra) está vacía")
         }
     }
@@ -64,7 +60,7 @@ final class InicioUITests: XCTestCase {
     @MainActor
     func testBuscarLaLinternaYVerSusNueveDominiosDeRastreo() {
         let app = lanzar(["-reiniciar", "-ejemplo"])
-        buscar(app, "resumen.cifra.apps", espera: 30)
+        buscar(app, "resumen.grafico.total", espera: 30)
         tocarPestana(app, 1)
         let campo = app.searchFields.firstMatch
         XCTAssertTrue(campo.waitForExistence(timeout: 15), "No hay campo de búsqueda")
@@ -78,8 +74,9 @@ final class InicioUITests: XCTestCase {
     @MainActor
     func testFiltrarDominiosDeRastreoYVerLaFuenteDeLaSenal() {
         let app = lanzar(["-reiniciar", "-ejemplo"])
-        buscar(app, "resumen.cifra.apps", espera: 30)
+        buscar(app, "resumen.grafico.total", espera: 30)
         tocarPestana(app, 2)
+        buscar(app, "dominios.filtro").tap()
         buscar(app, "dominios.filtro.rastreo").tap()
         let fila = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'dominio.fila.'")).firstMatch
@@ -90,11 +87,12 @@ final class InicioUITests: XCTestCase {
     }
 
     @MainActor
-    func testLaPestanaDeSensoresMuestraCategorias() {
+    func testDelResumenALasSesionesDeUnSensor() {
         let app = lanzar(["-reiniciar", "-ejemplo"])
-        buscar(app, "resumen.cifra.apps", espera: 30)
-        tocarPestana(app, 3)
-        buscar(app, "sensores.titular.ubicacion")
+        buscar(app, "resumen.sensor.ubicacion", espera: 30).tap()
+        buscar(app, "sensores.dia.ubicacion.total")
+        buscar(app, "sensor.app.com.example.tiempo").tap()
+        buscar(app, "sesiones.grafico")
     }
 
     @MainActor
@@ -110,7 +108,8 @@ final class InicioUITests: XCTestCase {
     @MainActor
     func testBorrarTodoVuelveAlInicioSinInformes() {
         let app = lanzar(["-reiniciar", "-ejemplo"])
-        buscar(app, "resumen.ajustes", espera: 30).tap()
+        buscar(app, "resumen.mas", espera: 30).tap()
+        buscar(app, "resumen.ajustes").tap()
         buscar(app, "ajustes.borrar").tap()
         let confirmar = app.buttons["Borrar todo"].firstMatch
         XCTAssertTrue(confirmar.waitForExistence(timeout: 10), "No aparece la confirmación")

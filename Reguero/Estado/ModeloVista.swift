@@ -22,17 +22,17 @@ enum CategoriaVista: Hashable, Sendable {
         }
     }
 
-    /// Símbolo SF de la sección 8.1 del diseño.
+    /// Símbolo SF, siempre relleno.
     var simbolo: String {
         switch self {
-        case .camara: return "camera"
-        case .contactos: return "person.crop.circle"
-        case .ubicacion: return "location"
+        case .camara: return "camera.fill"
+        case .contactos: return "person.crop.circle.fill"
+        case .ubicacion: return "location.fill"
         case .multimedia: return "music.note"
-        case .microfono: return "mic"
-        case .fotos: return "photo.on.rectangle"
-        case .grabacionPantalla: return "record.circle"
-        case .otra: return "questionmark.circle"
+        case .microfono: return "mic.fill"
+        case .fotos: return "photo.fill"
+        case .grabacionPantalla: return "record.circle.fill"
+        case .otra: return "questionmark.circle.fill"
         }
     }
 
@@ -184,12 +184,6 @@ struct ParBruto: Hashable, Sendable {
     let valor: String
 }
 
-/// Punto del reguero: un dominio con el que habló una app.
-struct PuntoReguero: Hashable, Sendable {
-    let veces: Int
-    let esRastreo: Bool
-}
-
 struct AppVista: Identifiable, Hashable, Sendable {
     let id: String
     let nombreDeducido: String
@@ -197,7 +191,6 @@ struct AppVista: Identifiable, Hashable, Sendable {
     /// Dominios registrables con los que habló, de más a menos veces.
     let dominios: [String]
     let dominiosRastreo: Int
-    let reguero: [PuntoReguero]
     /// Señales de los hosts con los que habló esta app, por dominio registrable. Otra app puede
     /// haber hablado con un subdominio señalado que esta no tocó.
     var senales: [String: [SenalVista]] = [:]

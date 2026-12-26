@@ -2,7 +2,7 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 enum Pestana: Hashable {
-    case resumen, apps, dominios, sensores
+    case resumen, apps, dominios
 }
 
 /// Pestaña elegida; la comparten las pantallas que saltan de una a otra («Ver todas las apps»).
@@ -13,13 +13,19 @@ final class Navegacion {
 }
 
 extension View {
-    /// Destinos comunes a las cuatro pestañas: ficha de app y ficha de dominio.
+    /// Destinos comunes a las tres pestañas.
     func destinos(_ informe: InformeVista) -> some View {
         navigationDestination(for: RutaApp.self) { ruta in
             FichaAppVista(informe: informe, idApp: ruta.id)
         }
         .navigationDestination(for: RutaDominio.self) { ruta in
             FichaDominioVista(informe: informe, registrable: ruta.registrable)
+        }
+        .navigationDestination(for: RutaSensor.self) { ruta in
+            SensorVista(informe: informe, categoria: ruta.categoria)
+        }
+        .navigationDestination(for: RutaSesiones.self) { ruta in
+            SesionesVista(informe: informe, idApp: ruta.app, categoria: ruta.categoria)
         }
     }
 

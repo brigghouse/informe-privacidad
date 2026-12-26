@@ -1,19 +1,36 @@
 {
   "sourceLanguage" : "es",
   "strings" : {
-    "ajustes.bienvenida" : {
+    "accesos.otros" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See the welcome screens"
+            "value" : "%@ accesses"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver la bienvenida"
+            "value" : "%@ accesos"
+          }
+        }
+      }
+    },
+    "accesos.uno" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ access"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ acceso"
           }
         }
       }
@@ -194,13 +211,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What this report does not tell you"
+            "value" : "What the report does not say"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Qué no te dice este informe"
+            "value" : "Qué no dice el informe"
           }
         }
       }
@@ -211,13 +228,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Understand"
+            "value" : "Help"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entender"
+            "value" : "Ayuda"
           }
         }
       }
@@ -290,23 +307,6 @@
         }
       }
     },
-    "app.accesible.rastreo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ tracking domains out of %2$@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ dominios de rastreo de %2$@"
-          }
-        }
-      }
-    },
     "app.accesible.sensores" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -324,7 +324,75 @@
         }
       }
     },
-    "app.accesible.sinred" : {
+    "app.dominios.otros" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ of %1$@ domains with tracking signals"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ de %1$@ dominios con señales de rastreo"
+          }
+        }
+      }
+    },
+    "app.dominios.sin.otros" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ domains with no signals"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ dominios sin señales"
+          }
+        }
+      }
+    },
+    "app.dominios.sin.uno" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ domain with no signals"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ dominio sin señales"
+          }
+        }
+      }
+    },
+    "app.dominios.uno" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ domain, with tracking signals"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ dominio, con señales de rastreo"
+          }
+        }
+      }
+    },
+    "app.sinred" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -388,6 +456,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ app"
+          }
+        }
+      }
+    },
+    "apps.leyenda" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The bar shows each app’s domains. The colored part has tracking signals."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La barra son los dominios de cada app. En color, los que tienen señales de rastreo."
           }
         }
       }
@@ -456,227 +541,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Más rastreo"
-          }
-        }
-      }
-    },
-    "apps.vacio.texto" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Try another word or part of the identifier."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prueba con otra palabra o con parte del identificador."
-          }
-        }
-      }
-    },
-    "apps.vacio.titulo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No app matches “%@”"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ninguna app coincide con “%@”"
-          }
-        }
-      }
-    },
-    "banda.ejemplo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sample report · Made-up data"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Informe de ejemplo · Datos inventados"
-          }
-        }
-      }
-    },
-    "bienvenida.1.texto" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iOS notes which apps use the camera, the mic or your location, and which domains they talk to. It keeps 7 days."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iOS apunta qué apps usan la cámara, el micro o la ubicación, y con qué dominios hablan. Lo guarda 7 días."
-          }
-        }
-      }
-    },
-    "bienvenida.1.titulo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your iPhone already keeps count"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu iPhone ya lleva la cuenta"
-          }
-        }
-      }
-    },
-    "bienvenida.2.texto" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You export that report from Settings. Reguero reads it on your iPhone and tells you who flags each domain and, when known, who owns it."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tú exportas ese informe desde Ajustes. Reguero lo lee en tu iPhone y te dice quién señala cada dominio y, si se sabe, de quién es."
-          }
-        }
-      }
-    },
-    "bienvenida.2.titulo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reguero explains it"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Reguero te lo explica"
-          }
-        }
-      }
-    },
-    "bienvenida.3.texto" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It watches nothing live, blocks nothing and cannot tell what data was sent: only that a connection happened. It does not use the internet."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No vigila nada en directo, no bloquea y no sabe qué datos se enviaron: solo que hubo conexión. No usa internet."
-          }
-        }
-      }
-    },
-    "bienvenida.3.titulo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "What Reguero does not do"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lo que Reguero no hace"
-          }
-        }
-      }
-    },
-    "bienvenida.empezar" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Get started"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empezar"
-          }
-        }
-      }
-    },
-    "bienvenida.pagina" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Page %1$@ of %2$@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Página %1$@ de %2$@"
-          }
-        }
-      }
-    },
-    "bienvenida.saltar" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skip"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saltar"
-          }
-        }
-      }
-    },
-    "bienvenida.siguiente" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Next"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Siguiente"
           }
         }
       }
@@ -1044,13 +908,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Both reports say the same in what we compare."
+            "value" : "%@: no new apps, sensors or tracking domains."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los dos informes dicen lo mismo en lo que comparamos."
+            "value" : "%@: ni apps, ni sensores, ni dominios de rastreo nuevos."
           }
         }
       }
@@ -1106,19 +970,19 @@
         }
       }
     },
-    "comun.copiar" : {
+    "comun.entendido" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copy"
+            "value" : "OK"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Copiar"
+            "value" : "Entendido"
           }
         }
       }
@@ -1140,53 +1004,19 @@
         }
       }
     },
-    "dominio.apps.otros" : {
+    "comun.mas" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ apps"
+            "value" : "More"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ apps"
-          }
-        }
-      }
-    },
-    "dominio.apps.todas" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "See all %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver las %@"
-          }
-        }
-      }
-    },
-    "dominio.apps.uno" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ app"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ app"
+            "value" : "Más"
           }
         }
       }
@@ -1242,23 +1072,6 @@
         }
       }
     },
-    "dominios.cuenta.rastreo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ tracking"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ de rastreo"
-          }
-        }
-      }
-    },
     "dominios.cuenta.uno" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1272,6 +1085,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ dominio"
+          }
+        }
+      }
+    },
+    "dominios.filtro" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filter"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filtrar"
           }
         }
       }
@@ -1299,13 +1129,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tracking"
+            "value" : "With tracking signals"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "De rastreo"
+            "value" : "Con señales de rastreo"
           }
         }
       }
@@ -1361,19 +1191,19 @@
         }
       }
     },
-    "dominios.vacio.texto" : {
+    "dominios.leyenda" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Change the filter or the search."
+            "value" : "The flag marks domains with tracking signals."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cambia el filtro o la búsqueda."
+            "value" : "La bandera marca los dominios con señales de rastreo."
           }
         }
       }
@@ -1391,6 +1221,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ningún dominio coincide"
+          }
+        }
+      }
+    },
+    "dominios.vacio.todos" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show all"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver todos"
+          }
+        }
+      }
+    },
+    "dominios.veces" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Times"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Veces"
           }
         }
       }
@@ -1480,23 +1344,6 @@
         }
       }
     },
-    "eje.categoria" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Category"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Categoría"
-          }
-        }
-      }
-    },
     "eje.dia" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -1544,6 +1391,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ h"
+          }
+        }
+      }
+    },
+    "ejemplo.pie" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample report with made-up data."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe de ejemplo con datos inventados."
+          }
+        }
+      }
+    },
+    "ejemplo.texto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The apps and the data are made up."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las apps y los datos son inventados."
+          }
+        }
+      }
+    },
+    "ejemplo.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sample report"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informe de ejemplo"
           }
         }
       }
@@ -2098,13 +1996,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sensor accesses (CSV)"
+            "value" : "Accesses (CSV)"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Accesos a sensores (CSV)"
+            "value" : "Accesos (CSV)"
           }
         }
       }
@@ -2115,13 +2013,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "These files say which apps you use and which domains they talked to, including websites you opened. Share them only with people you want to see that."
+            "value" : "They say which apps you use and which domains they talked to, including websites you opened. Share them only with people you want to see that."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Estos ficheros dicen qué apps usas y con qué dominios hablaron, también las webs que abriste. Compártelos solo con quien quieras que lo vea."
+            "value" : "Dicen qué apps usas y con qué dominios hablaron, también las webs que abriste. Compártelos solo con quien quieras que lo vea."
           }
         }
       }
@@ -2166,13 +2064,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Summary as text (Markdown)"
+            "value" : "Summary (Markdown)"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Resumen en texto (Markdown)"
+            "value" : "Resumen (Markdown)"
           }
         }
       }
@@ -2228,91 +2126,6 @@
         }
       }
     },
-    "ficha.app.frase" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It talked to %1$@ domains; %2$@ have tracking signals."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Habló con %1$@ dominios; %2$@ tienen señales de rastreo."
-          }
-        }
-      }
-    },
-    "ficha.app.hacer.1" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Open Settings, go to Privacy & Security and review which permissions this app has: location, camera, microphone, photos, contacts."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre Ajustes, entra en Privacidad y seguridad y revisa qué permisos tiene esta app: ubicación, cámara, micrófono, fotos, contactos."
-          }
-        }
-      }
-    },
-    "ficha.app.hacer.2" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remove the permissions you do not need. For location you can choose to allow it only while the app is open."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quita los permisos que no necesites. Para la ubicación puedes elegir que solo la use mientras la tienes abierta."
-          }
-        }
-      }
-    },
-    "ficha.app.hacer.3" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "In Privacy & Security, Tracking, you can stop apps from asking to track you."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En Privacidad y seguridad, Rastreo, puedes impedir que las apps pidan rastrearte."
-          }
-        }
-      }
-    },
-    "ficha.app.hacer.4" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "If you do not use it, delete it. Reguero changes no settings and blocks nothing: it only tells you."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Si no la usas, bórrala. Reguero no cambia ajustes ni bloquea nada: solo te lo cuenta."
-          }
-        }
-      }
-    },
     "ficha.app.renombrar" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2353,30 +2166,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The report only carries the identifier. The name you set is stored on this iPhone. Leave it empty to go back to the inferred one."
+            "value" : "The report only carries the identifier. Leave it empty to go back to the inferred name."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El informe solo trae el identificador. El nombre que pongas se guarda en este iPhone. Déjalo vacío para volver al deducido."
-          }
-        }
-      }
-    },
-    "ficha.app.seccion.dominios" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Domains"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dominios"
+            "value" : "El informe solo trae el identificador. Déjalo vacío para volver al nombre deducido."
           }
         }
       }
@@ -2415,36 +2211,19 @@
         }
       }
     },
-    "ficha.app.sin.dominios" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No network activity is recorded in this period."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No consta actividad de red en este periodo."
-          }
-        }
-      }
-    },
     "ficha.app.sin.sensores" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No sensor or data use is recorded in this period."
+            "value" : "No use recorded in this period."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No consta uso de sensores ni datos en este periodo."
+            "value" : "No consta uso en este periodo."
           }
         }
       }
@@ -2483,36 +2262,53 @@
         }
       }
     },
+    "ficha.dominio.desconocida" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desconocida"
+          }
+        }
+      }
+    },
     "ficha.dominio.dueno" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS names the owner as: %@"
+            "value" : "%@, according to iOS"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS indica como dueño: %@"
+            "value" : "%@, según iOS"
           }
         }
       }
     },
-    "ficha.dominio.falta.texto" : {
+    "ficha.dominio.empresa" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You may have switched reports."
+            "value" : "Company"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Puede que hayas cambiado de informe."
+            "value" : "Empresa"
           }
         }
       }
@@ -2551,53 +2347,19 @@
         }
       }
     },
-    "ficha.dominio.primera.ultima" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "First: %1$@ · last: %2$@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Primera vez: %1$@ · última: %2$@"
-          }
-        }
-      }
-    },
-    "ficha.dominio.seccion.apps" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apps that contacted it"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apps que lo contactaron"
-          }
-        }
-      }
-    },
     "ficha.dominio.seccion.senales" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Signals"
+            "value" : "Who flags it"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Señales"
+            "value" : "Quién lo señala"
           }
         }
       }
@@ -2636,19 +2398,53 @@
         }
       }
     },
+    "ficha.dominio.servicio" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Service"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicio"
+          }
+        }
+      }
+    },
     "ficha.dominio.sin.senales" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No known signals. That does not say it is harmless: only that none of our sources names it."
+            "value" : "That does not mean it is harmless, only that none of our sources names it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sin señales conocidas. Eso no dice que sea inofensivo: solo que ninguna de nuestras fuentes lo nombra."
+            "value" : "No quiere decir que sea inofensivo, solo que ninguna de nuestras fuentes lo nombra."
+          }
+        }
+      }
+    },
+    "ficha.dominio.tipo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Type"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tipo"
           }
         }
       }
@@ -2670,36 +2466,19 @@
         }
       }
     },
-    "ficha.dominio.una.app.otros" : {
+    "ficha.dominio.veces" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only %2$@ contacted it: %1$@ times."
+            "value" : "Times each app contacted it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Solo %2$@ lo contactó: %1$@ veces."
-          }
-        }
-      }
-    },
-    "ficha.dominio.una.app.uno" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Only %2$@ contacted it: %1$@ time."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo %2$@ lo contactó: %1$@ vez."
+            "value" : "Veces que cada app lo contactó."
           }
         }
       }
@@ -2727,47 +2506,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It comes in your own report. It is not a Reguero list."
+            "value" : "It comes in your own report."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Viene en tu propio informe. No es una lista de Reguero."
-          }
-        }
-      }
-    },
-    "fuentes.datos.pendiente" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The domain lists are not loaded in this version."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las listas de dominios no están cargadas en esta versión."
-          }
-        }
-      }
-    },
-    "fuentes.entrada" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Every mark in Reguero comes from one of these sources. Here are their license and date."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada marca de Reguero viene de una de estas fuentes. Aquí están su licencia y su fecha."
+            "value" : "Viene en tu propio informe."
           }
         }
       }
@@ -2819,6 +2564,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fecha: %@"
+          }
+        }
+      }
+    },
+    "fuentes.icono" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icon glyph: Material Symbols, Google, Apache 2.0, modified"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glifo del icono: Material Symbols, Google, Apache 2.0, modificado"
           }
         }
       }
@@ -2880,13 +2642,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reguero’s code is published under the MIT license. The icon, signal glyphs, drawings and sample report are our own work (CC0). Sensor symbols are SF Symbols, from the system. Reguero is independent: neither Apple nor the companies it names endorse it."
+            "value" : "Reguero’s code is published under the MIT license and the sample report under CC0. Reguero is independent: neither Apple nor the companies it names endorse it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El código de Reguero se publica bajo licencia MIT. El icono, los glifos de señal, los dibujos y el informe de ejemplo son obra propia (CC0). Los símbolos de sensores son SF Symbols, del sistema. Reguero es independiente: ni Apple ni las empresas que nombra lo avalan."
+            "value" : "El código de Reguero se publica con licencia MIT y el informe de ejemplo, con CC0. Reguero es independiente: ni Apple ni las empresas que nombra lo avalan."
           }
         }
       }
@@ -2914,52 +2676,18 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Our own work"
+            "value" : "App"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Obra propia"
+            "value" : "App"
           }
         }
       }
     },
-    "fuentes.seccion.tipografias" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Typefaces"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tipografías"
-          }
-        }
-      }
-    },
-    "fuentes.ver.licencia" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Read the license"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver la licencia"
-          }
-        }
-      }
-    },
-    "glosario.apple.definicion" : {
+    "glosario.apple.texto" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -2976,7 +2704,7 @@
         }
       }
     },
-    "glosario.apple.termino" : {
+    "glosario.apple.titulo" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -2993,7 +2721,7 @@
         }
       }
     },
-    "glosario.catalogo.definicion" : {
+    "glosario.catalogo.texto" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3010,7 +2738,7 @@
         }
       }
     },
-    "glosario.catalogo.termino" : {
+    "glosario.catalogo.titulo" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3027,7 +2755,7 @@
         }
       }
     },
-    "glosario.dominio.definicion" : {
+    "glosario.dominio.texto" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3044,7 +2772,7 @@
         }
       }
     },
-    "glosario.dominio.termino" : {
+    "glosario.dominio.titulo" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3061,7 +2789,7 @@
         }
       }
     },
-    "glosario.lista.definicion" : {
+    "glosario.lista.texto" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3078,7 +2806,7 @@
         }
       }
     },
-    "glosario.lista.termino" : {
+    "glosario.lista.titulo" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3095,41 +2823,7 @@
         }
       }
     },
-    "glosario.madrugada.definicion" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Between 12 and 6 am, your iPhone’s time."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Entre las 0:00 y las 6:00, hora de tu iPhone."
-          }
-        }
-      }
-    },
-    "glosario.madrugada.termino" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Overnight"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "De madrugada"
-          }
-        }
-      }
-    },
-    "glosario.ndjson.definicion" : {
+    "glosario.ndjson.texto" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3146,7 +2840,7 @@
         }
       }
     },
-    "glosario.ndjson.termino" : {
+    "glosario.ndjson.titulo" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3163,7 +2857,7 @@
         }
       }
     },
-    "glosario.rastreo.definicion" : {
+    "glosario.rastreo.texto" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3180,7 +2874,7 @@
         }
       }
     },
-    "glosario.rastreo.termino" : {
+    "glosario.rastreo.titulo" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3197,7 +2891,7 @@
         }
       }
     },
-    "glosario.registrable.definicion" : {
+    "glosario.registrable.texto" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3214,7 +2908,7 @@
         }
       }
     },
-    "glosario.registrable.termino" : {
+    "glosario.registrable.titulo" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3231,7 +2925,7 @@
         }
       }
     },
-    "glosario.senal.definicion" : {
+    "glosario.senal.texto" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3248,7 +2942,7 @@
         }
       }
     },
-    "glosario.senal.termino" : {
+    "glosario.senal.titulo" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3265,41 +2959,7 @@
         }
       }
     },
-    "glosario.sesion.definicion" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "One use of a sensor or data, from start to end. If the end is missing it shows “no end recorded”."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un uso de un sensor o dato, desde que empieza hasta que acaba. Si falta el final, se muestra «sin cierre registrado»."
-          }
-        }
-      }
-    },
-    "glosario.sesion.termino" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Session"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sesión"
-          }
-        }
-      }
-    },
-    "glosario.web.definicion" : {
+    "glosario.web.texto" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3316,7 +2976,7 @@
         }
       }
     },
-    "glosario.web.termino" : {
+    "glosario.web.titulo" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -3333,53 +2993,19 @@
         }
       }
     },
-    "grafico.ver.grafico" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show as chart"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver como gráfico"
-          }
-        }
-      }
-    },
-    "grafico.ver.tabla" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Show as table"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver como tabla"
-          }
-        }
-      }
-    },
     "guia.1.texto" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open Settings, go to Privacy & Security and find App Privacy Report near the bottom. Turn it on."
+            "value" : "In Settings, open Privacy & Security and then App Privacy Report, near the bottom."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Abre Ajustes, entra en Privacidad y seguridad y busca, al final, Informe de privacidad de las apps. Actívalo."
+            "value" : "En Ajustes, entra en Privacidad y seguridad y, al final, en Informe de privacidad de las apps."
           }
         }
       }
@@ -3407,13 +3033,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS starts taking notes when you turn it on and keeps the last 7 days. Use your iPhone as usual."
+            "value" : "iOS starts recording when you turn it on and keeps the last 7 days."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS empieza a apuntar desde que lo activas y guarda los últimos 7 días. Usa el iPhone como siempre."
+            "value" : "iOS apunta desde que lo activas y guarda los últimos 7 días."
           }
         }
       }
@@ -3441,13 +3067,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Go back to that Settings screen. Depending on your iOS version, the option to save the activity is in the share button at the top or at the bottom of the screen. Save the file to Files: it ends in .ndjson."
+            "value" : "On that same screen, use the share button at the top or the save option at the bottom. Save it to Files: it ends in .ndjson."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vuelve a esa pantalla de Ajustes. Según tu versión de iOS, la opción para guardar la actividad está en el botón de compartir de arriba o al final de la pantalla. Guarda el fichero en Archivos: termina en .ndjson."
+            "value" : "En esa misma pantalla, usa el botón de compartir de arriba o la opción de guardar del final. Guárdalo en Archivos: termina en .ndjson."
           }
         }
       }
@@ -3475,13 +3101,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tap Import report and choose the file. You can also tap it in Files and pick Reguero when sharing. The file is read on your iPhone and is not sent anywhere."
+            "value" : "Choose the file in Files. It is read on your iPhone and is not sent anywhere."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toca Importar informe y elige el fichero. También puedes tocarlo en Archivos y elegir Reguero al compartirlo. El fichero se lee en tu iPhone y no se envía a ningún sitio."
+            "value" : "Elige el fichero en Archivos. Se lee en tu iPhone y no se envía a ningún sitio."
           }
         }
       }
@@ -3492,13 +3118,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Open it in Reguero"
+            "value" : "Import it here"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ábrelo en Reguero"
+            "value" : "Impórtalo aquí"
           }
         }
       }
@@ -3516,40 +3142,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Si desactivas el informe en Ajustes, iOS borra lo acumulado."
-          }
-        }
-      }
-    },
-    "guia.dibujo.dias" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "7 days"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "7 días"
-          }
-        }
-      }
-    },
-    "guia.entrada" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iOS creates the report, not Reguero. These are the steps to turn it on and bring it here."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "El informe lo crea iOS, no Reguero. Estos son los pasos para activarlo y traerlo aquí."
           }
         }
       }
@@ -3577,7 +3169,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Getting the report"
+            "value" : "Get the report"
           }
         },
         "es" : {
@@ -3588,19 +3180,138 @@
         }
       }
     },
+    "hacer.1.texto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Settings, Privacy & Security, remove the ones it does not need."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En Ajustes, Privacidad y seguridad, quita los que no necesite."
+          }
+        }
+      }
+    },
+    "hacer.1.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Review its permissions"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa sus permisos"
+          }
+        }
+      }
+    },
+    "hacer.2.texto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can allow it only while you use the app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puedes permitirla solo mientras usas la app."
+          }
+        }
+      }
+    },
+    "hacer.2.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limit location"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limita la ubicación"
+          }
+        }
+      }
+    },
+    "hacer.3.texto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Privacy & Security, Tracking."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En Privacidad y seguridad, Rastreo."
+          }
+        }
+      }
+    },
+    "hacer.3.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop tracking requests"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impide que pida rastrearte"
+          }
+        }
+      }
+    },
+    "hacer.pie" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reguero changes no settings and blocks nothing."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reguero no cambia ajustes ni bloquea nada."
+          }
+        }
+      }
+    },
     "hallazgo.dominioComun.matiz" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The same service inside several apps may link what you do in them."
+            "value" : "A service present in several apps may link what you do in them."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un mismo servicio presente en varias apps puede relacionar lo que haces en ellas."
+            "value" : "Un servicio presente en varias apps puede relacionar lo que haces en ellas."
           }
         }
       }
@@ -3662,13 +3373,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Between 12 and 6 am. This can be normal if you used it then or if it works in the background."
+            "value" : "Between 12 and 6 am. This can be normal if you used it then."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Entre las 0:00 y las 6:00. Puede ser normal si la usaste a esa hora o si trabaja en segundo plano."
+            "value" : "Entre las 0:00 y las 6:00. Puede ser normal si la usaste a esa hora."
           }
         }
       }
@@ -3679,13 +3390,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It is the app with the most. This can be normal if it shows ads or measures usage."
+            "value" : "This can be normal if it shows ads or measures usage."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Es la app con más. Puede ser normal si muestra anuncios o mide su uso."
+            "value" : "Puede ser normal si muestra anuncios o mide su uso."
           }
         }
       }
@@ -3702,7 +3413,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%2$@ habló con %1$@ dominios que tienen señales de rastreo"
+            "value" : "%2$@ habló con %1$@ dominios con señales de rastreo"
           }
         }
       }
@@ -3719,7 +3430,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%2$@ habló con %1$@ dominio que tiene señales de rastreo"
+            "value" : "%2$@ habló con %1$@ dominio con señales de rastreo"
           }
         }
       }
@@ -3815,13 +3526,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "That does not make them harmless: only that none of our sources names their domains."
+            "value" : "That does not mean they are harmless, only that no source names their domains."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eso no las declara inofensivas: solo que ninguna de nuestras fuentes nombra sus dominios."
+            "value" : "No quiere decir que sean inofensivas, solo que ninguna fuente nombra sus dominios."
           }
         }
       }
@@ -3832,13 +3543,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ apps talked to no flagged domain"
+            "value" : "%@ apps with no flagged domains"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ apps no hablaron con ningún dominio señalado"
+            "value" : "%@ apps sin dominios señalados"
           }
         }
       }
@@ -3849,13 +3560,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ app talked to no flagged domain"
+            "value" : "%@ app with no flagged domains"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ app no habló con ningún dominio señalado"
+            "value" : "%@ app sin dominios señalados"
           }
         }
       }
@@ -3928,57 +3639,6 @@
         }
       }
     },
-    "informes.activo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Active"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Activo"
-          }
-        }
-      }
-    },
-    "informes.apps.otros" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ apps"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ apps"
-          }
-        }
-      }
-    },
-    "informes.apps.uno" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ app"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ app"
-          }
-        }
-      }
-    },
     "informes.borrar" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4047,6 +3707,23 @@
         }
       }
     },
+    "informes.cargar.ejemplo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Load the sample report"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargar el informe de ejemplo"
+          }
+        }
+      }
+    },
     "informes.comparar" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -4070,47 +3747,30 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Another saved report from earlier dates is needed. The sample is not compared with yours."
+            "value" : "You need another report from earlier dates."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hace falta otro informe guardado de fechas anteriores. El de ejemplo no se compara con los tuyos."
+            "value" : "Necesitas otro informe de fechas anteriores."
           }
         }
       }
     },
-    "informes.ejemplo" : {
+    "informes.detalle" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sample"
+            "value" : "%1$@, imported %2$@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ejemplo"
-          }
-        }
-      }
-    },
-    "informes.importado" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Imported %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importado el %@"
+            "value" : "%1$@, importado el %2$@"
           }
         }
       }
@@ -4132,36 +3792,104 @@
         }
       }
     },
-    "informes.vacio.texto" : {
+    "inicio.1.texto" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Import one with the button above."
+            "value" : "Which apps use the camera, the microphone or your location, and when."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Importa uno con el botón de arriba."
+            "value" : "Qué apps usan la cámara, el micrófono o tu ubicación, y cuándo."
           }
         }
       }
     },
-    "informes.vacio.titulo" : {
+    "inicio.1.titulo" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No saved reports"
+            "value" : "Sensors and data"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No hay informes guardados"
+            "value" : "Sensores y datos"
+          }
+        }
+      }
+    },
+    "inicio.2.texto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which domains each app talks to, and which have tracking signals."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con qué dominios habla cada app y cuáles tienen señales de rastreo."
+          }
+        }
+      }
+    },
+    "inicio.2.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connections"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conexiones"
+          }
+        }
+      }
+    },
+    "inicio.3.texto" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It reads the report iOS keeps. Nothing leaves your device."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lee el informe que guarda iOS. Nada sale de aquí."
+          }
+        }
+      }
+    },
+    "inicio.3.titulo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only on your iPhone"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo en tu iPhone"
           }
         }
       }
@@ -4172,13 +3900,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Explore the sample"
+            "value" : "See a sample"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Explorar el ejemplo"
+            "value" : "Ver un ejemplo"
           }
         }
       }
@@ -4189,13 +3917,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "How do I get the report"
+            "value" : "How to get the report"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cómo consigo el informe"
+            "value" : "Cómo conseguir el informe"
           }
         }
       }
@@ -4217,87 +3945,19 @@
         }
       }
     },
-    "inicio.pie" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nothing leaves your iPhone."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nada sale de tu iPhone."
-          }
-        }
-      }
-    },
-    "inicio.vacio.texto" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Import your iPhone’s privacy report, or look at a sample one first."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Importa el informe de privacidad de tu iPhone o mira primero uno de ejemplo."
-          }
-        }
-      }
-    },
     "inicio.vacio.titulo" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No report yet"
+            "value" : "See what your apps do"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Todavía no hay ningún informe"
-          }
-        }
-      }
-    },
-    "insignia.rastreo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ tracking"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ de rastreo"
-          }
-        }
-      }
-    },
-    "insignia.sin" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No signals"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sin señales"
+            "value" : "Mira qué hacen tus apps"
           }
         }
       }
@@ -4315,159 +3975,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "de madrugada"
-          }
-        }
-      }
-    },
-    "matriz.accesible" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sensor accesses by day and category: %@ in total"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Accesos a sensores por día y categoría: %@ en total"
-          }
-        }
-      }
-    },
-    "matriz.frase.dia" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@: %2$@, %3$@ to %4$@."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@: %2$@, %3$@ de %4$@."
-          }
-        }
-      }
-    },
-    "matriz.frase.dia.nada" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@: no accesses."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@: sin accesos."
-          }
-        }
-      }
-    },
-    "matriz.frase.otros" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "accesses. Most used: %2$@, %1$@ times."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "accesos. Lo más usado es %2$@: %1$@ veces."
-          }
-        }
-      }
-    },
-    "matriz.frase.unico" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "access: %@."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "acceso: %@."
-          }
-        }
-      }
-    },
-    "matriz.frase.uno" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "accesses. Most used: %2$@, %1$@ time."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "accesos. Lo más usado es %2$@: %1$@ vez."
-          }
-        }
-      }
-    },
-    "matriz.leyenda" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Each dot is a day. The bigger, the more times."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cada punto es un día. Cuanto mayor, más veces."
-          }
-        }
-      }
-    },
-    "matriz.total.otros" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ accesses"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ accesos"
-          }
-        }
-      }
-    },
-    "matriz.total.uno" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ access"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ acceso"
           }
         }
       }
@@ -4519,23 +4026,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Resumen"
-          }
-        }
-      }
-    },
-    "pestana.sensores" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sensors"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sensores"
           }
         }
       }
@@ -4914,36 +4404,53 @@
         }
       }
     },
-    "resumen.apps.ninguna" : {
+    "resumen.accesos" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No app talked to flagged domains."
+            "value" : "Sensor and data accesses"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ninguna app habló con dominios señalados."
+            "value" : "Accesos a sensores y datos"
           }
         }
       }
     },
-    "resumen.apps.todas" : {
+    "resumen.apps.todas.otros" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See all apps"
+            "value" : "See all %@ apps"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver todas las apps"
+            "value" : "Ver las %@ apps"
+          }
+        }
+      }
+    },
+    "resumen.apps.todas.uno" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See %@ app"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver %@ app"
           }
         }
       }
@@ -4988,98 +4495,81 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sensor accesses"
+            "value" : "Accesses"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Accesos a sensores"
+            "value" : "Accesos"
           }
         }
       }
     },
-    "resumen.cifra.apps" : {
+    "resumen.dominios.todos.otros" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apps"
+            "value" : "See all %@ domains"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apps"
+            "value" : "Ver los %@ dominios"
           }
         }
       }
     },
-    "resumen.cifra.dominios" : {
+    "resumen.dominios.todos.uno" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Domains"
+            "value" : "See %@ domain"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dominios"
+            "value" : "Ver %@ dominio"
           }
         }
       }
     },
-    "resumen.cifra.rastreo" : {
+    "resumen.rastreo" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tracking domains"
+            "value" : "%1$@ of %2$@ domains"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dominios de rastreo"
+            "value" : "%1$@ de %2$@ dominios"
           }
         }
       }
     },
-    "resumen.periodo" : {
+    "resumen.rastreo.texto" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · imported %2$@"
+            "value" : "have tracking signals"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ · importado el %2$@"
-          }
-        }
-      }
-    },
-    "resumen.seccion.apps" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apps with the most tracking domains"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apps con más dominios de rastreo"
+            "value" : "tienen señales de rastreo"
           }
         }
       }
@@ -5090,30 +4580,30 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What stands out"
+            "value" : "Worth a look"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lo más llamativo"
+            "value" : "Llama la atención"
           }
         }
       }
     },
-    "resumen.seccion.sensores" : {
+    "resumen.seccion.rastreo" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sensors and data · %@ days"
+            "value" : "Tracking"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sensores y datos · %@ días"
+            "value" : "Rastreo"
           }
         }
       }
@@ -5141,13 +4631,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS marks it in your report as a domain that may collect data across apps and sites"
+            "value" : "In your report, as a domain that may collect data across apps and sites"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS lo marca en tu informe como dominio que puede recopilar datos entre apps y webs"
+            "value" : "En tu informe, como dominio que puede recopilar datos entre apps y webs"
           }
         }
       }
@@ -5175,13 +4665,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reguero’s own catalog; it may contain errors · %@"
+            "value" : "%@. This is our own list and may contain errors"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Catálogo propio de Reguero; puede tener errores · %@"
+            "value" : "%@. Es una lista propia y puede tener errores"
           }
         }
       }
@@ -5226,13 +4716,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EasyList ad servers · list dated %@"
+            "value" : "EasyList, list dated %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EasyList, servidores de anuncios · lista del %@"
+            "value" : "EasyList, lista del %@"
           }
         }
       }
@@ -5260,13 +4750,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EasyPrivacy · list dated %@"
+            "value" : "EasyPrivacy, list dated %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "EasyPrivacy · lista del %@"
+            "value" : "EasyPrivacy, lista del %@"
           }
         }
       }
@@ -5288,121 +4778,19 @@
         }
       }
     },
-    "sensor.sesiones.todas" : {
+    "sensor.tiempo" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "See all %@"
+            "value" : "%@ in total"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ver las %@"
-          }
-        }
-      }
-    },
-    "sensor.titular.madrugada.otros" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ times overnight."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ veces de madrugada."
-          }
-        }
-      }
-    },
-    "sensor.titular.madrugada.uno" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ time overnight."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ vez de madrugada."
-          }
-        }
-      }
-    },
-    "sensor.titular.otros" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It used %2$@ %1$@ times, %3$@ in total."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se usó %2$@ %1$@ veces, %3$@ en total."
-          }
-        }
-      }
-    },
-    "sensor.titular.sintiempo.otros" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It used %2$@ %1$@ times. The report does not say for how long."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se usó %2$@ %1$@ veces. El informe no dice cuánto duraron."
-          }
-        }
-      }
-    },
-    "sensor.titular.sintiempo.uno" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It used %2$@ %1$@ time. The report does not say for how long."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se usó %2$@ %1$@ vez. El informe no dice cuánto duró."
-          }
-        }
-      }
-    },
-    "sensor.titular.uno" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "It used %2$@ %1$@ time, %3$@ in total."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se usó %2$@ %1$@ vez, %3$@ en total."
+            "value" : "%@ en total"
           }
         }
       }
@@ -5413,7 +4801,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Last time: %@"
+            "value" : "Last: %@"
           }
         },
         "es" : {
@@ -5424,75 +4812,7 @@
         }
       }
     },
-    "sensores.titular.apps.otros" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "by %@ apps."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "por %@ apps."
-          }
-        }
-      }
-    },
-    "sensores.titular.apps.uno" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "by %@ app."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "por %@ app."
-          }
-        }
-      }
-    },
-    "sensores.titular.otros" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%2$@: used %1$@ times"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se usó %2$@ %1$@ veces"
-          }
-        }
-      }
-    },
-    "sensores.titular.uno" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%2$@: used %1$@ time"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se usó %2$@ %1$@ vez"
-          }
-        }
-      }
-    },
-    "sensores.vacio.texto" : {
+    "sensores.vacio" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
@@ -5505,23 +4825,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ninguna app usó sensores ni datos en este periodo."
-          }
-        }
-      }
-    },
-    "sensores.vacio.titulo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No sensor accesses"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sin accesos a sensores"
           }
         }
       }
@@ -5985,36 +5288,87 @@
         }
       }
     },
-    "sesion.linea" : {
+    "sesion.emisor" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ to %2$@ · %3$@"
+            "value" : "Broadcast by %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ a %2$@ · %3$@"
+            "value" : "Emitía %@"
           }
         }
       }
     },
-    "sesion.linea.sincierre" : {
+    "sesion.sincierre" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · no end recorded"
+            "value" : "no end recorded"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ · sin cierre registrado"
+            "value" : "sin cierre registrado"
+          }
+        }
+      }
+    },
+    "sesiones.horas" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time of day"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A qué horas"
+          }
+        }
+      }
+    },
+    "sesiones.madrugada" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The gray band runs from 12 to 6 am."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La franja gris va de las 0:00 a las 6:00."
+          }
+        }
+      }
+    },
+    "sesiones.tiempo" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Total time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tiempo total"
           }
         }
       }

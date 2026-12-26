@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// P5: lista de apps con búsqueda y tres órdenes.
+/// Todas las apps del informe, con búsqueda y tres órdenes.
 struct AppsVista: View {
     enum Orden: String, CaseIterable, Identifiable {
         case rastreo, accesos, nombre
@@ -12,67 +12,63 @@ struct AppsVista: View {
     @State private var busqueda = ""
     @State private var orden: Orden = .rastreo
 
-    private var vecesMaximas: Int { informe.dominios.map(\.veces).max() ?? 1 }
-
     private var visibles: [AppVista] {
         let texto = busqueda.trimmingCharacters(in: .whitespaces)
-        let filtradas = informe.apps.filter { app in
-            texto.isEmpty
-                || almacen.nombre(de: app).localizedCaseInsensitiveContains(texto)
-                || app.id.localizedCaseInsensitiveContains(texto)
+        func antes(_ a: AppVista, _ b: AppVista) -> Bool {
+            almacen.nombre(de: a).localizedCompare(almacen.nombre(de: b)) == .orderedAscending
         }
-        switch orden {
-        case .rastreo:
-            return filtradas.sorted {
-                $0.dominiosRastreo != $1.dominiosRastreo
-                    ? $0.dominiosRastreo > $1.dominiosRastreo
-                    : almacen.nombre(de: $0).localizedCompare(almacen.nombre(de: $1)) == .orderedAscending
+        return informe.apps
+            .filter { app in
+                texto.isEmpty
+                    || almacen.nombre(de: app).localizedCaseInsensitiveContains(texto)
+                    || app.id.localizedCaseInsensitiveContains(texto)
             }
-        case .accesos:
-            return filtradas.sorted {
-                $0.accesos != $1.accesos
-                    ? $0.accesos > $1.accesos
-                    : almacen.nombre(de: $0).localizedCompare(almacen.nombre(de: $1)) == .orderedAscending
+            .sorted { a, b in
+                switch orden {
+                case .rastreo:
+                    return a.dominiosRastreo != b.dominiosRastreo ? a.dominiosRastreo > b.dominiosRastreo : antes(a, b)
+                case .accesos:
+                    return a.accesos != b.accesos ? a.accesos > b.accesos : antes(a, b)
+                case .nombre:
+                    return antes(a, b)
+                }
             }
-        case .nombre:
-            return filtradas.sorted {
-                almacen.nombre(de: $0).localizedCompare(almacen.nombre(de: $1)) == .orderedAscending
-            }
-        }
     }
 
     var body: some View {
         let lista = visibles
-        return Lienzo {
-            Picker(L("apps.orden"), selection: $orden) {
-                ForEach(Orden.allCases) { opcion in
-                    Text(L("apps.orden." + opcion.rawValue)).tag(opcion)
-                }
-            }
-            .pickerStyle(.segmented)
-            .accessibilityIdentifier("apps.orden")
-            .padding(.bottom, 12)
-
-            if lista.isEmpty {
-                EstadoVacio(
-                    titulo: L("apps.vacio.titulo", busqueda),
-                    texto: L("apps.vacio.texto"),
-                    id: "apps.vacio"
-                )
-            } else {
-                Text(Ln("apps.cuenta", lista.count))
-                    .tipo(.pie)
-                    .foregroundStyle(Color.tinta3)
-                    .padding(.bottom, 4)
-                ForEach(lista) { app in
-                    FilaApp(app: app, vecesMaximas: vecesMaximas)
+        let maximo = informe.apps.map(\.dominios.count).max() ?? 1
+        return List {
+            if !lista.isEmpty {
+                Section {
+                    ForEach(lista) { app in
+                        FilaApp(app: app, maximo: maximo)
+                    }
+                } header: {
+                    Text(Ln("apps.cuenta", lista.count))
+                } footer: {
+                    Text(L("apps.leyenda") + (informe.esEjemplo ? "\n" + L("ejemplo.pie") : ""))
                 }
             }
         }
+        .overlay {
+            if lista.isEmpty { ContentUnavailableView.search(text: busqueda) }
+        }
         .navigationTitle(L("pestana.apps"))
         .searchable(text: $busqueda, prompt: L("apps.buscar"))
-        .sensoryFeedback(.selection, trigger: orden)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("apps")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Picker(L("apps.orden"), selection: $orden) {
+                        ForEach(Orden.allCases) { opcion in
+                            Text(L("apps.orden." + opcion.rawValue)).tag(opcion)
+                        }
+                    }
+                } label: {
+                    Label(L("apps.orden"), systemImage: "arrow.up.arrow.down")
+                }
+                .accessibilityIdentifier("apps.orden")
+            }
+        }
     }
 }

@@ -4,11 +4,10 @@ import Foundation
 enum Formato {
     static var calendario: Calendar { Calendar.current }
 
-    /// «2–8 de noviembre de 2026», en el idioma del dispositivo.
+    /// «2–8 nov 2026», en el idioma del dispositivo.
     static func periodo(_ desde: Date, _ hasta: Date) -> String {
         let f = DateIntervalFormatter()
-        f.dateStyle = .long
-        f.timeStyle = .none
+        f.dateTemplate = "dMMMy"
         return f.string(from: desde, to: hasta)
     }
 
@@ -43,15 +42,24 @@ enum Formato {
         fecha.formatted(.dateTime.weekday(.wide).day())
     }
 
+    /// «jueves, 24 dic».
+    static func diaConMes(_ fecha: Date) -> String {
+        fecha.formatted(.dateTime.weekday(.wide).day().month(.abbreviated))
+    }
+
+    /// Rótulo del eje de días: «jue» en una semana; con más días o letra grande, el número.
+    static func diaDeEje(_ fecha: Date, semana: Bool, corto: Bool) -> String {
+        guard semana else { return String(calendario.component(.day, from: fecha)) }
+        return fecha.formatted(.dateTime.weekday(corto ? .narrow : .abbreviated))
+    }
+
     /// Cada cuántos días se rotula un eje: todos hasta diez; con más, los rótulos se pisarían.
     static func pasoDeEje(_ dias: Int) -> Int { dias <= 10 ? 1 : (dias + 6) / 7 }
 
-    /// «J 5»: inicial del día y número, para los ejes. Con letra grande, solo el número.
-    static func diaEje(_ fecha: Date, corto: Bool = false) -> String {
-        if corto { return String(calendario.component(.day, from: fecha)) }
+    /// «J 5»: inicial del día y número, sin repetir en un periodo de dos semanas.
+    static func diaEje(_ fecha: Date) -> String {
         let inicial = fecha.formatted(.dateTime.weekday(.narrow)).uppercased()
-        let numero = calendario.component(.day, from: fecha)
-        return "\(inicial) \(numero)"
+        return "\(inicial) \(calendario.component(.day, from: fecha))"
     }
 
     /// «45 s», «38 min», «2 h 10 min».
@@ -116,4 +124,9 @@ enum Formato {
         }
         return resultado
     }
+}
+
+extension String {
+    /// «analítica» → «Analítica», sin tocar el resto.
+    var capitalizadaLaPrimera: String { prefix(1).uppercased() + dropFirst() }
 }

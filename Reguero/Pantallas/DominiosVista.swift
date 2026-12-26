@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// P7: dominios agrupados por dominio registrable, con filtros en cápsulas y búsqueda.
+/// Dominios agrupados por dominio registrable, con filtro y búsqueda.
 struct DominiosVista: View {
     enum Filtro: String, CaseIterable, Identifiable {
         case todos, rastreo, apple, sinSenales, webs
@@ -32,64 +32,56 @@ struct DominiosVista: View {
 
     var body: some View {
         let lista = visibles
-        return Lienzo {
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    ForEach(Filtro.allCases) { opcion in
-                        capsula(opcion)
+        return List {
+            if !lista.isEmpty {
+                Section {
+                    ForEach(lista) { dominio in
+                        FilaDominio(dominio: dominio)
                     }
+                } header: {
+                    HStack {
+                        Text(filtro == .todos ? Ln("dominios.cuenta", lista.count) : L("dominios.filtro." + filtro.rawValue))
+                            .accessibilityIdentifier("dominios.cuenta")
+                        Spacer()
+                        Text(L("dominios.veces"))
+                    }
+                } footer: {
+                    Text(L("dominios.leyenda") + (informe.esEjemplo ? "\n" + L("ejemplo.pie") : ""))
                 }
-                .padding(.horizontal, Medida.margen)
             }
-            .padding(.horizontal, -Medida.margen)
-            .padding(.bottom, 12)
-
-            Text(
-                Ln("dominios.cuenta", lista.count)
-                    + " · " + L("dominios.cuenta.rastreo", lista.filter(\.esRastreo).count.formatted())
-            )
-            .tipo(.pie)
-            .foregroundStyle(Color.tinta3)
-            .padding(.bottom, 4)
-            .accessibilityIdentifier("dominios.cuenta")
-
+        }
+        .overlay {
             if lista.isEmpty {
-                EstadoVacio(
-                    titulo: L("dominios.vacio.titulo"),
-                    texto: L("dominios.vacio.texto"),
-                    id: "dominios.vacio"
-                )
-            } else {
-                ForEach(lista) { dominio in
-                    FilaDominio(dominio: dominio)
+                if busqueda.isEmpty {
+                    ContentUnavailableView {
+                        Label(L("dominios.vacio.titulo"), systemImage: "globe")
+                    } actions: {
+                        Button(L("dominios.vacio.todos")) { filtro = .todos }
+                    }
+                } else {
+                    ContentUnavailableView.search(text: busqueda)
                 }
             }
         }
         .navigationTitle(L("pestana.dominios"))
         .searchable(text: $busqueda, prompt: L("dominios.buscar"))
-        .sensoryFeedback(.selection, trigger: filtro)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("dominios")
-    }
-
-    private func capsula(_ opcion: Filtro) -> some View {
-        let activa = opcion == filtro
-        return Button {
-            filtro = opcion
-        } label: {
-            Text(L("dominios.filtro." + opcion.rawValue))
-                .font(Tipo.nota.fuente)
-                .foregroundStyle(activa ? Color.fondo : Color.tinta)
-                .lineLimit(1)
-                .padding(.horizontal, 14)
-                .frame(minHeight: 36)
-                .background(activa ? Color.tinta : Color.clear, in: Capsule())
-                .overlay(Capsule().strokeBorder(activa ? Color.clear : Color.linea, lineWidth: 1))
-                .frame(minHeight: Medida.tactil)
-                .contentShape(Rectangle())
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    ForEach(Filtro.allCases) { opcion in
+                        Toggle(
+                            L("dominios.filtro." + opcion.rawValue),
+                            isOn: Binding(get: { filtro == opcion }, set: { _ in filtro = opcion })
+                        )
+                        .accessibilityIdentifier("dominios.filtro." + opcion.rawValue)
+                    }
+                } label: {
+                    Label(L("dominios.filtro"), systemImage: "line.3.horizontal.decrease")
+                        .symbolVariant(filtro == .todos ? .none : .circle.fill)
+                }
+                .accessibilityValue(L("dominios.filtro." + filtro.rawValue))
+                .accessibilityIdentifier("dominios.filtro")
+            }
         }
-        .buttonStyle(.plain)
-        .accessibilityAddTraits(activa ? [.isSelected] : [])
-        .accessibilityIdentifier("dominios.filtro." + opcion.rawValue)
     }
 }

@@ -5,7 +5,6 @@ struct RegueroApp: App {
     @State private var almacen: AlmacenInformes
 
     init() {
-        Barras.configurar()
         _almacen = State(initialValue: AlmacenInformes(motor: FabricaMotor.crear()))
     }
 

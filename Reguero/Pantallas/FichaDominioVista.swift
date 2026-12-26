@@ -1,94 +1,103 @@
 import SwiftUI
 
-/// P8: ficha de dominio. De quién es, qué fuentes lo señalan (con fecha), qué apps lo contactaron,
-/// subdominios, webs desde las que se llamó y datos en bruto.
+/// Ficha de dominio: de quién es, quién lo señala y qué apps lo contactaron.
 struct FichaDominioVista: View {
     let informe: InformeVista
     let registrable: String
     @Environment(AlmacenInformes.self) private var almacen
-    @State private var enBruto = false
 
     var body: some View {
-        Lienzo {
+        Group {
             if let dominio = informe.dominio(registrable) {
-                cabecera(dominio)
-
-                Seccion(L("ficha.dominio.seccion.senales")) {
-                    if dominio.senales.isEmpty {
-                        HStack(alignment: .top, spacing: 12) {
-                            GlifoSenal(senal: nil)
-                                .accessibilityHidden(true)
-                            Text(L("ficha.dominio.sin.senales"))
-                                .tipo(.cuerpo)
-                                .foregroundStyle(Color.tinta)
-                                .accessibilityIdentifier("dominio.senal.ninguna")
-                        }
-                    } else {
-                        ForEach(dominio.senales, id: \.self) { senal in
-                            FilaSenal(
-                                senal: senal, versionListas: informe.versionListas,
-                                soloHosts: soloHosts(senal, dominio)
-                            )
-                        }
-                    }
-                }
-
-                Seccion(L("ficha.dominio.seccion.apps")) {
-                    apps(dominio)
-                }
-
-                if dominio.subdominios.count > 1 {
-                    Seccion(L("ficha.dominio.seccion.subdominios")) {
-                        ForEach(dominio.subdominios, id: \.self) { nombre in
-                            TextoDominio(texto: nombre, enLista: false)
-                                .padding(.bottom, 8)
-                        }
-                    }
-                }
-
-                if !dominio.contextos.isEmpty {
-                    Seccion(L("ficha.dominio.seccion.webs"), simbolo: "globe") {
-                        Text(L("ficha.dominio.webs.texto"))
-                            .tipo(.nota)
-                            .foregroundStyle(Color.tinta2)
-                            .padding(.bottom, 8)
-                        ForEach(dominio.contextos, id: \.self) { nombre in
-                            TextoDominio(texto: nombre, enLista: false)
-                                .padding(.bottom, 8)
-                        }
-                    }
-                }
-
-                if !dominio.bruto.isEmpty {
-                    DisclosureGroup(L("ficha.dominio.bruto"), isExpanded: $enBruto) {
-                        Pozo {
-                            VStack(alignment: .leading, spacing: 6) {
-                                ForEach(dominio.bruto, id: \.self) { par in
-                                    Text(verbatim: par.clave + ": " + par.valor)
-                                        .tipo(.dominioPie)
-                                        .foregroundStyle(Color.tinta)
-                                        .textSelection(.enabled)
-                                }
-                            }
-                        }
-                        .padding(.top, 8)
-                    }
-                    .font(Tipo.cuerpoFuerte.fuente)
-                    .tint(Color.tinta2)
-                    .foregroundStyle(Color.tinta)
-                    .accessibilityIdentifier("dominio.bruto")
-                }
+                lista(dominio)
             } else {
-                EstadoVacio(
-                    titulo: L("ficha.dominio.falta.titulo"), texto: L("ficha.dominio.falta.texto"),
-                    id: "dominio.ficha.vacio"
+                ContentUnavailableView(
+                    L("ficha.dominio.falta.titulo"), systemImage: "globe", description: Text(L("ficha.app.falta.texto"))
                 )
             }
         }
         .navigationTitle(L("ficha.dominio.titulo"))
         .navigationBarTitleDisplayMode(.inline)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("dominio.ficha")
+    }
+
+    private func lista(_ dominio: DominioVista) -> some View {
+        List {
+            identidad(dominio)
+            senales(dominio)
+            apps(dominio)
+            if dominio.subdominios.count > 1 {
+                Section(L("ficha.dominio.seccion.subdominios")) {
+                    ForEach(dominio.subdominios, id: \.self) { Text(verbatim: $0).textSelection(.enabled) }
+                }
+            }
+            if !dominio.contextos.isEmpty {
+                Section {
+                    ForEach(dominio.contextos, id: \.self) { Text(verbatim: $0).textSelection(.enabled) }
+                } header: {
+                    Text(L("ficha.dominio.seccion.webs"))
+                } footer: {
+                    Text(L("ficha.dominio.webs.texto"))
+                }
+            }
+            if !dominio.bruto.isEmpty {
+                Section {
+                    DisclosureGroup(L("ficha.dominio.bruto")) {
+                        ForEach(dominio.bruto, id: \.self) { par in
+                            LabeledContent(par.clave, value: par.valor)
+                                .font(.footnote.monospaced())
+                                .textSelection(.enabled)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func identidad(_ dominio: DominioVista) -> some View {
+        Section {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(verbatim: dominio.registrable)
+                    .font(.title2.bold())
+                    .textSelection(.enabled)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("dominio.ficha.nombre")
+                if let ficha = dominio.ficha, !dominio.tieneVariosServicios {
+                    Text(ficha.categoria.explicacion)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .padding(.vertical, 4)
+            if let ficha = dominio.ficha {
+                LabeledContent(L("ficha.dominio.empresa"), value: ficha.empresa)
+                if !dominio.tieneVariosServicios {
+                    if !ficha.servicio.isEmpty && ficha.servicio != ficha.empresa {
+                        LabeledContent(L("ficha.dominio.servicio"), value: ficha.servicio)
+                    }
+                    LabeledContent(L("ficha.dominio.tipo"), value: ficha.categoria.nombre.capitalizadaLaPrimera)
+                }
+            } else {
+                LabeledContent(
+                    L("ficha.dominio.empresa"),
+                    value: dominio.dueno.isEmpty ? L("ficha.dominio.desconocida") : L("ficha.dominio.dueno", dominio.dueno)
+                )
+            }
+        } footer: {
+            Text(L("ficha.dominio.limite"))
+        }
+    }
+
+    private func senales(_ dominio: DominioVista) -> some View {
+        Section(L("ficha.dominio.seccion.senales")) {
+            if dominio.senales.isEmpty {
+                FilaTexto(titulo: L("senal.ninguna"), detalle: L("ficha.dominio.sin.senales"))
+                    .accessibilityIdentifier("dominio.senal.ninguna")
+            }
+            ForEach(dominio.senales, id: \.self) { senal in
+                FilaSenal(senal: senal, versionListas: informe.versionListas, soloHosts: soloHosts(senal, dominio))
+            }
+        }
+        .headerProminence(.increased)
     }
 
     /// Los hosts que tienen la señal cuando el grupo tiene otros que no la tienen.
@@ -97,70 +106,69 @@ struct FichaDominioVista: View {
         return hosts.count < dominio.subdominios.count ? hosts : []
     }
 
-    private func cabecera(_ dominio: DominioVista) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            TextoDominio(texto: dominio.registrable, estilo: .dominioFuerte, enLista: false)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("dominio.ficha.nombre")
-            if let ficha = dominio.ficha, !dominio.tieneVariosServicios {
-                Text((dominio.quien ?? ficha.empresa) + " · " + ficha.categoria.nombre)
-                    .tipo(.cuerpo)
-                    .foregroundStyle(Color.tinta2)
-                Text(ficha.categoria.explicacion)
-                    .tipo(.cuerpo)
-                    .foregroundStyle(Color.tinta)
-            } else if let ficha = dominio.ficha {
-                Text(ficha.empresa)
-                    .tipo(.cuerpo)
-                    .foregroundStyle(Color.tinta2)
-            } else if let quien = dominio.quien {
-                Text(L("ficha.dominio.dueno", quien))
-                    .tipo(.cuerpo)
-                    .foregroundStyle(Color.tinta2)
-            } else {
-                Text(L("dominio.dueno.desconocido"))
-                    .tipo(.cuerpo)
-                    .foregroundStyle(Color.tinta2)
-            }
-            Text(L("ficha.dominio.limite"))
-                .tipo(.pie)
-                .foregroundStyle(Color.tinta3)
-        }
-        .padding(.bottom, 32)
-    }
-
-    @ViewBuilder
     private func apps(_ dominio: DominioVista) -> some View {
-        if dominio.porApp.count == 1, let uso = dominio.porApp.first {
-            Text(Ln("ficha.dominio.una.app", uso.veces, almacen.nombre(deId: uso.app)))
-                .tipo(.cuerpo)
-                .foregroundStyle(Color.tinta)
-                .padding(.bottom, 8)
-        } else {
-            BarrasApps(
-                barras: dominio.porApp.map {
-                    BarrasApps.Barra(id: $0.app, nombre: almacen.nombre(deId: $0.app), veces: $0.veces)
-                },
-                esRastreo: dominio.esRastreo
-            )
-            .padding(.bottom, 8)
-        }
-        ForEach(dominio.porApp, id: \.self) { uso in
-            NavigationLink(value: RutaApp(id: uso.app)) {
-                FilaNavegable {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(almacen.nombre(deId: uso.app))
-                            .tipo(.cuerpoFuerte)
-                            .foregroundStyle(Color.tinta)
-                        Text(L("ficha.dominio.primera.ultima", Formato.fechaYHora(uso.primera), Formato.fechaYHora(uso.ultima)))
-                            .tipo(.pie)
-                            .foregroundStyle(Color.tinta3)
-                            .multilineTextAlignment(.leading)
+        Section {
+            ForEach(dominio.porApp, id: \.self) { uso in
+                NavigationLink(value: RutaApp(id: uso.app)) {
+                    HStack(spacing: 12) {
+                        InicialApp(nombre: almacen.nombre(deId: uso.app))
+                        LabeledContent {
+                            Text(uso.veces.formatted()).monospacedDigit()
+                        } label: {
+                            Text(almacen.nombre(deId: uso.app))
+                            Text(L("sensor.ultima", Formato.diaYHora(uso.ultima)))
+                        }
                     }
                 }
             }
-            .buttonStyle(.plain)
-            .accessibilityElement(children: .combine)
+        } header: {
+            Text(L("pestana.apps"))
+        } footer: {
+            Text(L("ficha.dominio.veces"))
         }
+        .headerProminence(.increased)
+    }
+}
+
+/// Una señal con su fuente y la fecha de la lista.
+struct FilaSenal: View {
+    let senal: SenalVista
+    let versionListas: String
+    /// Hosts que tienen esta señal, si no son todos los del grupo.
+    var soloHosts: [String] = []
+
+    private var fuente: String {
+        switch senal {
+        case .apple: return L("senal.apple.fuente")
+        case .listaRastreo: return L("senal.rastreo.fuente", versionListas)
+        case .listaPublicidad: return L("senal.publicidad.fuente", versionListas)
+        case .catalogo(_, let servicio, let categoria):
+            return L("senal.catalogo.fuente", servicio.isEmpty ? categoria.nombre : servicio + ", " + categoria.nombre)
+        }
+    }
+
+    var body: some View {
+        Label {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(senal.nombre)
+                Text(fuente)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("dominio.senal.fuente")
+                if !soloHosts.isEmpty {
+                    Text(
+                        L("senal.solo.hosts", Formato.lista(Array(soloHosts.prefix(3))))
+                            + (soloHosts.count > 3 ? " +\(soloHosts.count - 3)" : "")
+                    )
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                }
+            }
+        } icon: {
+            Image(systemName: senal.simbolo)
+                .foregroundStyle(senal.cuentaComoRastreo ? AnyShapeStyle(Color.tinte) : AnyShapeStyle(.secondary))
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("dominio.senal.fuente")
     }
 }

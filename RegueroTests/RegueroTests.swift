@@ -3,23 +3,31 @@ import XCTest
 @testable import Reguero
 
 final class RegueroTests: XCTestCase {
-    /// Pedida por el diseño: un fichero de fuente mal declarado debe romper el CI, no la interfaz.
     @MainActor
-    func testLasCincoFuentesSeCarganPorNombrePostScript() {
-        XCTAssertEqual(Tipo.nombresPostScript.count, 5)
-        for nombre in Tipo.nombresPostScript {
-            XCTAssertNotNil(UIFont(name: nombre, size: 17), "No se carga la fuente \(nombre)")
-        }
+    func testElTinteTieneVarianteClaraYOscura() throws {
+        let tinte = try XCTUnwrap(UIColor(named: "AccentColor"))
+        let claro = tinte.resolvedColor(with: UITraitCollection(userInterfaceStyle: .light))
+        let oscuro = tinte.resolvedColor(with: UITraitCollection(userInterfaceStyle: .dark))
+        XCTAssertNotEqual(claro, oscuro)
     }
 
+    /// Un símbolo mal escrito deja un hueco sin avisar.
     @MainActor
-    func testLasFichasDeColorExistenEnElCatalogo() {
-        let fichas = [
-            "fondo", "superficie", "hundido", "tinta", "tinta2", "tinta3", "linea", "lineaSuave", "tinte",
-            "tinteRelleno", "tinteMarca", "tinteVelo", "agua", "aguaMarca", "aguaVelo", "oxido", "oxidoVelo"
+    func testLosSimbolosExisten() {
+        let categorias: [CategoriaVista] = [
+            .camara, .contactos, .ubicacion, .multimedia, .microfono, .fotos, .grabacionPantalla, .otra("x")
         ]
-        for ficha in fichas {
-            XCTAssertNotNil(UIColor(named: ficha), "Falta el color \(ficha)")
+        let senales: [SenalVista] = [
+            .apple, .listaRastreo, .listaPublicidad, .catalogo(empresa: "", servicio: "", categoria: .otros)
+        ]
+        let sueltos = [
+            "sensor.fill", "network", "lock.iphone", "globe", "app.dashed", "tray.full", "ellipsis", "moon.fill",
+            "square.stack.3d.up.fill", "minus.circle.fill", "clock.fill", "chart.bar.fill", "square.grid.2x2.fill",
+            "doc.badge.ellipsis", "equal.circle", "tablecells", "doc.text", "arrow.up.arrow.down", "4.circle.fill",
+            "line.3.horizontal.decrease", "line.3.horizontal.decrease.circle.fill"
+        ]
+        for nombre in categorias.map(\.simbolo) + senales.map(\.simbolo) + sueltos {
+            XCTAssertNotNil(UIImage(systemName: nombre), "No existe el símbolo \(nombre)")
         }
     }
 

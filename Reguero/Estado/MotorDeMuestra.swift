@@ -181,7 +181,6 @@ actor MotorDeMuestra: MotorInformes {
                     )
                 }
             }
-            var puntos: [PuntoReguero] = []
             var nombres: [UsoDominioVista] = []
             let todos = molde.rastreo + molde.neutros
             for (i, dominio) in todos.enumerated() {
@@ -193,14 +192,12 @@ actor MotorDeMuestra: MotorInformes {
                 )
                 usos[dominio, default: []].append(uso)
                 nombres.append(UsoDominioVista(app: dominio, veces: veces, primera: uso.primera, ultima: uso.ultima))
-                puntos.append(PuntoReguero(veces: veces, esRastreo: i < molde.rastreo.count))
             }
             apps.append(
                 AppVista(
                     id: molde.id, nombreDeducido: molde.nombre, sesiones: sesiones,
                     dominios: nombres.sorted { $0.veces > $1.veces }.map(\.app),
-                    dominiosRastreo: molde.rastreo.count,
-                    reguero: puntos.sorted { $0.veces > $1.veces }
+                    dominiosRastreo: molde.rastreo.count
                 )
             )
         }

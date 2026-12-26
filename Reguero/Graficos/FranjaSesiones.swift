@@ -1,7 +1,7 @@
 import Charts
 import SwiftUI
 
-/// Gráfico 7.3: cuándo y cuánto rato. Una fila por día; el eje X es la hora del día (0 a 24).
+/// cuándo y cuánto rato. Una fila por día; el eje X es la hora del día (0 a 24).
 /// La franja de 0 a 6 h marca la madrugada.
 struct FranjaSesiones: View {
     enum Clase {
@@ -114,29 +114,12 @@ struct FranjaSesiones: View {
 
     var body: some View {
         let lista = tramos
-        return GraficoConTabla(id: "sesiones.grafico") {
-            VStack(alignment: .leading, spacing: 4) {
-                HStack(spacing: 4) {
-                    Image(systemName: "moon.stars")
-                    Text(L("madrugada.rotulo"))
-                }
-                .font(Tipo.pie.fuente)
-                .foregroundStyle(Color.tinta3)
-                .accessibilityHidden(true)
-                grafico(lista)
-            }
-        } tabla: {
-            tabla
-        }
-    }
-
-    private func grafico(_ lista: [Tramo]) -> some View {
-        Chart {
+        return Chart {
             RectangleMark(
                 xStart: .value(L("eje.hora"), 0.0),
                 xEnd: .value(L("eje.hora"), 6.0)
             )
-            .foregroundStyle(Color.tinta.opacity(0.08))
+            .foregroundStyle(Color(.quaternarySystemFill))
             .accessibilityHidden(true)
             ForEach(lista) { tramo in
                 if tramo.clase == .intervalo {
@@ -146,27 +129,17 @@ struct FranjaSesiones: View {
                         y: .value(L("eje.dia"), tramo.dia),
                         height: .fixed(10)
                     )
-                    .cornerRadius(5)
-                    .foregroundStyle(Color.aguaMarca)
-                    .accessibilityLabel(tramo.descripcion())
-                } else if tramo.clase == .sinCierre {
-                    PointMark(
-                        x: .value(L("eje.hora"), tramo.inicio),
-                        y: .value(L("eje.dia"), tramo.dia)
-                    )
-                    .symbol {
-                        Circle()
-                            .strokeBorder(Color.aguaMarca, lineWidth: 2)
-                            .frame(width: 9, height: 9)
-                    }
+                    .cornerRadius(3)
+                    .foregroundStyle(Color.tinte)
                     .accessibilityLabel(tramo.descripcion())
                 } else {
                     PointMark(
                         x: .value(L("eje.hora"), tramo.inicio),
                         y: .value(L("eje.dia"), tramo.dia)
                     )
-                    .symbolSize(36)
-                    .foregroundStyle(Color.aguaMarca)
+                    .symbol(tramo.clase == .sinCierre ? BasicChartSymbolShape.circle.strokeBorder(lineWidth: 2) : BasicChartSymbolShape.circle.strokeBorder(lineWidth: 5))
+                    .symbolSize(64)
+                    .foregroundStyle(Color.tinte)
                     .accessibilityLabel(tramo.descripcion())
                 }
             }
@@ -176,54 +149,37 @@ struct FranjaSesiones: View {
         .chartYScale(domain: etiquetas)
         .chartXAxis {
             AxisMarks(values: [0.0, 6.0, 12.0, 18.0, 24.0]) { valor in
-                AxisValueLabel {
+                AxisGridLine()
+                AxisValueLabel(anchor: valor.index == 0 ? .topLeading : valor.index == 4 ? .topTrailing : .top) {
                     if let hora = valor.as(Double.self) {
                         Text(L("eje.hora.valor", Int(hora).formatted()))
-                            .font(Tipo.pie.fuente)
-                            .foregroundStyle(Color.tinta3)
                     }
                 }
             }
         }
         .chartYAxis {
-            AxisMarks(position: .leading) { valor in
-                AxisGridLine(stroke: StrokeStyle(lineWidth: 1))
-                    .foregroundStyle(Color.lineaSuave)
-                AxisValueLabel {
-                    if let dia = valor.as(String.self) {
-                        Text(dia)
-                            .font(Tipo.pie.fuente)
-                            .foregroundStyle(Color.tinta3)
-                    }
-                }
+            AxisMarks(position: .leading) { _ in
+                AxisValueLabel()
             }
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
-        .frame(height: CGFloat(24 + 28 * max(dias.count, 1)))
+        .frame(height: CGFloat(32 + 30 * max(dias.count, 1)))
+        .padding(.vertical, 8)
         .accessibilityIdentifier("sesiones.grafico")
-    }
-
-    private var tabla: some View {
-        let ordenadas = sesiones.sorted { $0.momento < $1.momento }.prefix(40)
-        return VStack(alignment: .leading, spacing: 8) {
-            ForEach(Array(ordenadas)) { sesion in
-                Text(TextoSesion.linea(sesion))
-                    .tipo(.pie)
-                    .foregroundStyle(Color.tinta)
-            }
-        }
     }
 }
 
-/// Frases de una sesión, compartidas por la tabla y las listas.
+/// «13:39–13:43» y «4 min». El día lo pone la cabecera de la lista.
 enum TextoSesion {
-    static func linea(_ sesion: SesionVista) -> String {
+    static func partes(_ sesion: SesionVista) -> (hora: String, duracion: String) {
         if let inicio = sesion.inicio, let fin = sesion.fin, let duracion = sesion.duracion {
-            return L("sesion.linea", Formato.fechaYHora(inicio), Formato.hora(fin), Formato.duracion(duracion))
+            // Un uso de segundos empieza y acaba en el mismo minuto: basta una hora.
+            let horas = duracion < 60 ? Formato.hora(inicio) : Formato.hora(inicio) + "\u{2013}" + Formato.hora(fin)
+            return (horas, Formato.duracion(duracion))
         }
-        if sesion.sinCierre, let inicio = sesion.inicio {
-            return L("sesion.linea.sincierre", Formato.fechaYHora(inicio))
+        if sesion.sinCierre {
+            return (Formato.hora(sesion.momento), L("sesion.sincierre"))
         }
-        return Formato.fechaYHora(sesion.momento)
+        return (Formato.hora(sesion.momento), "")
     }
 }

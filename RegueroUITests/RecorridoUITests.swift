@@ -4,11 +4,12 @@ import XCTest
 /// para poder mirarlas sin un simulador delante. También importa ficheros de verdad.
 final class RecorridoUITests: XCTestCase {
     private enum Aspecto {
-        case claro, claroEnIngles, oscuroEnIngles, letraGrande
+        case claro, oscuro, claroEnIngles, oscuroEnIngles, letraGrande
 
         var argumentos: [String] {
             switch self {
             case .claro: return ["-AppleLanguages", "(es)", "-AppleLocale", "es_ES"]
+            case .oscuro: return ["-oscuro", "-AppleLanguages", "(es)", "-AppleLocale", "es_ES"]
             case .claroEnIngles: return ["-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
             case .oscuroEnIngles: return ["-oscuro", "-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
             case .letraGrande:
@@ -87,17 +88,12 @@ final class RecorridoUITests: XCTestCase {
     @MainActor
     private func recorrer(_ prefijo: String, _ aspecto: Aspecto) {
         let app = lanzar(["-reiniciar", "-ejemplo"], aspecto)
-        _ = ver(app, "resumen.cifra.apps", espera: 40)
+        _ = ver(app, "resumen.grafico.total", espera: 40)
         foto(prefijo + "-10-resumen")
-        if prefijo.hasPrefix("tienda") {
-            subirHasta(app, "resumen.hallazgos")
-        } else {
-            app.swipeUp()
-        }
-        foto(prefijo + "-11-resumen-medio")
-        app.swipeUp()
-        app.swipeUp()
-        foto(prefijo + "-12-resumen-final")
+        subirHasta(app, "resumen.rastreo")
+        foto(prefijo + "-11-rastreo")
+        subirHasta(app, "resumen.hallazgos")
+        foto(prefijo + "-12-hallazgos")
 
         pestana(app, 1)
         _ = ver(app, "app.fila.com.example.linterna")
@@ -108,30 +104,48 @@ final class RecorridoUITests: XCTestCase {
         app.swipeUp()
         foto(prefijo + "-22-ficha-app-dominios")
         atras(app)
+        tocar(app, "app.fila.com.example.tiempo")
+        tocar(app, "app.ficha.sensor.ubicacion")
+        _ = ver(app, "sesiones.grafico")
+        foto(prefijo + "-23-sesiones")
+        app.swipeUp()
+        foto(prefijo + "-24-sesiones-lista")
 
         pestana(app, 2)
         _ = ver(app, "dominios.cuenta")
         foto(prefijo + "-30-dominios")
+        tocar(app, "dominios.filtro")
+        foto(prefijo + "-31-filtro")
         tocar(app, "dominios.filtro.rastreo")
         let fila = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'dominio.fila.'")).firstMatch
         XCTAssertTrue(fila.waitForExistence(timeout: 10), "No hay dominios de rastreo")
         fila.tap()
         _ = ver(app, "dominio.ficha.nombre")
-        foto(prefijo + "-31-ficha-dominio")
+        foto(prefijo + "-32-ficha-dominio")
         app.swipeUp()
-        foto(prefijo + "-32-ficha-dominio-final")
+        foto(prefijo + "-33-ficha-dominio-final")
 
-        pestana(app, 3)
-        _ = ver(app, "sensores.titular.ubicacion")
-        foto(prefijo + "-40-sensores")
-        app.swipeUp()
-        foto(prefijo + "-41-sensores-final")
+        pestana(app, 0)
+        for _ in 0..<6 where !elemento(app, "resumen.sensor.ubicacion").isHittable { app.swipeDown() }
+        tocar(app, "resumen.sensor.ubicacion")
+        _ = ver(app, "sensores.dia.ubicacion.total")
+        foto(prefijo + "-40-sensor")
+    }
+
+    @MainActor
+    private func elemento(_ app: XCUIApplication, _ id: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(identifier: id).firstMatch
     }
 
     @MainActor
     func testRecorridoEnClaro() {
         recorrer("claro", .claro)
+    }
+
+    @MainActor
+    func testRecorridoEnOscuro() {
+        recorrer("oscuro", .oscuro)
     }
 
     @MainActor
@@ -163,56 +177,73 @@ final class RecorridoUITests: XCTestCase {
     }
 
     @MainActor
-    func testBienvenidaGuiaYAjustes() {
-        let app = lanzar(["-reiniciar"], .claro)
-        _ = ver(app, "bienvenida.siguiente", espera: 40)
-        foto("inicio-01-bienvenida")
-        tocar(app, "bienvenida.siguiente")
-        foto("inicio-02-bienvenida")
-        tocar(app, "bienvenida.siguiente")
-        foto("inicio-03-bienvenida")
-        tocar(app, "bienvenida.empezar")
-        _ = ver(app, "inicio.vacio.titulo")
-        foto("inicio-04-vacio")
+    private func hojas(_ prefijo: String, _ aspecto: Aspecto) {
+        let app = lanzar(["-reiniciar"], aspecto)
+        _ = ver(app, "inicio.vacio.titulo", espera: 40)
+        foto(prefijo + "-01-inicio")
         tocar(app, "inicio.guia")
         _ = ver(app, "guia.paso.1")
-        foto("inicio-05-guia")
-        app.swipeUp()
-        foto("inicio-06-guia-medio")
+        foto(prefijo + "-02-guia")
         atras(app)
         tocar(app, "inicio.ejemplo")
+        tocar(app, "resumen.mas")
         tocar(app, "resumen.exportar")
         _ = ver(app, "exportar.dominiosCSV")
-        foto("hojas-01-exportar")
+        foto(prefijo + "-03-exportar")
         tocar(app, "exportar.cerrar")
         tocar(app, "resumen.informes")
         _ = ver(app, "informes.comparar")
-        foto("hojas-02-informes")
+        foto(prefijo + "-04-informes")
         tocar(app, "informes.cerrar")
+        tocar(app, "resumen.mas")
         tocar(app, "resumen.ajustes")
         _ = ver(app, "ajustes.glosario")
-        foto("hojas-03-ajustes")
-        for (id, nombre) in [("ajustes.glosario", "04-glosario"), ("ajustes.quenodice", "05-quenodice"),
-                             ("ajustes.fuentes", "06-fuentes"), ("ajustes.privacidad", "07-privacidad")] {
+        foto(prefijo + "-05-ajustes")
+        for (id, nombre) in [("ajustes.glosario", "06-glosario"), ("ajustes.quenodice", "07-quenodice"),
+                             ("ajustes.fuentes", "08-fuentes"), ("ajustes.privacidad", "09-privacidad")] {
             tocar(app, id)
-            foto("hojas-" + nombre)
-            atras(app)
+            foto(prefijo + "-" + nombre)
+            app.navigationBars.buttons.element(boundBy: 0).tap()
         }
         tocar(app, "ajustes.borrar")
-        foto("hojas-08-borrar")
+        foto(prefijo + "-10-borrar")
     }
 
     @MainActor
-    func testAbrirUnSensorEnLaFichaDeUnaApp() {
-        let app = lanzar(["-reiniciar", "-ejemplo"], .claro)
-        _ = ver(app, "resumen.cifra.apps", espera: 40)
+    func testHojasEnClaro() { hojas("hojas-claro", .claro) }
+
+    @MainActor
+    func testHojasEnOscuroYEnIngles() { hojas("hojas-oscuro-en", .oscuroEnIngles) }
+
+    @MainActor
+    func testInicioConLetraGrande() {
+        let app = lanzar(["-reiniciar"], .letraGrande)
+        _ = ver(app, "inicio.vacio.titulo", espera: 40)
+        foto("grande-01-inicio")
+    }
+
+    /// Un informe de 14 MB: se importa, dice cuánto tarda y las listas siguen respondiendo.
+    @MainActor
+    func testImportarUnInformeGrandeYRecorrerlo() throws {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("App_Privacy_Report_v4_grande.ndjson")
+        try InformeGrande.escribir(en: url)
+        let app = lanzar(["-reiniciar", "-importar", url.path], .claro)
+        let inicio = Date()
+        _ = ver(app, "resumen.grafico.total", espera: 60)
+        print(String(format: "INFORME GRANDE EN PANTALLA: %.1f s", Date().timeIntervalSince(inicio)))
+        XCTAssertFalse(elemento(app, "banda.ejemplo").exists)
+        foto("grande-datos-01-resumen")
         pestana(app, 1)
-        tocar(app, "app.fila.com.example.tiempo")
+        app.swipeUp(velocity: .fast)
+        app.swipeUp(velocity: .fast)
+        foto("grande-datos-02-apps")
+        let fila = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'app.fila.'")).element(boundBy: 2)
+        fila.tap()
+        _ = ver(app, "app.ficha.frase")
         tocar(app, "app.ficha.sensor.ubicacion")
         _ = ver(app, "sesiones.grafico")
-        foto("sensor-01-franja")
-        app.swipeUp()
-        foto("sensor-02-sesiones")
+        foto("grande-datos-03-sesiones")
     }
 
     @MainActor
@@ -232,8 +263,9 @@ final class RecorridoUITests: XCTestCase {
         {"rota
         """)
         let app = lanzar(["-reiniciar", "-importar", ruta], .claro)
-        let cifra = ver(app, "resumen.cifra.apps", espera: 40)
-        XCTAssertEqual(cifra.value as? String, "2")
+        XCTAssertEqual(ver(app, "resumen.grafico.total", espera: 40).value as? String, "1")
+        XCTAssertTrue(ver(app, "resumen.aviso").exists)
+        XCTAssertEqual(ver(app, "resumen.apps.todas").value as? String, "2")
         XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "banda.ejemplo").firstMatch.exists)
         foto("importar-01-bien")
     }

@@ -330,7 +330,6 @@ actor MotorNucleo: MotorInformes {
                 id: app.id, nombreDeducido: app.nombre, sesiones: sesiones,
                 dominios: app.reguero.map(\.registrable),
                 dominiosRastreo: app.registrablesRastreo,
-                reguero: app.reguero.map { PuntoReguero(veces: $0.veces, esRastreo: $0.esRastreo) },
                 senales: senales.mapValues(ordenadas)
             )
         }

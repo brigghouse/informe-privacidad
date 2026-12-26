@@ -16,7 +16,6 @@ final class AlmacenInformes {
     }
 
     private enum Clave {
-        static let bienvenida = "bienvenidaVista"
         static let activo = "informeActivo"
         static let alias = "aliasApps"
     }
@@ -34,7 +33,6 @@ final class AlmacenInformes {
     private(set) var importacionesMal = 0
     /// Sube al empezar una importación: cierra las hojas abiertas, que taparían el progreso.
     private(set) var importacionesIniciadas = 0
-    private(set) var bienvenidaVista: Bool
 
     private let motor: any MotorInformes
     private let preferencias: UserDefaults
@@ -52,11 +50,10 @@ final class AlmacenInformes {
         self.argumentos = argumentos
         self.relojFijo = AlmacenInformes.reloj(en: argumentos)
         if argumentos.contains("-reiniciar") {
-            for clave in [Clave.bienvenida, Clave.activo, Clave.alias, "matriz.explicada"] {
+            for clave in [Clave.activo, Clave.alias] {
                 preferencias.removeObject(forKey: clave)
             }
         }
-        self.bienvenidaVista = preferencias.bool(forKey: Clave.bienvenida)
         self.alias = (preferencias.dictionary(forKey: Clave.alias) as? [String: String]) ?? [:]
     }
 
@@ -79,16 +76,10 @@ final class AlmacenInformes {
         return ISO8601DateFormatter().date(from: argumentos[posicion + 1])
     }
 
-    /// Marca la bienvenida como vista (o la vuelve a mostrar) y lo recuerda.
-    func marcarBienvenida(vista: Bool) {
-        bienvenidaVista = vista
-        preferencias.set(vista, forKey: Clave.bienvenida)
-    }
-
     // MARK: Arranque
 
     /// Lee el índice y abre el informe activo. Solo en Debug atiende los argumentos de prueba:
-    /// `-reiniciar` borra los datos y `-ejemplo` carga el ejemplo y salta la bienvenida.
+    /// `-reiniciar` borra los datos y `-ejemplo` carga el ejemplo.
     func arrancar() async {
         guard fase == .arrancando else { return }
         if argumentos.contains("-reiniciar") {
@@ -96,7 +87,6 @@ final class AlmacenInformes {
         }
         indice = await motor.indice()
         if argumentos.contains("-ejemplo") {
-            marcarBienvenida(vista: true)
             if let informe = try? await motor.importarEjemplo(ahora: ahora) {
                 indice = await motor.indice()
                 fijarActivo(informe)
@@ -175,7 +165,6 @@ final class AlmacenInformes {
     /// se importa ese fichero al arrancar por el mismo camino que uno elegido a mano.
     func importarFicheroDePrueba() {
         guard let posicion = argumentos.firstIndex(of: "-importar"), posicion + 1 < argumentos.count else { return }
-        marcarBienvenida(vista: true)
         importar(URL(fileURLWithPath: argumentos[posicion + 1]))
     }
     #endif

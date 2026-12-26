@@ -48,4 +48,4 @@ Sin Mac: cada push a `main` lanza el flujo `ci` en GitHub Actions.
 Código bajo licencia MIT (ver `LICENSE`). Los datos de `Paquetes/Nucleo/Sources/Nucleo/Recursos/`
 **no son MIT**: `rastreo.txt` y `publicidad.txt` derivan de EasyPrivacy y EasyList y van bajo
 CC BY-SA 3.0; `sufijos.txt` es la Public Suffix List (MPL-2.0). Detalle y atribuciones en
-[`LICENCIAS-DATOS.md`](Paquetes/Nucleo/LICENCIAS-DATOS.md). Las tipografías llevan la SIL OFL 1.1.
+[`LICENCIAS-DATOS.md`](Paquetes/Nucleo/LICENCIAS-DATOS.md). El glifo del icono es de Material Symbols (Apache 2.0).

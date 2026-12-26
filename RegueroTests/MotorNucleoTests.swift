@@ -126,6 +126,44 @@ final class MotorNucleoTests: XCTestCase {
         XCTAssertEqual(almacen.anteriorAlActivo?.esEjemplo, true)
     }
 
+    /// 60.000 líneas y 140 apps. Mientras se importa, el hilo principal tiene que seguir libre:
+    /// se le pide un latido cada 5 ms y se mide el mayor retraso.
+    @MainActor
+    func testImportarUnInformeGrandeNoBloqueaElHiloPrincipal() async throws {
+        let url = carpeta.appendingPathComponent("grande.ndjson")
+        try InformeGrande.escribir(en: url)
+        let motor = motor()
+        let inicio = Date()
+        let importacion = Task.detached { try await motor.importar(url, ahora: Date()) { _, _ in } }
+        let latidos = Task { @MainActor () -> Double in
+            var peor = 0.0
+            while !Task.isCancelled {
+                let antes = Date()
+                try? await Task.sleep(nanoseconds: 5_000_000)
+                peor = max(peor, Date().timeIntervalSince(antes) - 0.005)
+            }
+            return peor
+        }
+        let informe = try await importacion.value
+        let segundos = Date().timeIntervalSince(inicio)
+        latidos.cancel()
+        let pausa = await latidos.value
+
+        let pintar = Date()
+        _ = GraficoDias(titulo: "", informe: informe, sesiones: informe.sesiones, id: "")
+        let grafico = Date().timeIntervalSince(pintar)
+        print(String(
+            format: "INFORME GRANDE: importar %.2f s, mayor pausa %.0f ms, preparar el gráfico %.0f ms",
+            segundos, pausa * 1_000, grafico * 1_000
+        ))
+        XCTAssertEqual(informe.apps.count, InformeGrande.apps)
+        XCTAssertEqual(informe.totalAccesos, InformeGrande.lineas / 3)
+        XCTAssertEqual(informe.lineasIlegibles, 0)
+        XCTAssertLessThan(segundos, 30)
+        XCTAssertLessThan(pausa, 0.25)
+        XCTAssertLessThan(grafico, 0.25)
+    }
+
     @MainActor
     private func esperar(_ condicion: () -> Bool) async throws {
         for _ in 0..<200 where !condicion() { try await Task.sleep(nanoseconds: 50_000_000) }

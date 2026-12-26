@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Raíz de la app: bienvenida la primera vez, inicio sin informes, o las cuatro pestañas.
+/// Raíz de la app: inicio sin informes o las tres pestañas.
 struct RaizVista: View {
     @Environment(AlmacenInformes.self) private var almacen
 
@@ -15,7 +15,7 @@ struct RaizVista: View {
                 ImportandoVista()
             }
         }
-        .background(Color.fondo)
+        .background(Color(.systemGroupedBackground))
         .task {
             await almacen.arrancar()
             #if DEBUG
@@ -24,7 +24,6 @@ struct RaizVista: View {
         }
         .onOpenURL { direccion in
             // «Abrir en Reguero» desde la hoja de compartir o desde Archivos.
-            almacen.marcarBienvenida(vista: true)
             almacen.importar(direccion)
         }
         .sensoryFeedback(.success, trigger: almacen.importacionesBien)
@@ -35,13 +34,9 @@ struct RaizVista: View {
     private var contenido: some View {
         switch almacen.fase {
         case .arrancando:
-            Color.fondo.ignoresSafeArea()
+            Color(.systemGroupedBackground).ignoresSafeArea()
         case .lista:
-            if !almacen.bienvenidaVista {
-                BienvenidaVista {
-                    almacen.marcarBienvenida(vista: true)
-                }
-            } else if let informe = almacen.activo {
+            if let informe = almacen.activo {
                 PestanasVista(informe: informe)
             } else {
                 NavigationStack {
@@ -52,47 +47,22 @@ struct RaizVista: View {
     }
 }
 
-/// Las cuatro pestañas del plan, con la banda de ejemplo fija encima si el informe lo es.
 struct PestanasVista: View {
     let informe: InformeVista
     @State private var navegacion = Navegacion()
 
     var body: some View {
-        VStack(spacing: 0) {
-            if informe.esEjemplo {
-                BandaEjemplo()
-            }
-            TabView(selection: $navegacion.pestana) {
-                NavigationStack {
-                    ResumenVista(informe: informe)
-                        .destinos(informe)
-                }
-                .tabItem { Label(L("pestana.resumen"), systemImage: "chart.dots.scatter") }
+        TabView(selection: $navegacion.pestana) {
+            NavigationStack { ResumenVista(informe: informe).destinos(informe) }
+                .tabItem { Label(L("pestana.resumen"), systemImage: "chart.bar.fill") }
                 .tag(Pestana.resumen)
-
-                NavigationStack {
-                    AppsVista(informe: informe)
-                        .destinos(informe)
-                }
-                .tabItem { Label(L("pestana.apps"), systemImage: "square.grid.2x2") }
+            NavigationStack { AppsVista(informe: informe).destinos(informe) }
+                .tabItem { Label(L("pestana.apps"), systemImage: "square.grid.2x2.fill") }
                 .tag(Pestana.apps)
-
-                NavigationStack {
-                    DominiosVista(informe: informe)
-                        .destinos(informe)
-                }
-                .tabItem { Label(L("pestana.dominios"), systemImage: "network") }
+            NavigationStack { DominiosVista(informe: informe).destinos(informe) }
+                .tabItem { Label(L("pestana.dominios"), systemImage: "globe") }
                 .tag(Pestana.dominios)
-
-                NavigationStack {
-                    SensoresVista(informe: informe)
-                        .destinos(informe)
-                }
-                .tabItem { Label(L("pestana.sensores"), systemImage: "dot.radiowaves.left.and.right") }
-                .tag(Pestana.sensores)
-            }
         }
-        .background(Color.fondo)
         .environment(navegacion)
         .id(informe.id)
     }
