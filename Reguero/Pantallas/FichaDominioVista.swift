@@ -5,6 +5,7 @@ struct FichaDominioVista: View {
     let informe: InformeVista
     let registrable: String
     @Environment(AlmacenInformes.self) private var almacen
+    @Environment(\.nivel) private var nivel
 
     var body: some View {
         Group {
@@ -109,7 +110,7 @@ struct FichaDominioVista: View {
     private func apps(_ dominio: DominioVista) -> some View {
         Section {
             ForEach(dominio.porApp, id: \.self) { uso in
-                NavigationLink(value: RutaApp(id: uso.app)) {
+                NavigationLink(value: RutaApp(id: uso.app, nivel: nivel)) {
                     HStack(spacing: 12) {
                         InicialApp(nombre: almacen.nombre(deId: uso.app))
                         LabeledContent {
@@ -148,7 +149,7 @@ struct FilaSenal: View {
     }
 
     var body: some View {
-        Label {
+        FilaSimbolo(simbolo: senal.simbolo, tenido: senal.cuentaComoRastreo) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(senal.nombre)
                 Text(fuente)
@@ -164,9 +165,6 @@ struct FilaSenal: View {
                     .foregroundStyle(.secondary)
                 }
             }
-        } icon: {
-            Image(systemName: senal.simbolo)
-                .foregroundStyle(senal.cuentaComoRastreo ? AnyShapeStyle(Color.tinte) : AnyShapeStyle(.secondary))
         }
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("dominio.senal.fuente")

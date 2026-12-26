@@ -114,39 +114,43 @@ struct FranjaSesiones: View {
 
     var body: some View {
         let lista = tramos
+        // El eje vertical es un número y no una categoría: con categorías, Swift Charts metía los
+        // rótulos de los días dentro del dibujo y descolocados de su fila.
+        let filas = Dictionary(
+            etiquetas.enumerated().map { ($1, Double(dias.count - $0) - 0.5) },
+            uniquingKeysWith: { _, ultimo in ultimo }  // «D 1» sale dos veces entre febrero y marzo
+        )
         return Chart {
             RectangleMark(
                 xStart: .value(L("eje.hora"), 0.0),
                 xEnd: .value(L("eje.hora"), 6.0)
             )
-            .foregroundStyle(Color(.quaternarySystemFill))
+            .foregroundStyle(Color(.tertiarySystemFill))
             .accessibilityHidden(true)
             ForEach(lista) { tramo in
+                let fila = filas[tramo.dia] ?? 0
                 if tramo.clase == .intervalo {
-                    BarMark(
+                    RectangleMark(
                         xStart: .value(L("eje.hora"), tramo.inicio),
                         xEnd: .value(L("eje.hora"), tramo.fin),
-                        y: .value(L("eje.dia"), tramo.dia),
-                        height: .fixed(10)
+                        yStart: .value(L("eje.dia"), fila - 0.24),
+                        yEnd: .value(L("eje.dia"), fila + 0.24)
                     )
-                    .cornerRadius(3)
+                    .cornerRadius(2)
                     .foregroundStyle(Color.tinte)
                     .accessibilityLabel(tramo.descripcion())
                 } else {
-                    PointMark(
-                        x: .value(L("eje.hora"), tramo.inicio),
-                        y: .value(L("eje.dia"), tramo.dia)
-                    )
-                    .symbol(tramo.clase == .sinCierre ? BasicChartSymbolShape.circle.strokeBorder(lineWidth: 2) : BasicChartSymbolShape.circle.strokeBorder(lineWidth: 5))
-                    .symbolSize(64)
-                    .foregroundStyle(Color.tinte)
-                    .accessibilityLabel(tramo.descripcion())
+                    PointMark(x: .value(L("eje.hora"), tramo.inicio), y: .value(L("eje.dia"), fila))
+                        .symbol(BasicChartSymbolShape.circle.strokeBorder(lineWidth: tramo.clase == .sinCierre ? 2 : 5))
+                        .symbolSize(64)
+                        .foregroundStyle(Color.tinte)
+                        .accessibilityLabel(tramo.descripcion())
                 }
             }
         }
         .chartLegend(.hidden)
         .chartXScale(domain: 0.0...24.0)
-        .chartYScale(domain: etiquetas)
+        .chartYScale(domain: 0.0...Double(max(dias.count, 1)))
         .chartXAxis {
             AxisMarks(values: [0.0, 6.0, 12.0, 18.0, 24.0]) { valor in
                 AxisGridLine()
@@ -158,8 +162,12 @@ struct FranjaSesiones: View {
             }
         }
         .chartYAxis {
-            AxisMarks(position: .leading) { _ in
-                AxisValueLabel()
+            AxisMarks(position: .leading, values: Array(filas.values)) { valor in
+                AxisValueLabel(anchor: .trailing, horizontalSpacing: 8) {
+                    if let fila = valor.as(Double.self), let rotulo = filas.first(where: { $0.value == fila })?.key {
+                        Text(rotulo).monospacedDigit()
+                    }
+                }
             }
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)

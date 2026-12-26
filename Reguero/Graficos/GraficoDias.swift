@@ -85,7 +85,7 @@ struct GraficoDias: View {
             }
         }
         .chartYAxis {
-            AxisMarks(values: .automatic(desiredCount: 3))
+            AxisMarks(values: .automatic(desiredCount: 4))
         }
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         .frame(height: 160)

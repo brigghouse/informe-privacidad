@@ -168,12 +168,12 @@ struct DominioVista: Identifiable, Hashable, Sendable {
         senales.filter { $0.clave == "catalogo" }.count > 1
     }
 
-    /// «Google · Firebase Analytics», el dueño que declara iOS, o nada.
+    /// «Google, Firebase Analytics», el dueño que declara iOS, o nada.
     var quien: String? {
         if let ficha {
             if tieneVariosServicios { return ficha.empresa }
             return ficha.servicio.isEmpty || ficha.servicio == ficha.empresa
-                ? ficha.empresa : ficha.empresa + " · " + ficha.servicio
+                ? ficha.empresa : ficha.empresa + ", " + ficha.servicio
         }
         return dueno.isEmpty ? nil : dueno
     }

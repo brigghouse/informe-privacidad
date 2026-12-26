@@ -21,9 +21,9 @@ final class RegueroTests: XCTestCase {
             .apple, .listaRastreo, .listaPublicidad, .catalogo(empresa: "", servicio: "", categoria: .otros)
         ]
         let sueltos = [
-            "sensor.fill", "network", "lock.iphone", "globe", "app.dashed", "tray.full", "ellipsis", "moon.fill",
+            "network", "lock.iphone", "globe", "app.dashed", "tray.full", "ellipsis", "moon.fill",
             "square.stack.3d.up.fill", "minus.circle.fill", "clock.fill", "chart.bar.fill", "square.grid.2x2.fill",
-            "doc.badge.ellipsis", "equal.circle", "tablecells", "doc.text", "arrow.up.arrow.down", "4.circle.fill",
+            "exclamationmark.triangle", "equal.circle", "tablecells", "doc.text", "arrow.up.arrow.down", "4.circle.fill",
             "line.3.horizontal.decrease", "line.3.horizontal.decrease.circle.fill"
         ]
         for nombre in categorias.map(\.simbolo) + senales.map(\.simbolo) + sueltos {

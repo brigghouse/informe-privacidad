@@ -6,6 +6,9 @@ extension Color {
 }
 
 extension View {
+    /// Los botones de las barras van en el color del texto, como el de volver que pone el sistema.
+    func botonDeBarra() -> some View { tint(Color.primary) }
+
     /// Botón principal: cristal del sistema en iOS 26 y relleno en los anteriores.
     @ViewBuilder
     func botonPrincipal() -> some View {
@@ -43,6 +46,31 @@ struct RotuloBoton: View {
             .multilineTextAlignment(.center)
             .foregroundStyle(sobreTinte ? Color(.systemBackground) : Color.primary)
             .frame(maxWidth: .infinity)
+    }
+}
+
+/// Símbolo a la izquierda y texto a la derecha. Con letra de accesibilidad, el símbolo va encima:
+/// al lado dejaría el texto en una columna de dos palabras.
+struct FilaSimbolo<Contenido: View>: View {
+    let simbolo: String
+    var tenido = true
+    @ViewBuilder let contenido: Contenido
+    @Environment(\.dynamicTypeSize) private var tamanoTipo
+    @ScaledMetric(relativeTo: .body) private var ancho = 28.0
+
+    var body: some View {
+        let grande = tamanoTipo.isAccessibilitySize
+        let disposicion = grande
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(spacing: 12))
+        disposicion {
+            Image(systemName: simbolo)
+                .foregroundStyle(tenido ? AnyShapeStyle(Color.tinte) : AnyShapeStyle(.secondary))
+                .frame(width: grande ? nil : ancho)
+                .accessibilityHidden(true)
+            contenido
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
     }
 }
 

@@ -55,7 +55,7 @@ struct ImportandoVista: View {
 
     private func fallo(_ error: ErrorImportacion) -> some View {
         ContentUnavailableView {
-            Label(L("error.\(clave(error)).titulo"), systemImage: "doc.badge.ellipsis")
+            Label(L("error.\(clave(error)).titulo"), systemImage: "exclamationmark.triangle")
                 .accessibilityIdentifier("importando.error.\(clave(error))")
         } description: {
             Text(L("error.\(clave(error)).texto"))
@@ -70,6 +70,7 @@ struct ImportandoVista: View {
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
                 Button(L("comun.cerrar"), systemImage: "xmark") { almacen.descartarError() }
+                    .botonDeBarra()
                     .accessibilityIdentifier("importando.cerrar")
             }
         }

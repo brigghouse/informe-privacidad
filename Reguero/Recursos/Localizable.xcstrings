@@ -324,6 +324,40 @@
         }
       }
     },
+    "app.cuenta" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ of %2$@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ de %2$@"
+          }
+        }
+      }
+    },
+    "app.cuenta.sinred" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No network"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin red"
+          }
+        }
+      }
+    },
     "app.dominios.otros" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -426,6 +460,23 @@
         }
       }
     },
+    "apps.cabecera" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With signals"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Con señales"
+          }
+        }
+      }
+    },
     "apps.cuenta.otros" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -466,13 +517,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The bar shows each app’s domains. The colored part has tracking signals."
+            "value" : "Each app’s domains with tracking signals. The bar compares how many each one has."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La barra son los dominios de cada app. En color, los que tienen señales de rastreo."
+            "value" : "Dominios de cada app con señales de rastreo. La barra compara cuántos tiene cada una."
           }
         }
       }
@@ -1391,6 +1442,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@ h"
+          }
+        }
+      }
+    },
+    "ejemplo.importar" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importar"
           }
         }
       }
@@ -4540,19 +4608,19 @@
         }
       }
     },
-    "resumen.rastreo" : {
+    "resumen.rastreo.otros" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ of %2$@ domains"
+            "value" : "%2$@ of %1$@ domains"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ de %2$@ dominios"
+            "value" : "%2$@ de %1$@ dominios"
           }
         }
       }
@@ -4570,6 +4638,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "tienen señales de rastreo"
+          }
+        }
+      }
+    },
+    "resumen.rastreo.uno" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ of %1$@ domain"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ de %1$@ dominio"
           }
         }
       }

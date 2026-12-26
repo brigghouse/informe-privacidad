@@ -1,11 +1,20 @@
 import SwiftUI
 
+extension EnvironmentValues {
+    /// Cuántas pantallas hay debajo de esta. Una lista pinta como elegida la fila cuyo destino ya
+    /// está en la pila, y de una app se va a un dominio y de ahí a la misma app: con el nivel en la
+    /// ruta, cada visita es distinta.
+    @Entry var nivel = 0
+}
+
 struct RutaApp: Hashable {
     let id: String
+    var nivel = 0
 }
 
 struct RutaDominio: Hashable {
     let registrable: String
+    var nivel = 0
 }
 
 /// Un sensor en todo el informe.
@@ -17,6 +26,8 @@ struct RutaSensor: Hashable {
 struct RutaSesiones: Hashable {
     let app: String
     let categoria: CategoriaVista
+    /// Desde la ficha de la app no hace falta volver a enlazarla.
+    var desdeLaApp = false
 }
 
 extension AppVista {
@@ -61,14 +72,20 @@ struct InicialApp: View {
     }
 }
 
-/// Fila de app: nombre, barra de dominios y sensores que usó.
+/// Fila de app: nombre, sensores que usó, cuántos de sus dominios tienen señales y la barra.
 struct FilaApp: View {
     let app: AppVista
     let maximo: Int
     @Environment(AlmacenInformes.self) private var almacen
     @Environment(\.dynamicTypeSize) private var tamanoTipo
+    @Environment(\.nivel) private var nivel
 
     private var nombre: String { almacen.nombre(de: app) }
+
+    private var cuenta: String {
+        app.dominios.isEmpty
+            ? L("app.cuenta.sinred") : L("app.cuenta", app.dominiosRastreo.formatted(), app.dominios.count.formatted())
+    }
 
     private var fraseAccesible: String {
         var partes = [nombre, app.fraseDominios]
@@ -80,23 +97,27 @@ struct FilaApp: View {
     }
 
     var body: some View {
-        NavigationLink(value: RutaApp(id: app.id)) {
+        NavigationLink(value: RutaApp(id: app.id, nivel: nivel)) {
             HStack(spacing: 12) {
                 if !tamanoTipo.isAccessibilitySize {
                     InicialApp(nombre: nombre)
                 }
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 8) {
+                    if tamanoTipo.isAccessibilitySize {
                         Text(nombre)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        if !tamanoTipo.isAccessibilitySize {
+                        Text(cuenta).foregroundStyle(.secondary)
+                    } else {
+                        HStack(spacing: 8) {
+                            Text(nombre).lineLimit(1)
                             sensores
+                            Spacer(minLength: 8)
+                            Text(cuenta)
+                                .monospacedDigit()
+                                .foregroundStyle(.secondary)
+                                .fixedSize()
                         }
                     }
                     BarraDominios(total: app.dominios.count, rastreo: app.dominiosRastreo, maximo: maximo)
-                    Text(app.fraseDominios)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
                 }
             }
             .padding(.vertical, 4)
@@ -106,13 +127,13 @@ struct FilaApp: View {
     }
 
     private var sensores: some View {
-        HStack(spacing: 6) {
-            ForEach(app.categorias.prefix(4), id: \.self) { categoria in
+        HStack(spacing: 4) {
+            ForEach(app.categorias.prefix(3), id: \.self) { categoria in
                 Image(systemName: categoria.simbolo)
             }
         }
-        .font(.footnote)
-        .foregroundStyle(.secondary)
+        .font(.caption)
+        .foregroundStyle(.tertiary)
         .fixedSize()
     }
 }
@@ -124,6 +145,8 @@ struct FilaDominio: View {
     var soloApp: String?
     /// Señales de los hosts que contactó esa app; si no se pasan, las de todo el grupo.
     var senalesDeLaApp: [SenalVista]?
+    @Environment(\.dynamicTypeSize) private var tamanoTipo
+    @Environment(\.nivel) private var nivel
 
     private var veces: Int {
         if let soloApp {
@@ -137,23 +160,17 @@ struct FilaDominio: View {
     private var quien: String { dominio.quien ?? L("dominio.dueno.desconocido") }
 
     var body: some View {
-        NavigationLink(value: RutaDominio(registrable: dominio.registrable)) {
-            HStack(spacing: 12) {
-                Image(systemName: esRastreo ? "flag.fill" : "globe")
-                    .foregroundStyle(esRastreo ? AnyShapeStyle(Color.tinte) : AnyShapeStyle(.secondary))
-                    .frame(minWidth: 24)
-                VStack(alignment: .leading, spacing: 2) {
+        NavigationLink(value: RutaDominio(registrable: dominio.registrable, nivel: nivel)) {
+            FilaSimbolo(simbolo: esRastreo ? "flag.fill" : "globe", tenido: esRastreo) {
+                // Al lado con letra normal; debajo cuando ya no caben.
+                LabeledContent {
+                    Text(veces.formatted()).monospacedDigit()
+                } label: {
                     Text(verbatim: dominio.registrable)
-                        .lineLimit(2)
+                        .lineLimit(tamanoTipo.isAccessibilitySize ? 3 : 2)
                         .truncationMode(.middle)
                     Text(quien)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Text(veces.formatted())
-                    .monospacedDigit()
-                    .foregroundStyle(.secondary)
             }
         }
         .accessibilityLabel(Text(verbatim: dominio.registrable))

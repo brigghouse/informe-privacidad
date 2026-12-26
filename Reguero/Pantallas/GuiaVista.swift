@@ -9,14 +9,14 @@ struct GuiaVista: View {
         List {
             Section {
                 ForEach(1...4, id: \.self) { numero in
-                    Label {
+                    FilaSimbolo(simbolo: "\(numero).circle.fill") {
                         FilaTexto(titulo: L("guia.\(numero).titulo"), detalle: L("guia.\(numero).texto"))
-                    } icon: {
-                        Image(systemName: "\(numero).circle.fill")
-                            .foregroundStyle(Color.tinte)
-                            .accessibilityLabel(L("guia.paso", numero.formatted()))
                     }
-                    .accessibilityElement(children: .combine)
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(
+                        [L("guia.paso", numero.formatted()), L("guia.\(numero).titulo"), L("guia.\(numero).texto")]
+                            .joined(separator: ". ")
+                    )
                     .accessibilityIdentifier("guia.paso.\(numero)")
                 }
             } footer: {

@@ -16,16 +16,16 @@ extension View {
     /// Destinos comunes a las tres pestañas.
     func destinos(_ informe: InformeVista) -> some View {
         navigationDestination(for: RutaApp.self) { ruta in
-            FichaAppVista(informe: informe, idApp: ruta.id)
+            FichaAppVista(informe: informe, idApp: ruta.id).environment(\.nivel, ruta.nivel + 1)
         }
         .navigationDestination(for: RutaDominio.self) { ruta in
-            FichaDominioVista(informe: informe, registrable: ruta.registrable)
+            FichaDominioVista(informe: informe, registrable: ruta.registrable).environment(\.nivel, ruta.nivel + 1)
         }
         .navigationDestination(for: RutaSensor.self) { ruta in
             SensorVista(informe: informe, categoria: ruta.categoria)
         }
         .navigationDestination(for: RutaSesiones.self) { ruta in
-            SesionesVista(informe: informe, idApp: ruta.app, categoria: ruta.categoria)
+            SesionesVista(informe: informe, idApp: ruta.app, categoria: ruta.categoria, conEnlace: !ruta.desdeLaApp)
         }
     }
 

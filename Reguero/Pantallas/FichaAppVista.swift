@@ -25,6 +25,7 @@ struct FichaAppVista: View {
                     borrador = almacen.nombre(deId: idApp)
                     renombrando = true
                 }
+                .botonDeBarra()
                 .accessibilityIdentifier("app.ficha.renombrar")
             }
         }
@@ -78,8 +79,8 @@ struct FichaAppVista: View {
 
     private func filaSensor(_ app: AppVista, _ categoria: CategoriaVista) -> some View {
         let sesiones = app.sesiones.filter { $0.categoria == categoria }
-        return NavigationLink(value: RutaSesiones(app: app.id, categoria: categoria)) {
-            Label {
+        return NavigationLink(value: RutaSesiones(app: app.id, categoria: categoria, desdeLaApp: true)) {
+            FilaSimbolo(simbolo: categoria.simbolo) {
                 LabeledContent {
                     Text(sesiones.count.formatted()).monospacedDigit()
                 } label: {
@@ -88,9 +89,6 @@ struct FichaAppVista: View {
                         Text(L("sensor.ultima", Formato.diaYHora(ultima)))
                     }
                 }
-            } icon: {
-                Image(systemName: categoria.simbolo)
-                    .foregroundStyle(Color.tinte)
             }
         }
         .accessibilityIdentifier("app.ficha.sensor." + categoria.clave)

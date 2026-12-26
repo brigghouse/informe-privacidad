@@ -45,7 +45,11 @@ struct AppsVista: View {
                         FilaApp(app: app, maximo: maximo)
                     }
                 } header: {
-                    Text(Ln("apps.cuenta", lista.count))
+                    HStack {
+                        Text(Ln("apps.cuenta", lista.count))
+                        Spacer()
+                        Text(L("apps.cabecera"))
+                    }
                 } footer: {
                     Text(L("apps.leyenda") + (informe.esEjemplo ? "\n" + L("ejemplo.pie") : ""))
                 }
@@ -67,6 +71,7 @@ struct AppsVista: View {
                 } label: {
                     Label(L("apps.orden"), systemImage: "arrow.up.arrow.down")
                 }
+                .botonDeBarra()
                 .accessibilityIdentifier("apps.orden")
             }
         }

@@ -70,13 +70,15 @@ struct SesionesVista: View {
     let informe: InformeVista
     let idApp: String
     let categoria: CategoriaVista
+    let conEnlace: Bool
     @Environment(AlmacenInformes.self) private var almacen
     private let sesiones: [SesionVista]
     private let dias: [Dia]
 
-    init(informe: InformeVista, idApp: String, categoria: CategoriaVista) {
+    init(informe: InformeVista, idApp: String, categoria: CategoriaVista, conEnlace: Bool) {
         self.informe = informe
         self.idApp = idApp
+        self.conEnlace = conEnlace
         self.categoria = categoria
         let suyas = (informe.app(idApp)?.sesiones ?? []).filter { $0.categoria == categoria }
         self.sesiones = suyas
@@ -90,8 +92,10 @@ struct SesionesVista: View {
     var body: some View {
         List {
             Section {
-                NavigationLink(value: RutaApp(id: idApp)) {
-                    LabeledContent(L("ficha.app.titulo"), value: almacen.nombre(deId: idApp))
+                if conEnlace {
+                    NavigationLink(value: RutaApp(id: idApp)) { app }
+                } else {
+                    app
                 }
                 LabeledContent(L("resumen.cifra.accesos"), value: sesiones.count.formatted())
                 if tiempo > 0 {
@@ -113,6 +117,10 @@ struct SesionesVista: View {
         }
         .navigationTitle(categoria.nombre)
         .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var app: some View {
+        LabeledContent(L("ficha.app.titulo"), value: almacen.nombre(deId: idApp))
     }
 
     private func fila(_ sesion: SesionVista) -> some View {

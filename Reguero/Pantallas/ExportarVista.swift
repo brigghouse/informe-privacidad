@@ -21,11 +21,10 @@ struct ExportarVista: View {
                             LabeledContent {
                                 Text(Formato.bytes(fichero.bytes))
                             } label: {
-                                Label(
-                                    L("exportar." + fichero.formato.rawValue),
-                                    systemImage: fichero.formato == .resumenMarkdown ? "doc.text" : "tablecells"
-                                )
-                                .foregroundStyle(Color.primary, Color.tinte)
+                                FilaSimbolo(simbolo: fichero.formato == .resumenMarkdown ? "doc.text" : "tablecells") {
+                                    Text(L("exportar." + fichero.formato.rawValue))
+                                        .foregroundStyle(Color.primary)
+                                }
                             }
                         }
                         .accessibilityIdentifier("exportar." + fichero.formato.rawValue)
@@ -39,6 +38,7 @@ struct ExportarVista: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(L("comun.cerrar"), systemImage: "xmark") { cerrar() }
+                        .botonDeBarra()
                         .accessibilityIdentifier("exportar.cerrar")
                 }
             }

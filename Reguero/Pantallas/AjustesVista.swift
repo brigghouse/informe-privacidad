@@ -65,6 +65,7 @@ struct AjustesVista: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(L("comun.cerrar"), systemImage: "xmark") { cerrar() }
+                        .botonDeBarra()
                         .accessibilityIdentifier("ajustes.cerrar")
                 }
             }

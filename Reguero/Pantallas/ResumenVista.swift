@@ -11,6 +11,7 @@ struct ResumenVista: View {
     let informe: InformeVista
     @Environment(AlmacenInformes.self) private var almacen
     @Environment(Navegacion.self) private var navegacion
+    @Environment(\.dynamicTypeSize) private var tamanoTipo
     @State private var enInformes = false
     @State private var enAjustes = false
     @State private var enExportar = false
@@ -61,6 +62,7 @@ struct ResumenVista: View {
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {
                 Button(L("informes.titulo"), systemImage: "tray.full") { enInformes = true }
+                    .botonDeBarra()
                     .accessibilityIdentifier("resumen.informes")
                 Menu {
                     Button(L("exportar.titulo"), systemImage: "square.and.arrow.up") { enExportar = true }
@@ -70,6 +72,7 @@ struct ResumenVista: View {
                 } label: {
                     Label(L("comun.mas"), systemImage: "ellipsis")
                 }
+                .botonDeBarra()
                 .accessibilityIdentifier("resumen.mas")
             }
         }
@@ -83,6 +86,8 @@ struct ResumenVista: View {
             ExportarVista()
                 .environment(almacen)
                 .presentationDetents([.medium, .large])
+                // El cristal dejaba ver el gráfico detrás de las filas.
+                .presentationBackground(Color(.systemGroupedBackground))
         }
         .onChange(of: almacen.importacionesIniciadas) {
             enInformes = false
@@ -98,10 +103,18 @@ struct ResumenVista: View {
     private var avisos: some View {
         if informe.esEjemplo {
             Section {
-                FilaTexto(titulo: L("ejemplo.titulo"), detalle: L("ejemplo.texto"))
-                    .accessibilityIdentifier("banda.ejemplo")
-                Button(L("inicio.importar")) { eligiendo = true }
-                    .accessibilityIdentifier("resumen.importar")
+                let disposicion = tamanoTipo.isAccessibilitySize
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
+                disposicion {
+                    FilaTexto(titulo: L("ejemplo.titulo"), detalle: L("ejemplo.texto"))
+                        .accessibilityIdentifier("banda.ejemplo")
+                    Button(L("ejemplo.importar")) { eligiendo = true }
+                        .buttonStyle(.bordered)
+                        .buttonBorderShape(.capsule)
+                        .fixedSize()
+                        .accessibilityLabel(L("inicio.importar"))
+                        .accessibilityIdentifier("resumen.importar")
+                }
             }
         }
         if let lineas = almacen.avisoLineas {
@@ -128,7 +141,7 @@ struct ResumenVista: View {
                         LabeledContent {
                             Text(sensor.veces.formatted()).monospacedDigit()
                         } label: {
-                            Label(sensor.categoria.nombre, systemImage: sensor.categoria.simbolo)
+                            FilaSimbolo(simbolo: sensor.categoria.simbolo) { Text(sensor.categoria.nombre) }
                         }
                     }
                     .accessibilityIdentifier("resumen.sensor." + sensor.categoria.clave)
@@ -142,7 +155,7 @@ struct ResumenVista: View {
         let maximo = informe.apps.map(\.dominios.count).max() ?? 1
         return Section {
             VStack(alignment: .leading, spacing: 8) {
-                Text(L("resumen.rastreo", informe.totalRastreo.formatted(), informe.dominios.count.formatted()))
+                Text(Ln("resumen.rastreo", informe.dominios.count, informe.totalRastreo.formatted()))
                     .font(.title3.weight(.semibold))
                 Text(L("resumen.rastreo.texto"))
                     .font(.subheadline)
@@ -156,7 +169,7 @@ struct ResumenVista: View {
             .padding(.vertical, 8)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(
-                L("resumen.rastreo", informe.totalRastreo.formatted(), informe.dominios.count.formatted())
+                Ln("resumen.rastreo", informe.dominios.count, informe.totalRastreo.formatted())
                     + ". " + L("resumen.rastreo.texto")
             )
             .accessibilityValue(informe.totalRastreo.formatted())
@@ -221,16 +234,13 @@ struct FilaHallazgo: View {
     }
 
     private var contenido: some View {
-        Label {
+        FilaSimbolo(simbolo: simbolo) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(hecho)
                 Text(L("hallazgo." + hallazgo.regla.rawValue + ".matiz"))
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
-        } icon: {
-            Image(systemName: simbolo)
-                .foregroundStyle(Color.tinte)
         }
         .padding(.vertical, 2)
         .accessibilityElement(children: .combine)

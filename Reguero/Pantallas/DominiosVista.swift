@@ -80,6 +80,7 @@ struct DominiosVista: View {
                         .symbolVariant(filtro == .todos ? .none : .circle.fill)
                 }
                 .accessibilityValue(L("dominios.filtro." + filtro.rawValue))
+                .botonDeBarra()
                 .accessibilityIdentifier("dominios.filtro")
             }
         }

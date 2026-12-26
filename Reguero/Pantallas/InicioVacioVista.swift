@@ -4,6 +4,7 @@ import SwiftUI
 struct InicioVacioVista: View {
     @Environment(AlmacenInformes.self) private var almacen
     @State private var eligiendo = false
+    @ScaledMetric(relativeTo: .title) private var anchoSimbolo = 40.0
 
     var body: some View {
         ScrollView {
@@ -13,7 +14,7 @@ struct InicioVacioVista: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("inicio.vacio.titulo")
                 VStack(alignment: .leading, spacing: 24) {
-                    ventaja("sensor.fill", 1)
+                    ventaja("camera.fill", 1)
                     ventaja("network", 2)
                     ventaja("lock.iphone", 3)
                 }
@@ -65,7 +66,7 @@ struct InicioVacioVista: View {
             Image(systemName: simbolo)
                 .font(.title)
                 .foregroundStyle(Color.tinte)
-                .frame(minWidth: 40)
+                .frame(width: anchoSimbolo)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(L("inicio.\(numero).titulo")).font(.headline)

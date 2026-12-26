@@ -48,10 +48,12 @@ struct InformesVista: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(L("comun.cerrar"), systemImage: "xmark") { cerrar() }
+                        .botonDeBarra()
                         .accessibilityIdentifier("informes.cerrar")
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button(L("inicio.importar"), systemImage: "plus") { eligiendo = true }
+                        .botonDeBarra()
                         .accessibilityIdentifier("informes.importar")
                 }
             }
