@@ -1,0 +1,39 @@
+{
+ "app": "reguero",
+ "paquete": "com.brighouse.reguero",
+ "repo": "informe-privacidad",
+ "categorias": [
+  "UTILITIES",
+  "REFERENCE"
+ ],
+ "edad": {},
+ "copyright": "2026 Ian Alexander Brighouse Quintana",
+ "web": "https://brigghouse.github.io/informe-privacidad/",
+ "idiomas": {
+  "es-ES": {
+   "name": "Reguero: qué hacen tus apps",
+   "subtitle": "Entiende con quién hablan",
+   "promotionalText": "Tu iPhone apunta qué apps usan la cámara o la ubicación y con qué dominios hablan. Exporta ese informe y Reguero te lo explica, sin cuenta y sin enviarlo a nadie.",
+   "keywords": "privacidad,rastreo,rastreadores,informe,dominios,sensores,cámara,micrófono,ubicación,ndjson,permisos",
+   "description": "Tu iPhone ya lleva la cuenta. Reguero te la explica.\n\niOS puede apuntar durante 7 días qué apps usan la cámara, el micrófono, la ubicación o los contactos, y con qué dominios se conectan. Tú exportas ese informe desde Ajustes y Reguero lo lee en tu iPhone.\n\nQUÉ VES\n• Qué app usó cada sensor o dato, cuántas veces y cuándo.\n• Con qué dominios habló cada app y, si se sabe, de qué empresa son.\n• Qué dominios tienen señales de rastreo, y quién lo dice: Apple en tu propio informe, las listas públicas EasyPrivacy y EasyList, o nuestro catálogo.\n• Lo más llamativo de la semana, con una explicación normal al lado.\n\nCOMPARA Y EXPORTA\nGuarda varios informes, mira qué apps o dominios son nuevos y saca un resumen en texto o tablas CSV.\n\nPRUEBA SIN INFORME\nHay un informe de ejemplo, con apps inventadas, para ver cómo funciona antes de exportar el tuyo. La app trae los pasos para conseguirlo.\n\nSIN CUENTA Y SIN SERVIDOR\nReguero no se conecta a internet por su cuenta y no pide ningún permiso. No hay anuncios ni analítica. El código es abierto.\n\nLO QUE NO HACE\nNo vigila nada en directo, no bloquea conexiones y no cambia ajustes. El informe dice que hubo conexión, no qué datos se enviaron. Una señal no es una acusación: medir el uso o mostrar anuncios puede ser legítimo. Las listas y el catálogo pueden tener errores.\n\nNecesitas tener activado el informe de privacidad de las apps en Ajustes durante unos días. Reguero es una app independiente, sin relación con Apple ni con las empresas que nombra. En español e inglés.\n\nIncluye datos de EasyPrivacy y EasyList, de The EasyList authors (easylist.to), modificados y bajo licencia CC BY-SA 3.0."
+  },
+  "en-GB": {
+   "name": "Reguero: What Your Apps Do",
+   "subtitle": "Understand who they talk to",
+   "promotionalText": "Your iPhone notes which apps use the camera or your location and which domains they contact. Export that report and Reguero explains it, with no account and no upload.",
+   "keywords": "privacy,tracking,trackers,report,domains,sensors,camera,microphone,location,ndjson,permissions",
+   "description": "Your iPhone already keeps count. Reguero explains it.\n\niOS can note for 7 days which apps use the camera, the microphone, your location or your contacts, and which domains they connect to. You export that report from Settings and Reguero reads it on your iPhone.\n\nWHAT YOU SEE\n• Which app used each sensor or type of data, how many times and when.\n• Which domains each app talked to and, when known, which company they belong to.\n• Which domains have tracking signals, and who says so: Apple in your own report, the public lists EasyPrivacy and EasyList, or our own catalogue.\n• What stands out this week, with an ordinary explanation next to it.\n\nCOMPARE AND EXPORT\nKeep several reports, see which apps or domains are new, and take out a text summary or CSV tables.\n\nTRY IT WITHOUT A REPORT\nThere is a sample report, with made-up apps, so you can see how it works before exporting your own. The app includes the steps to get it.\n\nNO ACCOUNT, NO SERVER\nReguero never goes online by itself and asks for no permissions. There are no ads and no analytics. The code is open source.\n\nWHAT IT DOES NOT DO\nIt watches nothing live, blocks no connections and changes no settings. The report says a connection happened, not what data was sent. A signal is not an accusation: measuring usage or showing ads can be legitimate. The lists and the catalogue may contain errors.\n\nYou need the App Privacy Report turned on in Settings for a few days. Reguero is an independent app, not connected with Apple or with the companies it names. In English and Spanish.\n\nIncludes data from EasyPrivacy and EasyList, by The EasyList authors (easylist.to), modified and under the CC BY-SA 3.0 licence."
+  }
+ },
+ "beta": {
+  "es-ES": {
+   "description": "Reguero lee el informe de privacidad que exportas de tu iPhone y te explica qué apps usaron sensores y con qué dominios hablaron. Puedes empezar con el informe de ejemplo.",
+   "whatsNew": "Exporta tu informe desde Ajustes e impórtalo. Dinos cómo se llama y dónde está el botón de exportar en tu versión de iOS, si aparece «Reguero» al compartir el fichero y si alguna empresa está mal atribuida. **No nos mandes el informe**: dice qué apps y webs usas."
+  },
+  "en-GB": {
+   "description": "Reguero reads the privacy report you export from your iPhone and explains which apps used sensors and which domains they talked to. You can start with the sample report.",
+   "whatsNew": "Export your report from Settings and import it. Tell us what the export button is called and where it is in your iOS version, whether “Reguero” appears when you share the file, and whether any company is wrongly attributed. **Do not send us the report**: it shows which apps and websites you use."
+  }
+ },
+ "notas": "Reguero reads the App Privacy Report file (.ndjson) that the user exports from iOS Settings and explains it in plain language. It does not monitor anything live, block connections or change settings, and it says so.\n\nNo login is needed and you do not need a report to test it:\n1. Open the app, go through the welcome screens and tap \"Explore the sample\". The sample is synthetic, with made-up apps, and is labelled \"Sample report - Made-up data\" on every tab.\n2. Look at Summary, Apps, Domains and Sensors.\n3. In Summary, use the icons at the top to export, manage reports and open Settings.\n\nTo test with a real file: Settings > Privacy & Security > App Privacy Report, turn it on, use the iPhone for a while, save the activity to Files and tap Import report.\n\nThe app requests no permissions and makes no network requests. Reports are processed and stored on device only. Links open in Safari.\n\nTracking signals always show their source: Apple's own mark in the user's report, the public lists EasyPrivacy and EasyList (CC BY-SA 3.0, credited in Settings > Sources and licenses), or our own catalogue. The app states that a signal is not a verdict. It is independent from Apple. Source code: https://github.com/brigghouse/informe-privacidad"
+}
