@@ -21,7 +21,7 @@ struct FranjaSesiones: View {
     let dias: [Date]
     let sesiones: [SesionVista]
 
-    private var etiquetas: [String] { dias.map(Formato.diaEje) }
+    private var etiquetas: [String] { dias.map { Formato.diaEje($0) } }
 
     /// Parte cada sesión por la medianoche y la coloca en su día.
     private var tramos: [Tramo] {
