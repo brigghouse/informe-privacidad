@@ -36,7 +36,7 @@ jobs:
           MEDIO=$(xcrun simctl create tienda-medio "iPhone 17")
           echo "GRANDE=$GRANDE" >> "$GITHUB_ENV"
           echo "MEDIO=$MEDIO" >> "$GITHUB_ENV"
-          xcodebuild build-for-testing -project Reguero.xcodeproj -scheme Reguero \
+          xcodebuild build-for-testing -project Reguero.xcodeproj -scheme Reguero -configuration Debug \
             -destination "id=$GRANDE" -derivedDataPath "$RUNNER_TEMP/dd" \
             CODE_SIGN_IDENTITY=- CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=YES \
             > "$RUNNER_TEMP/compilar.log" 2>&1 || { grep -nE "error:" "$RUNNER_TEMP/compilar.log" | head -40; exit 1; }
@@ -86,3 +86,12 @@ jobs:
           path: ${{ runner.temp }}/tienda
           retention-days: 30
           if-no-files-found: error
+
+      - name: Guardar el resultado si falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultado-fallo
+          path: ${{ runner.temp }}/*.xcresult
+          retention-days: 3
+          if-no-files-found: ignore

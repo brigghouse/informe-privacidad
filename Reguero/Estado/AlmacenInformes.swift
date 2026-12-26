@@ -49,6 +49,10 @@ final class AlmacenInformes {
     ) {
         self.motor = motor
         self.preferencias = preferencias
+        // Los argumentos son solo para las pruebas: `-reiniciar` borra todos los informes.
+        #if !DEBUG
+        let argumentos: [String] = []
+        #endif
         self.argumentos = argumentos
         self.relojFijo = AlmacenInformes.reloj(en: argumentos)
         if argumentos.contains("-reiniciar") {
@@ -78,7 +82,7 @@ final class AlmacenInformes {
 
     // MARK: Arranque
 
-    /// Lee el índice y abre el informe activo. Atiende los argumentos de prueba del plan:
+    /// Lee el índice y abre el informe activo. Solo en Debug atiende los argumentos de prueba:
     /// `-reiniciar` borra los datos y `-ejemplo` carga el ejemplo y salta la bienvenida.
     func arrancar() async {
         guard fase == .arrancando else { return }

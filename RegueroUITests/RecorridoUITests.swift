@@ -56,6 +56,7 @@ final class RecorridoUITests: XCTestCase {
     }
 
     /// Desplaza sin inercia hasta dejar el rótulo de una sección justo debajo de la cabecera.
+    /// Arrastra por el margen izquierdo: en el centro, el dedo podría abrir una fila.
     @MainActor
     private func subirHasta(_ app: XCUIApplication, _ id: String) {
         let rotulo = app.descendants(matching: .any).matching(identifier: id).firstMatch
@@ -65,10 +66,11 @@ final class RecorridoUITests: XCTestCase {
             let falta = rotulo.exists ? rotulo.frame.minY - destino : alto * 0.4
             if abs(falta) < 12 { break }
             let paso = min(max(falta, -alto * 0.4), alto * 0.4)
-            let origen = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: paso > 0 ? 0.75 : 0.35))
+            let origen = app.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: paso > 0 ? 0.75 : 0.35))
             origen.press(forDuration: 0.05, thenDragTo: origen.withOffset(CGVector(dx: 0, dy: -paso)),
                          withVelocity: .slow, thenHoldForDuration: 0.3)
         }
+        if !rotulo.exists { foto("fallo-" + id) }
         XCTAssertTrue(rotulo.exists, "No aparece \(id)")
     }
 
