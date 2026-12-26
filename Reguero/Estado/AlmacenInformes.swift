@@ -45,14 +45,10 @@ final class AlmacenInformes {
     init(
         motor: any MotorInformes,
         preferencias: UserDefaults = .standard,
-        argumentos: [String] = ProcessInfo.processInfo.arguments
+        argumentos: [String] = AlmacenInformes.argumentosDePrueba
     ) {
         self.motor = motor
         self.preferencias = preferencias
-        // Los argumentos son solo para las pruebas: `-reiniciar` borra todos los informes.
-        #if !DEBUG
-        let argumentos: [String] = []
-        #endif
         self.argumentos = argumentos
         self.relojFijo = AlmacenInformes.reloj(en: argumentos)
         if argumentos.contains("-reiniciar") {
@@ -62,6 +58,15 @@ final class AlmacenInformes {
         }
         self.bienvenidaVista = preferencias.bool(forKey: Clave.bienvenida)
         self.alias = (preferencias.dictionary(forKey: Clave.alias) as? [String: String]) ?? [:]
+    }
+
+    /// Vacíos en la app publicada: `-reiniciar` borra todos los informes.
+    nonisolated static var argumentosDePrueba: [String] {
+        #if DEBUG
+        return ProcessInfo.processInfo.arguments
+        #else
+        return []
+        #endif
     }
 
     /// «Ahora», o la fecha fijada con el argumento `-reloj <ISO 8601>` en las pruebas.
