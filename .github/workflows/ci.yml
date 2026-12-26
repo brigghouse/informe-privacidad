@@ -54,8 +54,9 @@ jobs:
           git diff --exit-code -- Paquetes/Nucleo
 
   pruebas:
-    runs-on: macos-26
-    timeout-minutes: 50
+    # Mismo macOS y Xcode en Intel: el 26-dic la cola de arm64 agotó dos veces la espera sin dar Mac.
+    runs-on: macos-26-intel
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
         with:
