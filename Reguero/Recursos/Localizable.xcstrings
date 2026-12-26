@@ -4268,36 +4268,19 @@
         }
       }
     },
-    "matriz.frase" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "accesses. Most used: %1$@, %2$@ times."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "accesos. Lo más usado es %1$@: %2$@ veces."
-          }
-        }
-      }
-    },
     "matriz.frase.dia" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@: %2$@ accesses, %3$@ to %4$@."
+            "value" : "%1$@: %2$@, %3$@ to %4$@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@: %2$@ accesos, %3$@ de %4$@."
+            "value" : "%1$@: %2$@, %3$@ de %4$@."
           }
         }
       }
@@ -4315,6 +4298,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@: sin accesos."
+          }
+        }
+      }
+    },
+    "matriz.frase.otros" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "accesses. Most used: %2$@, %1$@ times."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "accesos. Lo más usado es %2$@: %1$@ veces."
+          }
+        }
+      }
+    },
+    "matriz.frase.unico" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "access: %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "acceso: %@."
+          }
+        }
+      }
+    },
+    "matriz.frase.uno" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "accesses. Most used: %2$@, %1$@ time."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "accesos. Lo más usado es %2$@: %1$@ vez."
           }
         }
       }
@@ -5420,6 +5454,431 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin accesos a sensores"
+          }
+        }
+      }
+    },
+    "servicio.API de Google" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google API"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "API de Google"
+          }
+        }
+      }
+    },
+    "servicio.AdMob y AdSense" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AdMob and AdSense"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AdMob y AdSense"
+          }
+        }
+      }
+    },
+    "servicio.Apple Ads (atribución de anuncios)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Ads (ad attribution)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Ads (atribución de anuncios)"
+          }
+        }
+      }
+    },
+    "servicio.Contenido alojado por Google" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Content hosted by Google"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenido alojado por Google"
+          }
+        }
+      }
+    },
+    "servicio.Contenido de App Store y Apple Media" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Store and Apple Media content"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenido de App Store y Apple Media"
+          }
+        }
+      }
+    },
+    "servicio.Contenido estático de Google" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Google static content"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenido estático de Google"
+          }
+        }
+      }
+    },
+    "servicio.Contenido estático de Snap" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snap static content"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contenido estático de Snap"
+          }
+        }
+      }
+    },
+    "servicio.Firebase (registro de eventos)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Firebase (event logging)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Firebase (registro de eventos)"
+          }
+        }
+      }
+    },
+    "servicio.Mapas de Apple" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Maps"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapas de Apple"
+          }
+        }
+      }
+    },
+    "servicio.Mapas y localización de Apple" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Maps and location"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mapas y localización de Apple"
+          }
+        }
+      }
+    },
+    "servicio.Notificaciones push de Apple (APNs)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple push notifications (APNs)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notificaciones push de Apple (APNs)"
+          }
+        }
+      }
+    },
+    "servicio.Red de contenidos de Apple" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple content network"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red de contenidos de Apple"
+          }
+        }
+      }
+    },
+    "servicio.Red de contenidos de Instagram" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Instagram content network"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red de contenidos de Instagram"
+          }
+        }
+      }
+    },
+    "servicio.Red de contenidos de LinkedIn" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LinkedIn content network"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red de contenidos de LinkedIn"
+          }
+        }
+      }
+    },
+    "servicio.Red de contenidos de Meta" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meta content network"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red de contenidos de Meta"
+          }
+        }
+      }
+    },
+    "servicio.Red de contenidos de Snap" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snap content network"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red de contenidos de Snap"
+          }
+        }
+      }
+    },
+    "servicio.Red de contenidos de TikTok" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TikTok content network"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red de contenidos de TikTok"
+          }
+        }
+      }
+    },
+    "servicio.Red de contenidos de X" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "X content network"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red de contenidos de X"
+          }
+        }
+      }
+    },
+    "servicio.SDK de Facebook" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facebook SDK"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SDK de Facebook"
+          }
+        }
+      }
+    },
+    "servicio.SDK de Facebook (Graph API, eventos de la app)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Facebook SDK (Graph API, app events)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SDK de Facebook (Graph API, eventos de la app)"
+          }
+        }
+      }
+    },
+    "servicio.Servicios de Apple" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple services"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicios de Apple"
+          }
+        }
+      }
+    },
+    "servicio.Servicios de Unity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unity services"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servicios de Unity"
+          }
+        }
+      }
+    },
+    "servicio.Snap Pixel y API de conversiones" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snap Pixel and Conversions API"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Snap Pixel y API de conversiones"
+          }
+        }
+      }
+    },
+    "servicio.TikTok Pixel y eventos" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TikTok Pixel and events"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TikTok Pixel y eventos"
+          }
+        }
+      }
+    },
+    "servicio.iTunes y App Store" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iTunes and App Store"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iTunes y App Store"
           }
         }
       }

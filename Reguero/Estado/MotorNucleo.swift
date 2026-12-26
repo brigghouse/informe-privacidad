@@ -225,6 +225,13 @@ actor MotorNucleo: MotorInformes {
         return nil
     }
 
+    /// El catálogo describe algunos servicios en español; los nombres de producto no se traducen.
+    private static func nombreDeServicio(_ servicio: String) -> String {
+        let clave = "servicio." + servicio
+        let traducido = L(clave)
+        return traducido == clave ? servicio : traducido
+    }
+
     private static func senal(_ senal: Senal) -> SenalVista {
         switch senal {
         case .apple: return .apple
@@ -232,7 +239,7 @@ actor MotorNucleo: MotorInformes {
         case .listaPublicidad: return .listaPublicidad
         case .catalogo(let empresa, let servicio, let categoria):
             return .catalogo(
-                empresa: empresa, servicio: servicio,
+                empresa: empresa, servicio: nombreDeServicio(servicio),
                 categoria: CategoriaEmpresaVista(rawValue: categoria.rawValue) ?? .otros
             )
         }

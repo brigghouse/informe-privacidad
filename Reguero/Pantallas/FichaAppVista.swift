@@ -206,9 +206,10 @@ struct BloqueSensor: View {
                 }
                 .frame(maxWidth: .infinity, minHeight: Medida.tactil, alignment: .leading)
                 .accessibilityElement(children: .combine)
+                // En el rótulo y no en el grupo: puesto fuera, sustituía al de todo lo desplegado.
+                .accessibilityIdentifier("app.ficha.sensor." + categoria.clave)
             }
             .tint(Color.tinta2)
-            .accessibilityIdentifier("app.ficha.sensor." + categoria.clave)
             .padding(.vertical, 12)
             Separador()
         }

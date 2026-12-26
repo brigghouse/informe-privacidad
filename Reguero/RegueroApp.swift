@@ -14,6 +14,10 @@ struct RegueroApp: App {
             RaizVista()
                 .environment(almacen)
                 .tint(Color.tinte)
+                #if DEBUG
+                // `XCUIDevice.appearance` no cambió nada en el simulador del CI.
+                .preferredColorScheme(ProcessInfo.processInfo.arguments.contains("-oscuro") ? .dark : nil)
+                #endif
         }
     }
 }

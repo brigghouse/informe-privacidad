@@ -49,6 +49,13 @@ struct SensoresVista: View {
         }
     }
 
+    private func titular(_ grupo: Grupo) -> String {
+        let frase = Ln("sensores.titular", grupo.sesiones.count, grupo.categoria.nombreEnFrase)
+            + " " + Ln("sensores.titular.apps", grupo.apps.count)
+        // En inglés la frase empieza por el nombre del sensor, que está en minúscula.
+        return frase.prefix(1).uppercased() + frase.dropFirst()
+    }
+
     var body: some View {
         let lista = grupos
         return Lienzo {
@@ -57,10 +64,7 @@ struct SensoresVista: View {
             } else {
                 ForEach(lista) { grupo in
                     Seccion(grupo.categoria.nombre, simbolo: grupo.categoria.simbolo) {
-                        Text(
-                            Ln("sensores.titular", grupo.sesiones.count, grupo.categoria.nombreEnFrase)
-                                + " " + Ln("sensores.titular.apps", grupo.apps.count)
-                        )
+                        Text(titular(grupo))
                         .tipo(.titular)
                         .foregroundStyle(Color.tinta)
                         .padding(.bottom, 12)

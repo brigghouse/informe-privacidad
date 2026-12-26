@@ -43,8 +43,12 @@ enum Formato {
         fecha.formatted(.dateTime.weekday(.wide).day())
     }
 
-    /// «J 5»: inicial del día y número, para los ejes.
-    static func diaEje(_ fecha: Date) -> String {
+    /// Cada cuántos días se rotula un eje: todos hasta diez; con más, los rótulos se pisarían.
+    static func pasoDeEje(_ dias: Int) -> Int { dias <= 10 ? 1 : (dias + 6) / 7 }
+
+    /// «J 5»: inicial del día y número, para los ejes. Con letra grande, solo el número.
+    static func diaEje(_ fecha: Date, corto: Bool = false) -> String {
+        if corto { return String(calendario.component(.day, from: fecha)) }
         let inicial = fecha.formatted(.dateTime.weekday(.narrow)).uppercased()
         let numero = calendario.component(.day, from: fecha)
         return "\(inicial) \(numero)"

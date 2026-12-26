@@ -9,7 +9,7 @@ final class RecorridoUITests: XCTestCase {
         var argumentos: [String] {
             switch self {
             case .claro: return ["-AppleLanguages", "(es)", "-AppleLocale", "es_ES"]
-            case .oscuroEnIngles: return ["-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
+            case .oscuroEnIngles: return ["-oscuro", "-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
             case .letraGrande:
                 return ["-AppleLanguages", "(es)", "-AppleLocale", "es_ES",
                         "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"]
@@ -20,7 +20,6 @@ final class RecorridoUITests: XCTestCase {
     @MainActor
     private func lanzar(_ argumentos: [String], _ aspecto: Aspecto) -> XCUIApplication {
         continueAfterFailure = false
-        XCUIDevice.shared.appearance = aspecto == .oscuroEnIngles ? .dark : .light
         let app = XCUIApplication()
         app.launchArguments = argumentos + aspecto.argumentos
         app.launch()
@@ -114,7 +113,6 @@ final class RecorridoUITests: XCTestCase {
     @MainActor
     func testRecorridoEnOscuroYEnIngles() {
         recorrer("oscuro-en", .oscuroEnIngles)
-        XCUIDevice.shared.appearance = .light
     }
 
     @MainActor
@@ -171,6 +169,8 @@ final class RecorridoUITests: XCTestCase {
         tocar(app, "app.ficha.sensor.ubicacion")
         _ = ver(app, "sesiones.grafico")
         foto("sensor-01-franja")
+        app.swipeUp()
+        foto("sensor-02-sesiones")
     }
 
     @MainActor

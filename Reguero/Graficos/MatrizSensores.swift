@@ -19,6 +19,7 @@ struct MatrizSensores: View {
     @State private var seleccion: Date?
     @State private var crecido = false
     @Environment(\.accessibilityReduceMotion) private var reducirMovimiento
+    @Environment(\.dynamicTypeSize) private var tamanoTipo
     @AppStorage("matriz.explicada") private var explicada = false
 
     init(informe: InformeVista) {
@@ -56,7 +57,7 @@ struct MatrizSensores: View {
             let suma = delDia.reduce(0) { $0 + $1.accesos }
             if let mayor = delDia.max(by: { $0.accesos < $1.accesos }), suma > 0 {
                 return L(
-                    "matriz.frase.dia", Formato.diaLargo(dia), suma.formatted(),
+                    "matriz.frase.dia", Formato.diaLargo(dia), Ln("matriz.total", suma),
                     mayor.accesos.formatted(), mayor.categoria.nombreEnFrase
                 )
             }
@@ -64,7 +65,8 @@ struct MatrizSensores: View {
         }
         guard let primera = categorias.first else { return "" }
         let veces = celdas.filter { $0.categoria == primera }.reduce(0) { $0 + $1.accesos }
-        return L("matriz.frase", primera.nombreEnFrase, veces.formatted())
+        if total == 1 { return L("matriz.frase.unico", primera.nombreEnFrase) }
+        return Ln("matriz.frase", veces, primera.nombreEnFrase)
     }
 
     var body: some View {
@@ -133,10 +135,10 @@ struct MatrizSensores: View {
         .chartYScale(domain: categorias.map(\.nombre))
         .chartXScale(domain: dominioX)
         .chartXAxis {
-            AxisMarks(position: .top, values: .stride(by: .day)) { valor in
+            AxisMarks(position: .top, values: .stride(by: .day, count: Formato.pasoDeEje(dias.count))) { valor in
                 AxisValueLabel(centered: true) {
                     if let dia = valor.as(Date.self) {
-                        Text(Formato.diaEje(dia))
+                        Text(Formato.diaEje(dia, corto: tamanoTipo.isAccessibilitySize))
                             .font(Tipo.pie.fuente)
                             .foregroundStyle(Color.tinta3)
                     }
@@ -156,6 +158,7 @@ struct MatrizSensores: View {
                                 .foregroundStyle(Color.tinta)
                         }
                         .padding(.trailing, 4)
+                        .fixedSize()
                     }
                 }
             }
@@ -163,7 +166,7 @@ struct MatrizSensores: View {
         .chartXSelection(value: $seleccion)
         .dynamicTypeSize(...DynamicTypeSize.accessibility2)
         // 56 por fila y no 44: el rótulo va encima de los puntos y el mayor lo pisaba.
-        .frame(height: CGFloat(28 + 56 * categorias.count))
+        .frame(height: CGFloat(28 + (tamanoTipo.isAccessibilitySize ? 76 : 56) * categorias.count))
         .accessibilityLabel(L("matriz.accesible", total.formatted()))
         .accessibilityIdentifier("resumen.grafico")
         .onAppear {

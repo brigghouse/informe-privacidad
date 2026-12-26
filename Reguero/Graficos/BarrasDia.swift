@@ -11,6 +11,7 @@ struct BarrasDia: View {
 
     let categoria: CategoriaVista
     let datos: [Dia]
+    @Environment(\.dynamicTypeSize) private var tamanoTipo
 
     init(categoria: CategoriaVista, dias: [Date], sesiones: [SesionVista]) {
         var cuenta: [Date: Int] = [:]
@@ -47,10 +48,10 @@ struct BarrasDia: View {
             }
             .chartLegend(.hidden)
             .chartXAxis {
-                AxisMarks(values: .stride(by: .day)) { valor in
+                AxisMarks(values: .stride(by: .day, count: Formato.pasoDeEje(datos.count))) { valor in
                     AxisValueLabel(centered: true) {
                         if let dia = valor.as(Date.self) {
-                            Text(Formato.diaEje(dia))
+                            Text(Formato.diaEje(dia, corto: tamanoTipo.isAccessibilitySize))
                                 .font(Tipo.pie.fuente)
                                 .foregroundStyle(Color.tinta3)
                         }
