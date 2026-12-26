@@ -72,6 +72,7 @@ targets:
                 - ndjson
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.reguero
         PRODUCT_NAME: Reguero
         SUPPORTS_MACCATALYST: NO
@@ -89,6 +90,7 @@ targets:
       path: RegueroTests/Info.plist
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.reguero.tests
 
   RegueroUITests:
@@ -102,6 +104,7 @@ targets:
       path: RegueroUITests/Info.plist
     settings:
       base:
+        TARGETED_DEVICE_FAMILY: "1"
         PRODUCT_BUNDLE_IDENTIFIER: com.brighouse.reguero.uitests
         TEST_TARGET_NAME: Reguero
 
