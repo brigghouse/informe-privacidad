@@ -164,7 +164,7 @@ actor MotorNucleo: MotorInformes {
                 FuenteDatos(
                     nombre: $0.nombre, licencia: $0.licencia, fecha: $0.fecha,
                     dominios: $0.entradas > 0 ? $0.entradas : nil, direccion: $0.url,
-                    atribucion: $0.atribucion
+                    atribucion: $0.atribucion, direccionLicencia: $0.urlLicencia
                 )
             }
     }

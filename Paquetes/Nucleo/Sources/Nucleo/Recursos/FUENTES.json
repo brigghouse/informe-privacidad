@@ -21,7 +21,7 @@
       "fecha": "2026-12-25",
       "sha256": "8115fb82608508fcf1ce9285566d1e4bc91b04ee9f85896e2a4f5b17b8c2b4e9",
       "entradas": 47536,
-      "atribucion": "The EasyList authors (https://easylist.to/). Modificado: solo reglas de dominio puro, reducidas al nombre del dominio."
+      "atribucion": "The EasyList authors (https://easylist.to/). Modificado: solo reglas de dominio puro, reducidas al nombre del dominio. / Modified: plain-domain rules only, reduced to the domain name."
     },
     {
       "id": "easylist",
@@ -32,7 +32,7 @@
       "fecha": "2026-12-25",
       "sha256": "cec79f8eb4a177000bf5a792b13f8350d4035443df69b5cebbcdc95858193d15",
       "entradas": 50387,
-      "atribucion": "The EasyList authors (https://easylist.to/). Modificado: solo reglas de dominio puro, reducidas al nombre del dominio."
+      "atribucion": "The EasyList authors (https://easylist.to/). Modificado: solo reglas de dominio puro, reducidas al nombre del dominio. / Modified: plain-domain rules only, reduced to the domain name."
     },
     {
       "id": "psl",
@@ -54,7 +54,7 @@
       "fecha": "2026-12-25",
       "sha256": null,
       "entradas": 215,
-      "atribucion": "Escrito por el equipo de Reguero a partir de la documentación pública de cada servicio."
+      "atribucion": "Escrito por el equipo de Reguero; puede tener errores. / Written by the Reguero team; it may contain errors."
     }
   ]
 }

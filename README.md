@@ -6,8 +6,8 @@ dominios habló.
 
 Gratis, sin cuentas, sin analítica y sin conexión a internet. Español e inglés.
 
-> **Estado: esqueleto.** La app arranca y muestra la pantalla de inicio vacía. Todavía no importa
-> ni analiza informes.
+> **Estado:** funciona completa en el simulador, con un informe de ejemplo. Falta probarla con un
+> informe exportado desde un iPhone real y publicarla.
 
 ## Qué no hace
 
@@ -45,4 +45,7 @@ Sin Mac: cada push a `main` lanza el flujo `ci` en GitHub Actions.
 
 ## Licencia
 
-Código bajo licencia MIT (ver `LICENSE`).
+Código bajo licencia MIT (ver `LICENSE`). Los datos de `Paquetes/Nucleo/Sources/Nucleo/Recursos/`
+**no son MIT**: `rastreo.txt` y `publicidad.txt` derivan de EasyPrivacy y EasyList y van bajo
+CC BY-SA 3.0; `sufijos.txt` es la Public Suffix List (MPL-2.0). Detalle y atribuciones en
+[`LICENCIAS-DATOS.md`](Paquetes/Nucleo/LICENCIAS-DATOS.md). Las tipografías llevan la SIL OFL 1.1.

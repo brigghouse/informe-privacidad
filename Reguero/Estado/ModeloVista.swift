@@ -293,6 +293,8 @@ struct FuenteDatos: Identifiable, Hashable, Sendable {
     let direccion: String
     /// Texto de atribución que pide la licencia, si lo hay.
     var atribucion = ""
+    /// Dirección del texto de la licencia. CC BY-SA obliga a darla con cada copia.
+    var direccionLicencia = ""
 }
 
 enum FormatoExportacion: String, CaseIterable, Sendable, Identifiable {

@@ -154,6 +154,23 @@
         }
       }
     },
+    "ajustes.politica" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy policy"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Política de privacidad"
+          }
+        }
+      }
+    },
     "ajustes.privacidad" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -218,6 +235,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sobre Reguero"
+          }
+        }
+      }
+    },
+    "ajustes.soporte" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Support"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soporte"
           }
         }
       }
@@ -2806,19 +2840,53 @@
         }
       }
     },
+    "fuentes.listas" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The EasyPrivacy and EasyList lists inside Reguero are modified versions, distributed under CC BY-SA 3.0 with no warranty. You may copy, change and redistribute them under that license: the App Store terms do not take that away. Their authors do not endorse Reguero. The same files, and the Public Suffix List, are in the repository."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las listas de EasyPrivacy y EasyList que lleva Reguero son versiones modificadas y se distribuyen bajo CC BY-SA 3.0, sin garantías. Puedes copiarlas, cambiarlas y redistribuirlas con esa licencia: las condiciones de la App Store no te lo quitan. Sus autores no avalan Reguero. Los mismos ficheros, y la Public Suffix List, están en el repositorio."
+          }
+        }
+      }
+    },
+    "fuentes.listas.ver" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See the list files"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver los ficheros de las listas"
+          }
+        }
+      }
+    },
     "fuentes.propio" : {
       "extractionState" : "manual",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reguero’s code is published under the MIT license. The icon, signal glyphs, drawings and sample report are our own work (CC0). Sensor symbols are SF Symbols, from the system."
+            "value" : "Reguero’s code is published under the MIT license. The icon, signal glyphs, drawings and sample report are our own work (CC0). Sensor symbols are SF Symbols, from the system. Reguero is independent: neither Apple nor the companies it names endorse it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El código de Reguero se publica bajo licencia MIT. El icono, los glifos de señal, los dibujos y el informe de ejemplo son obra propia (CC0). Los símbolos de sensores son SF Symbols, del sistema."
+            "value" : "El código de Reguero se publica bajo licencia MIT. El icono, los glifos de señal, los dibujos y el informe de ejemplo son obra propia (CC0). Los símbolos de sensores son SF Symbols, del sistema. Reguero es independiente: ni Apple ni las empresas que nombra lo avalan."
           }
         }
       }
@@ -2931,13 +2999,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Our own list of companies and services common in apps, written from their public documentation."
+            "value" : "Our own list of companies and services common in apps. We wrote it ourselves and it may contain errors or fall behind. If you spot one, write to us from Support."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lista propia de empresas y servicios habituales en apps, escrita a partir de su documentación pública."
+            "value" : "Lista propia de empresas y servicios habituales en apps. La escribimos nosotros y puede tener errores o quedarse atrás. Si ves uno, escríbenos desde Soporte."
           }
         }
       }
@@ -4546,13 +4614,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The reports you import are stored in this app, protected by the iPhone passcode and kept out of backups. The original file is not kept."
+            "value" : "The reports you import are stored in this app, protected by the iPhone passcode and kept out of backups. The original file is not kept. The names you give to apps and your preferences can be part of your iPhone backup."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Los informes que importas se guardan en esta app, protegidos con el código del iPhone y fuera de las copias de seguridad. El fichero original no se conserva."
+            "value" : "Los informes que importas se guardan en esta app, protegidos con el código del iPhone y fuera de las copias de seguridad. El fichero original no se conserva. Los nombres que pongas a las apps y tus preferencias sí pueden ir en la copia de seguridad del iPhone."
           }
         }
       }
@@ -5107,13 +5175,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Our own catalog, written from public documentation · %@"
+            "value" : "Reguero’s own catalog; it may contain errors · %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Catálogo propio, escrito desde documentación pública · %@"
+            "value" : "Catálogo propio de Reguero; puede tener errores · %@"
           }
         }
       }

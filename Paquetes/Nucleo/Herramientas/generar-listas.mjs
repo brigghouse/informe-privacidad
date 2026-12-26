@@ -87,7 +87,7 @@ async function main() {
       writeFileSync(join(recursos, f.salida), cabecera(f, fecha, dominios.length) + dominios.join("\n") + "\n");
       fuentes.push({ id: f.id, nombre: f.nombre, url: f.url, licencia: "CC BY-SA 3.0",
         urlLicencia: "https://creativecommons.org/licenses/by-sa/3.0/", fecha, sha256, entradas: dominios.length,
-        atribucion: "The EasyList authors (https://easylist.to/). Modificado: solo reglas de dominio puro, reducidas al nombre del dominio." });
+        atribucion: "The EasyList authors (https://easylist.to/). Modificado: solo reglas de dominio puro, reducidas al nombre del dominio. / Modified: plain-domain rules only, reduced to the domain name." });
     }
   }
   const catalogo = JSON.parse(readFileSync(join(recursos, "catalogo.json"), "utf8"));
@@ -95,7 +95,7 @@ async function main() {
   fuentes.push({ id: "catalogo", nombre: "Catálogo propio de Reguero", url: "https://github.com/brigghouse/informe-privacidad",
     licencia: "CC0-1.0", urlLicencia: "https://creativecommons.org/publicdomain/zero/1.0/", fecha: revisado, sha256: null,
     entradas: catalogo.length,
-    atribucion: "Escrito por el equipo de Reguero a partir de la documentación pública de cada servicio." });
+    atribucion: "Escrito por el equipo de Reguero; puede tener errores. / Written by the Reguero team; it may contain errors." });
   writeFileSync(join(recursos, "FUENTES.json"), JSON.stringify({ versionListas: fecha, fuentes }, null, 2) + "\n");
   for (const f of fuentes) console.log(`${f.id}: ${f.entradas}`);
 }

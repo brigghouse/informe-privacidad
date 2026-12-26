@@ -8,6 +8,9 @@ on:
     # La carpeta del diseñador no lleva código: no gasta un Mac.
     paths-ignore:
       - "Diseno/**"
+      - "docs/**"
+      - "**/*.md"
+      - ".github/workflows/capturas.yml"
   workflow_dispatch:
 
 permissions:

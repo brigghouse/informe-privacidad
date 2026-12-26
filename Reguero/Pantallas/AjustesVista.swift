@@ -8,7 +8,6 @@ struct AjustesVista: View {
 
     @Environment(AlmacenInformes.self) private var almacen
     @Environment(\.dismiss) private var cerrar
-    @Environment(\.openURL) private var abrir
     @State private var confirmando = false
 
     private var version: String {
@@ -36,29 +35,9 @@ struct AjustesVista: View {
                 Seccion(L("ajustes.seccion.sobre")) {
                     enlace(L("ajustes.fuentes"), .fuentes, id: "ajustes.fuentes")
                     enlace(L("ajustes.privacidad"), .privacidad, id: "ajustes.privacidad")
-                    Button {
-                        if let direccion = URL(string: Textos.direccionCodigo) {
-                            abrir(direccion)
-                        }
-                    } label: {
-                        VStack(spacing: 0) {
-                            HStack(spacing: 12) {
-                                texto(L("ajustes.codigo"))
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                Image(systemName: "arrow.up.right")
-                                    .font(.system(size: 13, weight: .semibold))
-                                    .foregroundStyle(Color.tinta3)
-                                    .accessibilityHidden(true)
-                            }
-                            .padding(.vertical, 12)
-                            .frame(minHeight: Medida.filaMinima)
-                            Separador()
-                        }
-                        .contentShape(Rectangle())
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityHint(L("ajustes.codigo.pista"))
-                    .accessibilityIdentifier("ajustes.codigo")
+                    FilaWeb(titulo: L("ajustes.politica"), direccion: Textos.direccionPolitica, id: "ajustes.politica")
+                    FilaWeb(titulo: L("ajustes.soporte"), direccion: Textos.direccionSoporte, id: "ajustes.soporte")
+                    FilaWeb(titulo: L("ajustes.codigo"), direccion: Textos.direccionCodigo, id: "ajustes.codigo")
                 }
                 Enlace(titulo: L("ajustes.borrar"), id: "ajustes.borrar", color: .oxido) {
                     confirmando = true
@@ -127,9 +106,52 @@ struct AjustesVista: View {
     }
 }
 
+/// Fila que abre una página en Safari: es la única salida a internet, y solo si se toca.
+struct FilaWeb: View {
+    let titulo: String
+    let direccion: String
+    let id: String
+    @Environment(\.openURL) private var abrir
+
+    var body: some View {
+        Button {
+            if let url = URL(string: direccion) { abrir(url) }
+        } label: {
+            VStack(spacing: 0) {
+                HStack(spacing: 12) {
+                    Text(titulo)
+                        .tipo(.cuerpo)
+                        .foregroundStyle(Color.tinta)
+                        .multilineTextAlignment(.leading)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    Image(systemName: "arrow.up.right")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Color.tinta3)
+                        .accessibilityHidden(true)
+                }
+                .padding(.vertical, 12)
+                .frame(minHeight: Medida.filaMinima)
+                Separador()
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(L("ajustes.codigo.pista"))
+        .accessibilityIdentifier(id)
+    }
+}
+
 /// Textos largos que son listas de claves del catálogo de cadenas.
 enum Textos {
     static let direccionCodigo = "https://github.com/brigghouse/informe-privacidad"
+    /// Los mismos ficheros que lleva la app, sin restricciones: lo pide CC BY-SA 3.0 (sección 4.b).
+    static let direccionListas = direccionCodigo + "/tree/main/Paquetes/Nucleo/Sources/Nucleo/Recursos"
+    /// Carpeta `docs/` del repositorio, servida por GitHub Pages. App Review exige que la política
+    /// se pueda abrir desde la app (directriz 5.1.1).
+    private static let paginas = "https://brigghouse.github.io/informe-privacidad/"
+    private static var enEspanol: Bool { Bundle.main.preferredLocalizations.first?.hasPrefix("es") ?? true }
+    static var direccionPolitica: String { paginas + (enEspanol ? "privacidad.html" : "privacy.html") }
+    static let direccionSoporte = paginas + "soporte.html"
     static let queNoDice = (1...6).map { "quenodice.\($0)" }
     static let privacidad = (1...5).map { "privacidad.\($0)" }
     static let glosario = [
@@ -227,6 +249,7 @@ struct FuentesVista: View {
                         nombre: fuente.nombre,
                         lineas: [
                             L("fuentes.licencia", fuente.licencia),
+                            fuente.direccionLicencia,
                             fuente.fecha.isEmpty ? "" : L("fuentes.fecha", fuente.fecha),
                             fuente.dominios.map { Ln("fuentes.entradas", $0) } ?? "",
                             fuente.atribucion,
@@ -234,6 +257,11 @@ struct FuentesVista: View {
                         ]
                     )
                 }
+                Text(L("fuentes.listas"))
+                    .tipo(.nota)
+                    .foregroundStyle(Color.tinta2)
+                    .accessibilityIdentifier("fuentes.listas.texto")
+                FilaWeb(titulo: L("fuentes.listas.ver"), direccion: Textos.direccionListas, id: "fuentes.listas")
             }
 
             Seccion(L("fuentes.seccion.tipografias")) {

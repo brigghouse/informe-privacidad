@@ -42,13 +42,14 @@ la cabecera del propio fichero. Reguero solo usa su sección ICANN, y lo decide 
 ## Catálogo propio
 
 `catalogo.json` lo ha escrito el equipo a partir de lo que sabe de cada servicio; el campo
-`fuente` apunta a la documentación pública de la empresa. No se ha copiado ninguna entrada de
+`fuente` apunta a la web o a la documentación de la empresa. No se ha copiado ninguna entrada de
 Tracker Radar, TrackerDB, WhoTracks.me, Disconnect ni Exodus. Se nombra a cada empresa como hecho
-(«este dominio es de tal servicio»), sin calificativos.
+(«este dominio es de tal servicio»), sin calificativos. La app dice que puede tener errores.
 
-**Pendiente de revisión:** las direcciones de `fuente` se escribieron de memoria el 2026-12-25 y
-no se han abierto una a una; `revisado` es la fecha en que se escribió la entrada. Conviene que
-Legal o el revisor comprueben una muestra antes de publicar.
+**Qué se ha comprobado:** el 2026-12-26 se pidió cada dirección de `fuente`. Se cambiaron las tres que
+daban 404 (New Relic, Chartboost y Flurry); trece no se dejaron leer desde el servidor (bloqueo o
+error de red). Que una página exista **no** prueba que el dominio sea de esa empresa: esa revisión,
+entrada por entrada, sigue pendiente.
 
 ## Dominios reales en el informe de ejemplo
 

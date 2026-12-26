@@ -4,11 +4,12 @@ import XCTest
 /// para poder mirarlas sin un simulador delante. También importa ficheros de verdad.
 final class RecorridoUITests: XCTestCase {
     private enum Aspecto {
-        case claro, oscuroEnIngles, letraGrande
+        case claro, claroEnIngles, oscuroEnIngles, letraGrande
 
         var argumentos: [String] {
             switch self {
             case .claro: return ["-AppleLanguages", "(es)", "-AppleLocale", "es_ES"]
+            case .claroEnIngles: return ["-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
             case .oscuroEnIngles: return ["-oscuro", "-AppleLanguages", "(en)", "-AppleLocale", "en_GB"]
             case .letraGrande:
                 return ["-AppleLanguages", "(es)", "-AppleLocale", "es_ES",
@@ -113,6 +114,24 @@ final class RecorridoUITests: XCTestCase {
     @MainActor
     func testRecorridoEnOscuroYEnIngles() {
         recorrer("oscuro-en", .oscuroEnIngles)
+    }
+
+    /// Capturas para la ficha de la App Store. Solo corren en el flujo manual `capturas`, que define
+    /// CAPTURAS_TIENDA; en el `ci` normal se saltan para no gastar Mac.
+    private func soloParaLaTienda() throws {
+        try XCTSkipUnless(ProcessInfo.processInfo.environment["CAPTURAS_TIENDA"] == "1", "Solo en el flujo capturas")
+    }
+
+    @MainActor
+    func testTiendaEspanol() throws {
+        try soloParaLaTienda()
+        recorrer("tienda-es", .claro)
+    }
+
+    @MainActor
+    func testTiendaIngles() throws {
+        try soloParaLaTienda()
+        recorrer("tienda-en", .claroEnIngles)
     }
 
     @MainActor
