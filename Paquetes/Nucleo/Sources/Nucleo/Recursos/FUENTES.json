@@ -51,10 +51,10 @@
       "url": "https://github.com/brigghouse/informe-privacidad",
       "licencia": "CC0-1.0",
       "urlLicencia": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "fecha": "2026-12-25",
+      "fecha": "2026-12-26",
       "sha256": null,
-      "entradas": 215,
-      "atribucion": "Escrito por el equipo de Reguero; puede tener errores. / Written by the Reguero team; it may contain errors."
+      "entradas": 204,
+      "atribucion": "Escrito por el equipo de Reguero. Cada entrada lleva la dirección leída y la fecha; puede tener errores. / Written by the Reguero team. Each entry records the address we read and the date; it may contain errors."
     }
   ]
 }

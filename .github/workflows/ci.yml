@@ -42,6 +42,9 @@ jobs:
       - name: Prueba del conversor de listas
         run: node --test Paquetes/Nucleo/Herramientas/generar-listas.test.mjs
 
+      - name: Toda entrada del catálogo lleva fuente, prueba y fecha
+        run: node Paquetes/Nucleo/Herramientas/comprobar-catalogo.mjs
+
       - name: El código de la app y del núcleo no usa la red
         run: node Paquetes/Nucleo/Herramientas/comprobar-sin-red.mjs
 

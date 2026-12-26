@@ -17,7 +17,8 @@ public struct EntradaCatalogo: Sendable, Codable, Hashable {
     public var empresa: String
     public var servicio: String
     public var categoria: CategoriaEmpresa
-    /// Documentación pública de la que sale la entrada.
+    /// Dirección leída que la confirma. El fichero guarda además `prueba` (el texto encontrado allí) y,
+    /// a veces, `titular`: los vigila `Herramientas/comprobar-catalogo.mjs`; la app no los usa.
     public var fuente: String
     /// Fecha de la última revisión, «AAAA-MM-DD».
     public var revisado: String
@@ -205,8 +206,13 @@ public struct NombresApps: Sendable {
     }
 
     /// Usa la tabla propia del paquete (`Recursos/apps-conocidas.json`).
-    public static func empaquetado(alias: [String: String] = [:]) -> NombresApps {
-        let tabla = (try? Recursos.json([String: String].self, "apps-conocidas")) ?? [:]
+    /// En inglés, `apps-conocidas-en.json` sustituye los nombres que cambian y los del ejemplo.
+    public static func empaquetado(alias: [String: String] = [:], idioma: Idioma = .es) -> NombresApps {
+        var tabla = (try? Recursos.json([String: String].self, "apps-conocidas")) ?? [:]
+        if idioma == .en {
+            let ingles = (try? Recursos.json([String: String].self, "apps-conocidas-en")) ?? [:]
+            tabla.merge(ingles) { _, nuevo in nuevo }
+        }
         return NombresApps(conocidas: tabla, alias: alias)
     }
 

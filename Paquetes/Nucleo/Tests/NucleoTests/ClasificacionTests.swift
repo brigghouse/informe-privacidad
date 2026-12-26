@@ -85,7 +85,12 @@ final class ClasificadorTests: XCTestCase {
         func categoria(_ dominio: String) -> CategoriaEmpresa? { r.entradaCatalogo(dominio)?.categoria }
 
         XCTAssertEqual(categoria("app-measurement.com"), .analitica)
-        XCTAssertEqual(categoria("graph.facebook.com"), .analitica)
+        XCTAssertEqual(categoria("graph.facebook.com"), .social, "la Graph API también sirve para iniciar sesión")
+        XCTAssertEqual(categoria("app-analytics-services.com"), .analitica)
+        for mixto in ["storage.googleapis.com", "www.facebook.com", "gateway.icloud.com", "d1abc.cloudfront.net",
+                      "www.googletagmanager.com", "gspe1-ssl.ls.apple.com", "www.google.com"] {
+            XCTAssertFalse(categoria(mixto)?.cuentaComoRastreo ?? false, "\(mixto): el dueño solo no lo hace rastreo")
+        }
         XCTAssertEqual(categoria("www.facebook.com"), .social, "gana el sufijo más largo del catálogo")
         XCTAssertEqual(categoria("googleads.g.doubleclick.net"), .publicidad)
         XCTAssertEqual(categoria("conversions.appsflyer.com"), .atribucion)
@@ -164,6 +169,10 @@ final class ClasificadorTests: XCTestCase {
         XCTAssertEqual(n.nombre("com.apple.mobilesafari"), "Safari")
         XCTAssertEqual(n.nombre("com.apple.MobileSafari"), "Safari", "sin distinguir mayúsculas")
         XCTAssertEqual(n.nombre("com.example.linterna"), "Linterna")
+        let ingles = NombresApps.empaquetado(alias: ["com.example.notas": "Mi app"], idioma: .en)
+        XCTAssertEqual(ingles.nombre("com.example.linterna"), "Flashlight")
+        XCTAssertEqual(ingles.nombre("com.apple.mobileslideshow"), "Photos")
+        XCTAssertEqual(ingles.nombre("com.example.notas"), "Mi app", "el alias manda")
         XCTAssertEqual(n.nombre("com.example.vacio"), "Vacio", "un alias en blanco no cuenta")
         XCTAssertEqual(n.nombre("suelto"), "Suelto")
         XCTAssertEqual(n.nombre(""), "")

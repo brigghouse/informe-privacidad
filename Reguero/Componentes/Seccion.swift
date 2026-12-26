@@ -5,10 +5,12 @@ import SwiftUI
 struct Seccion<Contenido: View>: View {
     private let rotulo: String
     private let simbolo: String?
+    private let id: String
     private let contenido: Contenido
 
-    init(_ rotulo: String, simbolo: String? = nil, @ViewBuilder contenido: () -> Contenido) {
+    init(_ rotulo: String, simbolo: String? = nil, id: String = "", @ViewBuilder contenido: () -> Contenido) {
         self.rotulo = rotulo
+        self.id = id
         self.simbolo = simbolo
         self.contenido = contenido()
     }
@@ -32,6 +34,7 @@ struct Seccion<Contenido: View>: View {
             .padding(.bottom, 12)
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier(id)
             contenido
         }
         .frame(maxWidth: .infinity, alignment: .leading)

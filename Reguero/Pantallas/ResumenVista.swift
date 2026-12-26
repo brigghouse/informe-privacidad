@@ -61,7 +61,7 @@ struct ResumenVista: View {
             }
 
             if !informe.hallazgos.isEmpty {
-                Seccion(L("resumen.seccion.hallazgos")) {
+                Seccion(L("resumen.seccion.hallazgos"), id: "resumen.hallazgos") {
                     ForEach(informe.hallazgos) { hallazgo in
                         FilaHallazgo(hallazgo: hallazgo, informe: informe)
                     }

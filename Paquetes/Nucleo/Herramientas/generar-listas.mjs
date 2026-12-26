@@ -95,7 +95,7 @@ async function main() {
   fuentes.push({ id: "catalogo", nombre: "Catálogo propio de Reguero", url: "https://github.com/brigghouse/informe-privacidad",
     licencia: "CC0-1.0", urlLicencia: "https://creativecommons.org/publicdomain/zero/1.0/", fecha: revisado, sha256: null,
     entradas: catalogo.length,
-    atribucion: "Escrito por el equipo de Reguero; puede tener errores. / Written by the Reguero team; it may contain errors." });
+    atribucion: "Escrito por el equipo de Reguero. Cada entrada lleva la dirección leída y la fecha; puede tener errores. / Written by the Reguero team. Each entry records the address we read and the date; it may contain errors." });
   writeFileSync(join(recursos, "FUENTES.json"), JSON.stringify({ versionListas: fecha, fuentes }, null, 2) + "\n");
   for (const f of fuentes) console.log(`${f.id}: ${f.entradas}`);
 }

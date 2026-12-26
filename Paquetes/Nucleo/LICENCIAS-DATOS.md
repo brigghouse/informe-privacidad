@@ -11,7 +11,7 @@ La app muestra esta misma información en «Fuentes y licencias» a partir de `F
 | `publicidad.txt` | Servidores de anuncios de EasyList | <https://github.com/easylist/easylist> (`easylist/easylist_adservers.txt`) | CC BY-SA 3.0 |
 | `sufijos.txt` | Public Suffix List, sin modificar | <https://publicsuffix.org/list/public_suffix_list.dat> | MPL-2.0 |
 | `catalogo.json` | Catálogo propio de empresas y servicios | Obra del equipo de Reguero | CC0-1.0 |
-| `apps-conocidas.json` | Nombres de apps por identificador | Obra del equipo de Reguero | CC0-1.0 |
+| `apps-conocidas.json`, `apps-conocidas-en.json` | Nombres de apps por identificador; el segundo, los que cambian en inglés | Obra del equipo de Reguero | CC0-1.0 |
 | `Ejemplo.ndjson` | Informe de ejemplo sintético | Generado por `Herramientas/generar-ejemplo.mjs` | CC0-1.0 |
 | `FUENTES.json` | Procedencia de lo anterior | Generado por `Herramientas/generar-listas.mjs` | CC0-1.0 |
 
@@ -41,15 +41,16 @@ la cabecera del propio fichero. Reguero solo usa su sección ICANN, y lo decide 
 
 ## Catálogo propio
 
-`catalogo.json` lo ha escrito el equipo a partir de lo que sabe de cada servicio; el campo
-`fuente` apunta a la web o a la documentación de la empresa. No se ha copiado ninguna entrada de
-Tracker Radar, TrackerDB, WhoTracks.me, Disconnect ni Exodus. Se nombra a cada empresa como hecho
-(«este dominio es de tal servicio»), sin calificativos. La app dice que puede tener errores.
+`catalogo.json` lo ha escrito el equipo. No se ha copiado ninguna entrada de Tracker Radar, TrackerDB,
+WhoTracks.me, Disconnect ni Exodus. Se nombra a cada empresa como hecho («este dominio es de tal
+servicio»), sin calificativos. La app dice que puede tener errores.
 
-**Qué se ha comprobado:** el 2026-12-26 se pidió cada dirección de `fuente`. Se cambiaron las tres que
-daban 404 (New Relic, Chartboost y Flurry); trece no se dejaron leer desde el servidor (bloqueo o
-error de red). Que una página exista **no** prueba que el dominio sea de esa empresa: esa revisión,
-entrada por entrada, sigue pendiente.
+**Qué se ha comprobado (2026-12-26).** Las 204 entradas. Cada una lleva en `fuente` la dirección leída,
+en `prueba` el texto literal que se encontró allí y en `revisado` la fecha. Las fuentes son la
+documentación o las declaraciones de la propia empresa, el código de su SDK oficial o el registro del
+dominio (RDAP o DNS). Lo que no se pudo confirmar se quitó. Un registro solo prueba el titular: esas
+entradas nunca cuentan como rastreo. `Herramientas/comprobar-catalogo.mjs` vigila el formato en cada CI
+y, con `--red`, vuelve a leer las fuentes.
 
 ## Dominios reales en el informe de ejemplo
 

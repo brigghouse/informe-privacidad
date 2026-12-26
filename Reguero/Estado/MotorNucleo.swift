@@ -136,14 +136,13 @@ actor MotorNucleo: MotorInformes {
         let informe = try almacen.cargar(id)
         let conNombres = Analizador.analizar(
             informe, clasificador: try clasificadorListo(),
-            nombres: NombresApps.empaquetado(alias: alias), calendario: .current
+            nombres: NombresApps.empaquetado(alias: alias, idioma: MotorNucleo.idioma), calendario: .current
         )
-        let idioma: Idioma = Bundle.main.preferredLocalizations.first?.hasPrefix("es") == true ? .es : .en
         let carpeta = MotorNucleo.carpetaDeExportacion
         try? FileManager.default.removeItem(at: carpeta)
         try FileManager.default.createDirectory(at: carpeta, withIntermediateDirectories: true)
         let partes: [(FormatoExportacion, String, String)] = [
-            (.resumenMarkdown, "reguero-resumen.md", Exportador.markdown(conNombres, idioma: idioma, calendario: .current)),
+            (.resumenMarkdown, "reguero-resumen.md", Exportador.markdown(conNombres, idioma: MotorNucleo.idioma, calendario: .current)),
             (.dominiosCSV, "reguero-dominios.csv", Exportador.csvDominios(conNombres)),
             (.accesosCSV, "reguero-accesos.csv", Exportador.csvAccesos(conNombres, calendario: .current))
         ]
@@ -169,6 +168,11 @@ actor MotorNucleo: MotorInformes {
             }
     }
 
+    /// El idioma en que se está viendo la app.
+    private static var idioma: Idioma {
+        Bundle.main.preferredLocalizations.first?.hasPrefix("es") == true ? .es : .en
+    }
+
     // MARK: Análisis
 
     /// Las listas (unos 100.000 dominios) se leen la primera vez que hacen falta.
@@ -182,7 +186,7 @@ actor MotorNucleo: MotorInformes {
     private func analizar(_ informe: Informe) throws -> Analisis {
         let resultado = Analizador.analizar(
             informe, clasificador: try clasificadorListo(),
-            nombres: NombresApps.empaquetado(), calendario: .current
+            nombres: NombresApps.empaquetado(idioma: MotorNucleo.idioma), calendario: .current
         )
         // Solo se conservan los dos últimos análisis: el activo y el que se compara con él.
         if analizados.count >= 2 { analizados = [:] }

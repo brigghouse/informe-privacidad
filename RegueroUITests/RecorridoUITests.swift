@@ -55,6 +55,23 @@ final class RecorridoUITests: XCTestCase {
         buscado.tap()
     }
 
+    /// Desplaza sin inercia hasta dejar el rótulo de una sección justo debajo de la cabecera.
+    @MainActor
+    private func subirHasta(_ app: XCUIApplication, _ id: String) {
+        let rotulo = app.descendants(matching: .any).matching(identifier: id).firstMatch
+        for _ in 0..<8 {
+            let alto = app.frame.height
+            let destino = app.navigationBars.firstMatch.frame.maxY + 24
+            let falta = rotulo.exists ? rotulo.frame.minY - destino : alto * 0.4
+            if abs(falta) < 12 { break }
+            let paso = min(max(falta, -alto * 0.4), alto * 0.4)
+            let origen = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: paso > 0 ? 0.75 : 0.35))
+            origen.press(forDuration: 0.05, thenDragTo: origen.withOffset(CGVector(dx: 0, dy: -paso)),
+                         withVelocity: .slow, thenHoldForDuration: 0.3)
+        }
+        XCTAssertTrue(rotulo.exists, "No aparece \(id)")
+    }
+
     @MainActor
     private func atras(_ app: XCUIApplication) {
         app.navigationBars.buttons.element(boundBy: 0).tap()
@@ -70,7 +87,11 @@ final class RecorridoUITests: XCTestCase {
         let app = lanzar(["-reiniciar", "-ejemplo"], aspecto)
         _ = ver(app, "resumen.cifra.apps", espera: 40)
         foto(prefijo + "-10-resumen")
-        app.swipeUp()
+        if prefijo.hasPrefix("tienda") {
+            subirHasta(app, "resumen.hallazgos")
+        } else {
+            app.swipeUp()
+        }
         foto(prefijo + "-11-resumen-medio")
         app.swipeUp()
         app.swipeUp()
