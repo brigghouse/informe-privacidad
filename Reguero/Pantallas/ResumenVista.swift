@@ -2,6 +2,12 @@ import SwiftUI
 
 /// Pantalla principal: accesos a sensores por día, dominios de rastreo y lo que más llama la atención.
 struct ResumenVista: View {
+    private struct UsoSensor: Identifiable {
+        let categoria: CategoriaVista
+        let veces: Int
+        var id: String { categoria.clave }
+    }
+
     let informe: InformeVista
     @Environment(AlmacenInformes.self) private var almacen
     @Environment(Navegacion.self) private var navegacion
@@ -20,12 +26,12 @@ struct ResumenVista: View {
     }
 
     /// Sensores usados, de más a menos accesos.
-    private var sensores: [(categoria: CategoriaVista, veces: Int)] {
+    private var sensores: [UsoSensor] {
         var cuenta: [CategoriaVista: Int] = [:]
         for sesion in informe.sesiones { cuenta[sesion.categoria, default: 0] += 1 }
         return cuenta
             .sorted { ($0.value, $1.key.clave) > ($1.value, $0.key.clave) }
-            .map { (categoria: $0.key, veces: $0.value) }
+            .map { UsoSensor(categoria: $0.key, veces: $0.value) }
     }
 
     var body: some View {
@@ -117,7 +123,7 @@ struct ResumenVista: View {
                 GraficoDias(
                     titulo: L("resumen.accesos"), informe: informe, sesiones: informe.sesiones, id: "resumen.grafico"
                 )
-                ForEach(sensores, id: \.categoria) { sensor in
+                ForEach(sensores) { sensor in
                     NavigationLink(value: RutaSensor(categoria: sensor.categoria)) {
                         LabeledContent {
                             Text(sensor.veces.formatted()).monospacedDigit()

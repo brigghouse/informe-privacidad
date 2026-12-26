@@ -28,11 +28,6 @@ enum Formato {
         fecha.formatted(.dateTime.weekday(.wide).hour().minute())
     }
 
-    /// «sáb 7 nov, 23:40».
-    static func fechaYHora(_ fecha: Date) -> String {
-        fecha.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).hour().minute())
-    }
-
     static func hora(_ fecha: Date) -> String {
         fecha.formatted(.dateTime.hour().minute())
     }
