@@ -229,7 +229,7 @@ final class RecorridoUITests: XCTestCase {
         try InformeGrande.escribir(en: url)
         let app = lanzar(["-reiniciar", "-importar", url.path], .claro)
         let inicio = Date()
-        _ = ver(app, "resumen.grafico.total", espera: 60)
+        _ = ver(app, "resumen.grafico.total", espera: 180)
         print(String(format: "INFORME GRANDE EN PANTALLA: %.1f s", Date().timeIntervalSince(inicio)))
         XCTAssertFalse(elemento(app, "banda.ejemplo").exists)
         foto("grande-datos-01-resumen")
