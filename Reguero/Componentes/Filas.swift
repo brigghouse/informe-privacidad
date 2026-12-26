@@ -133,7 +133,7 @@ struct FilaApp: View {
             }
         }
         .font(.caption)
-        .foregroundStyle(.tertiary)
+        .foregroundStyle(.secondary)
         .fixedSize()
     }
 }
@@ -162,14 +162,24 @@ struct FilaDominio: View {
     var body: some View {
         NavigationLink(value: RutaDominio(registrable: dominio.registrable, nivel: nivel)) {
             FilaSimbolo(simbolo: esRastreo ? "flag.fill" : "globe", tenido: esRastreo) {
-                // Al lado con letra normal; debajo cuando ya no caben.
-                LabeledContent {
-                    Text(veces.formatted()).monospacedDigit()
-                } label: {
-                    Text(verbatim: dominio.registrable)
-                        .lineLimit(tamanoTipo.isAccessibilitySize ? 3 : 2)
-                        .truncationMode(.middle)
-                    Text(quien)
+                // No es un `LabeledContent`: en cuanto el servicio ocupa dos líneas, baja la cifra.
+                let grande = tamanoTipo.isAccessibilitySize
+                let disposicion = grande
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: 12))
+                disposicion {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(verbatim: dominio.registrable)
+                            .lineLimit(grande ? 3 : 2)
+                            .truncationMode(.middle)
+                        Text(quien)
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .lineLimit(grande ? nil : 1)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    Text(veces.formatted())
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
                 }
             }
         }

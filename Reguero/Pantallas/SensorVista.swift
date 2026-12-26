@@ -11,17 +11,14 @@ struct SensorVista: View {
     let informe: InformeVista
     let categoria: CategoriaVista
     @Environment(AlmacenInformes.self) private var almacen
-    private let sesiones: [SesionVista]
     private let usos: [UsoApp]
 
     init(informe: InformeVista, categoria: CategoriaVista) {
         self.informe = informe
         self.categoria = categoria
-        let suyas = informe.sesiones.filter { $0.categoria == categoria }
-        self.sesiones = suyas
-        self.usos = Dictionary(grouping: suyas, by: \.app)
-            .map { app, lista in
-                UsoApp(id: app, veces: lista.count, tiempo: lista.compactMap(\.duracion).reduce(0, +))
+        self.usos = informe.apps
+            .compactMap { app in
+                app.usos.first { $0.categoria == categoria }.map { UsoApp(id: app.id, veces: $0.veces, tiempo: $0.tiempo) }
             }
             .sorted { ($0.veces, $0.tiempo, $1.id) > ($1.veces, $1.tiempo, $0.id) }
     }
@@ -30,7 +27,7 @@ struct SensorVista: View {
         List {
             Section {
                 GraficoDias(
-                    titulo: L("resumen.cifra.accesos"), informe: informe, sesiones: sesiones,
+                    titulo: L("resumen.cifra.accesos"), informe: informe, categoria: categoria,
                     id: "sensores.dia." + categoria.clave
                 )
             }

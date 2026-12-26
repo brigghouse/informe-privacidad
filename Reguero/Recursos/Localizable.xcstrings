@@ -5430,7 +5430,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The gray band runs from 12 to 6 am."
+            "value" : "The gray band is midnight to 6 am."
           }
         },
         "es" : {

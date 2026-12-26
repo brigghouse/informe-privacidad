@@ -59,8 +59,8 @@ struct FichaAppVista: View {
                 if app.sesiones.isEmpty {
                     Text(L("ficha.app.sin.sensores")).foregroundStyle(.secondary)
                 }
-                ForEach(app.categorias, id: \.self) { categoria in
-                    filaSensor(app, categoria)
+                ForEach(app.usos, id: \.categoria) { uso in
+                    filaSensor(app, uso)
                 }
             }
             .headerProminence(.increased)
@@ -77,15 +77,16 @@ struct FichaAppVista: View {
         }
     }
 
-    private func filaSensor(_ app: AppVista, _ categoria: CategoriaVista) -> some View {
-        let sesiones = app.sesiones.filter { $0.categoria == categoria }
+    private func filaSensor(_ app: AppVista, _ uso: UsoSensorVista) -> some View {
+        let categoria = uso.categoria
+        let ultima = app.sesiones.lazy.filter { $0.categoria == categoria }.map(\.momento).max()
         return NavigationLink(value: RutaSesiones(app: app.id, categoria: categoria, desdeLaApp: true)) {
             FilaSimbolo(simbolo: categoria.simbolo) {
                 LabeledContent {
-                    Text(sesiones.count.formatted()).monospacedDigit()
+                    Text(uso.veces.formatted()).monospacedDigit()
                 } label: {
                     Text(categoria.nombre)
-                    if let ultima = sesiones.map(\.momento).max() {
+                    if let ultima {
                         Text(L("sensor.ultima", Formato.diaYHora(ultima)))
                     }
                 }

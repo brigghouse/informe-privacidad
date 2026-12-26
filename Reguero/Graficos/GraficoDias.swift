@@ -18,15 +18,15 @@ struct GraficoDias: View {
     @State private var seleccion: Date?
     @Environment(\.dynamicTypeSize) private var tamanoTipo
 
-    init(titulo: String, informe: InformeVista, sesiones: [SesionVista], id: String) {
+    /// Con `categoria`, solo los accesos de ese sensor.
+    init(titulo: String, informe: InformeVista, categoria: CategoriaVista? = nil, id: String) {
         var cuenta: [Date: Int] = [:]
-        var cache = Formato.CacheDeDias()
-        for sesion in sesiones {
-            cuenta[cache.inicio(de: sesion.momento), default: 0] += 1
+        for (sensor, dias) in informe.accesosPorDia where categoria == nil || sensor == categoria {
+            cuenta.merge(dias, uniquingKeysWith: +)
         }
         self.titulo = titulo
         self.periodo = Formato.periodo(informe.desde, informe.hasta)
-        self.total = sesiones.count
+        self.total = cuenta.values.reduce(0, +)
         self.datos = informe.dias.map { Dia(dia: $0, accesos: cuenta[$0] ?? 0) }
         self.id = id
     }

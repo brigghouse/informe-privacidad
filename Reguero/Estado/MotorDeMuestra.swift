@@ -195,7 +195,7 @@ actor MotorDeMuestra: MotorInformes {
             }
             apps.append(
                 AppVista(
-                    id: molde.id, nombreDeducido: molde.nombre, sesiones: sesiones,
+                    id: molde.id, nombreDeducido: molde.nombre, sesiones: sesiones, usos: UsoSensorVista.contar(sesiones),
                     dominios: nombres.sorted { $0.veces > $1.veces }.map(\.app),
                     dominiosRastreo: molde.rastreo.count
                 )
@@ -238,7 +238,8 @@ actor MotorDeMuestra: MotorInformes {
         return InformeVista(
             id: UUID(), importado: ahora, nombreFichero: "Ejemplo.ndjson", esEjemplo: true,
             desde: desde, hasta: hasta, lineasIlegibles: 0,
-            apps: apps, dominios: dominios, hallazgos: hallazgos, versionListas: "2026-12-25"
+            apps: apps, dominios: dominios, hallazgos: hallazgos, versionListas: "2026-12-25",
+            accesosPorDia: InformeVista.contarPorDia(apps)
         )
     }
 }

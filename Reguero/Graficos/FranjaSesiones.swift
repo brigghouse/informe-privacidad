@@ -20,6 +20,9 @@ struct FranjaSesiones: View {
 
     let dias: [Date]
     let sesiones: [SesionVista]
+    @Environment(\.dynamicTypeSize) private var tamanoTipo
+
+    private var horas: [Double] { tamanoTipo.isAccessibilitySize ? [0, 12, 24] : [0, 6, 12, 18, 24] }
 
     private var etiquetas: [String] { dias.map { Formato.diaEje($0) } }
 
@@ -152,9 +155,9 @@ struct FranjaSesiones: View {
         .chartXScale(domain: 0.0...24.0)
         .chartYScale(domain: 0.0...Double(max(dias.count, 1)))
         .chartXAxis {
-            AxisMarks(values: [0.0, 6.0, 12.0, 18.0, 24.0]) { valor in
+            AxisMarks(values: horas) { valor in
                 AxisGridLine()
-                AxisValueLabel(anchor: valor.index == 0 ? .topLeading : valor.index == 4 ? .topTrailing : .top) {
+                AxisValueLabel(anchor: valor.index == 0 ? .topLeading : valor.index == horas.count - 1 ? .topTrailing : .top) {
                     if let hora = valor.as(Double.self) {
                         Text(L("eje.hora.valor", Int(hora).formatted()))
                     }

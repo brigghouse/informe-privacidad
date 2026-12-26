@@ -17,8 +17,8 @@ concurrency:
 
 jobs:
   capturas:
-    runs-on: macos-26
-    timeout-minutes: 50
+    runs-on: macos-26-intel
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:

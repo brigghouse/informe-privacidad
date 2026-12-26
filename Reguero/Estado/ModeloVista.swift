@@ -184,10 +184,26 @@ struct ParBruto: Hashable, Sendable {
     let valor: String
 }
 
+/// Cuánto usó una app un sensor. Se cuenta una vez, al analizar: con miles de sesiones, contarlas
+/// al pintar cada fila se nota.
+struct UsoSensorVista: Hashable, Sendable {
+    let categoria: CategoriaVista
+    let veces: Int
+    let tiempo: TimeInterval
+
+    /// De más a menos veces.
+    static func contar(_ sesiones: [SesionVista]) -> [UsoSensorVista] {
+        Dictionary(grouping: sesiones, by: \.categoria)
+            .map { UsoSensorVista(categoria: $0.key, veces: $0.value.count, tiempo: $0.value.compactMap(\.duracion).reduce(0, +)) }
+            .sorted { ($0.veces, $1.categoria.clave) > ($1.veces, $0.categoria.clave) }
+    }
+}
+
 struct AppVista: Identifiable, Hashable, Sendable {
     let id: String
     let nombreDeducido: String
     let sesiones: [SesionVista]
+    let usos: [UsoSensorVista]
     /// Dominios registrables con los que habló, de más a menos veces.
     let dominios: [String]
     let dominiosRastreo: Int
@@ -198,11 +214,7 @@ struct AppVista: Identifiable, Hashable, Sendable {
     var accesos: Int { sesiones.count }
 
     /// Categorías usadas, de más a menos sesiones.
-    var categorias: [CategoriaVista] {
-        var cuenta: [CategoriaVista: Int] = [:]
-        for sesion in sesiones { cuenta[sesion.categoria, default: 0] += 1 }
-        return cuenta.sorted { ($0.value, $1.key.clave) > ($1.value, $0.key.clave) }.map(\.key)
-    }
+    var categorias: [CategoriaVista] { usos.map(\.categoria) }
 }
 
 enum ReglaHallazgo: String, Sendable {
@@ -231,8 +243,20 @@ struct InformeVista: Identifiable, Sendable {
     let dominios: [DominioVista]
     let hallazgos: [HallazgoVista]
     let versionListas: String
+    /// Accesos de cada sensor por día natural.
+    let accesosPorDia: [CategoriaVista: [Date: Int]]
 
-    var sesiones: [SesionVista] { apps.flatMap(\.sesiones) }
+    static func contarPorDia(_ apps: [AppVista]) -> [CategoriaVista: [Date: Int]] {
+        var cuenta: [CategoriaVista: [Date: Int]] = [:]
+        var cache = Formato.CacheDeDias()
+        for app in apps {
+            for sesion in app.sesiones {
+                cuenta[sesion.categoria, default: [:]][cache.inicio(de: sesion.momento), default: 0] += 1
+            }
+        }
+        return cuenta
+    }
+
     var totalAccesos: Int { apps.reduce(0) { $0 + $1.accesos } }
     var totalRastreo: Int { dominios.filter(\.esRastreo).count }
 

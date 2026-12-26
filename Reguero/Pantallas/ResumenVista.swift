@@ -28,11 +28,9 @@ struct ResumenVista: View {
 
     /// Sensores usados, de más a menos accesos.
     private var sensores: [UsoSensor] {
-        var cuenta: [CategoriaVista: Int] = [:]
-        for sesion in informe.sesiones { cuenta[sesion.categoria, default: 0] += 1 }
-        return cuenta
-            .sorted { ($0.value, $1.key.clave) > ($1.value, $0.key.clave) }
-            .map { UsoSensor(categoria: $0.key, veces: $0.value) }
+        informe.accesosPorDia
+            .map { UsoSensor(categoria: $0.key, veces: $0.value.values.reduce(0, +)) }
+            .sorted { ($0.veces, $1.id) > ($1.veces, $0.id) }
     }
 
     var body: some View {
@@ -108,7 +106,7 @@ struct ResumenVista: View {
                 disposicion {
                     FilaTexto(titulo: L("ejemplo.titulo"), detalle: L("ejemplo.texto"))
                         .accessibilityIdentifier("banda.ejemplo")
-                    Button(L("ejemplo.importar")) { eligiendo = true }
+                    Button { eligiendo = true } label: { Text(L("ejemplo.importar")).frame(minHeight: 30) }
                         .buttonStyle(.bordered)
                         .buttonBorderShape(.capsule)
                         .fixedSize()
@@ -129,12 +127,12 @@ struct ResumenVista: View {
 
     private var seccionSensores: some View {
         Section {
-            if informe.sesiones.isEmpty {
+            if informe.accesosPorDia.isEmpty {
                 Text(L("sensores.vacio"))
                     .foregroundStyle(.secondary)
             } else {
                 GraficoDias(
-                    titulo: L("resumen.accesos"), informe: informe, sesiones: informe.sesiones, id: "resumen.grafico"
+                    titulo: L("resumen.accesos"), informe: informe, id: "resumen.grafico"
                 )
                 ForEach(sensores) { sensor in
                     NavigationLink(value: RutaSensor(categoria: sensor.categoria)) {

@@ -327,7 +327,7 @@ actor MotorNucleo: MotorInformes {
                 senales[dominio.registrable] = suyas
             }
             return AppVista(
-                id: app.id, nombreDeducido: app.nombre, sesiones: sesiones,
+                id: app.id, nombreDeducido: app.nombre, sesiones: sesiones, usos: UsoSensorVista.contar(sesiones),
                 dominios: app.reguero.map(\.registrable),
                 dominiosRastreo: app.registrablesRastreo,
                 senales: senales.mapValues(ordenadas)
@@ -380,7 +380,8 @@ actor MotorNucleo: MotorInformes {
             lineasIlegibles: informe.lectura.lineasIlegibles + informe.lectura.registrosNoReconocidos,
             apps: apps, dominios: dominios, hallazgos: hallazgos,
             // Las señales salen de las listas de esta versión, no de las del día en que se importó.
-            versionListas: Fuentes.versionListas
+            versionListas: Fuentes.versionListas,
+            accesosPorDia: InformeVista.contarPorDia(apps)
         )
     }
 

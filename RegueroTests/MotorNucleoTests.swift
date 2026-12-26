@@ -150,7 +150,7 @@ final class MotorNucleoTests: XCTestCase {
         let pausa = await latidos.value
 
         let pintar = Date()
-        _ = GraficoDias(titulo: "", informe: informe, sesiones: informe.sesiones, id: "")
+        _ = GraficoDias(titulo: "", informe: informe, id: "")
         let grafico = Date().timeIntervalSince(pintar)
         print(String(
             format: "INFORME GRANDE: importar %.2f s, mayor pausa %.0f ms, preparar el gráfico %.0f ms",
@@ -163,10 +163,10 @@ final class MotorNucleoTests: XCTestCase {
         #if arch(arm64)
         XCTAssertLessThan(segundos, 30)
         XCTAssertLessThan(pausa, 0.25)
-        XCTAssertLessThan(grafico, 0.25)
         #else
         XCTAssertLessThan(segundos, 180)
         #endif
+        XCTAssertLessThan(grafico, 0.05)
     }
 
     @MainActor
