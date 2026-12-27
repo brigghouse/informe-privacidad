@@ -1,0 +1,19 @@
+# Un informe con el formato de Apple, desde Archivos. Y tres que no valen.
+fichero App_Privacy_Report_v4_2026-12-26T10_00_00
+abre -reiniciar
+toca inicio.importar
+ve App_Privacy_Report = Explorar, En mi iPhone
+pausa 2
+toca App_Privacy_Report
+espera resumen.sensor.ubicacion
+captura informe importado
+fichero informe-raro
+fichero informe-vacio
+fichero informe-cortado
+abre -reiniciar
+toca inicio.importar
+ve informe-vacio = Explorar, En mi iPhone
+pausa 2
+toca informe-vacio
+espera importando.otro
+captura informe vacio
