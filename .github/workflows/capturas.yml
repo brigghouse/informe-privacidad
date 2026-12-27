@@ -17,12 +17,15 @@ concurrency:
 
 jobs:
   capturas:
-    runs-on: macos-26-intel
+    runs-on: macos-15   # chip de Apple y casi sin cola; trae Xcode 26
     timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+
+      - name: Usar el Xcode más nuevo
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)" && xcodebuild -version
 
       - name: Generar el proyecto
         run: |
