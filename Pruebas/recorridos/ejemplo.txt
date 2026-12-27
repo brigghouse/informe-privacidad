@@ -1,7 +1,7 @@
 # El informe de ejemplo aguanta segundo plano, poca memoria y cambios de aspecto.
 abre -reiniciar
 toca inicio.ejemplo
-espera resumen.aviso
+espera resumen.sensor.ubicacion
 captura resumen
 toca resumen.sensor.ubicacion
 captura sensor
