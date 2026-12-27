@@ -31,15 +31,7 @@ extension View {
 
     /// Selector de Archivos para el informe exportado por iOS.
     func importadorDeInformes(mostrar: Binding<Bool>, alElegir: @escaping (URL) -> Void) -> some View {
-        fileImporter(
-            isPresented: mostrar,
-            allowedContentTypes: TiposInforme.admitidos,
-            allowsMultipleSelection: false
-        ) { resultado in
-            if case .success(let direcciones) = resultado, let primera = direcciones.first {
-                alElegir(primera)
-            }
-        }
+        selectorDeArchivos(mostrar: mostrar, tipos: TiposInforme.admitidos, alElegir: alElegir)
     }
 }
 

@@ -54,6 +54,7 @@ actor MotorNucleo: MotorInformes {
             if conAmbito { fichero.stopAccessingSecurityScopedResource() }
             // «Abrir en Reguero» deja una copia en Documents/Inbox: no se conserva.
             if fichero.path.contains("/Inbox/") { try? FileManager.default.removeItem(at: fichero) }
+            CopiaTemporal.borrar(fichero)
         }
         let gestor = FileManager.default
         if let bytes = (try? fichero.resourceValues(forKeys: [.fileSizeKey]))?.fileSize,
