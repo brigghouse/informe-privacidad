@@ -1,0 +1,15 @@
+# El informe de ejemplo aguanta segundo plano, poca memoria y cambios de aspecto.
+abre -reiniciar
+toca inicio.ejemplo
+espera resumen.aviso
+captura resumen
+toca resumen.sensor.ubicacion
+captura sensor
+fondo 3
+memoria
+captura tras volver
+aspecto dark
+letra accessibility-extra-extra-extra-large
+captura letra maxima
+letra large
+aspecto light
