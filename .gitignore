@@ -21,3 +21,4 @@ lab-app/
 enlace/
 
 .DS_Store
+tmp/

@@ -220,7 +220,7 @@ public struct Informe: Sendable, Codable, Identifiable, Equatable {
     public var desde: Date
     public var hasta: Date
     public var lectura: ResultadoLectura
-    /// Fecha de las listas con las que se importó (`Fuentes.versionListas`).
+    /// Fecha del catálogo con el que se importó (`Fuentes.versionListas`).
     public var versionListas: String
 
     public init(id: UUID = UUID(), lectura: ResultadoLectura, nombreFichero: String,

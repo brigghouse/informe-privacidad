@@ -207,8 +207,6 @@ actor MotorDeMuestra: MotorInformes {
             let ficha = catalogo[nombre]
             if let ficha {
                 if ficha.apple { senales.append(.apple) }
-                if ficha.categoria == .analitica || ficha.categoria == .atribucion { senales.append(.listaRastreo) }
-                if ficha.categoria == .publicidad { senales.append(.listaPublicidad) }
                 senales.append(.catalogo(empresa: ficha.empresa, servicio: ficha.servicio, categoria: ficha.categoria))
             }
             dominios.append(
@@ -238,7 +236,7 @@ actor MotorDeMuestra: MotorInformes {
         return InformeVista(
             id: UUID(), importado: ahora, nombreFichero: "Ejemplo.ndjson", esEjemplo: true,
             desde: desde, hasta: hasta, lineasIlegibles: 0,
-            apps: apps, dominios: dominios, hallazgos: hallazgos, versionListas: "2026-12-25",
+            apps: apps, dominios: dominios, hallazgos: hallazgos,
             accesosPorDia: InformeVista.contarPorDia(apps)
         )
     }

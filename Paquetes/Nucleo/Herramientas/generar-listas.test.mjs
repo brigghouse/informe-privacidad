@@ -1,29 +1,22 @@
 // node --test Paquetes/Nucleo/Herramientas/
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { convertir, dominioDeRegla } from "./generar-listas.mjs";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { RECURSOS, contarReglas, fuentes } from "./generar-listas.mjs";
 
-const MUESTRA = [
-  "||tracker.example.com^",                 // acepta
-  "||ads.example.net^$third-party",         // acepta
-  "||a-b.c-d.example.org^",                 // acepta
-  "||example.co.uk^",                       // acepta
-  "! comentario",                           // descarta
-  "||example.com/ruta/pixel.gif",           // descarta: ruta
-  "||example.com^$script,third-party",      // descarta: otras opciones
-  "@@||permitido.example.com^",             // descarta: excepción
-  "example.com##.anuncio",                  // descarta: cosmética
-  "||*.example.com^",                       // descarta: comodín
-  "||192.168.1.1^",                         // descarta: IP
-  "/banner/*/img^",                         // descarta: no es de dominio
-];
-
-test("el conversor acepta 4 reglas y descarta 8", () => {
-  const aceptadas = MUESTRA.filter((l) => dominioDeRegla(l) !== null);
-  assert.equal(aceptadas.length, 4);
-  assert.equal(MUESTRA.length - aceptadas.length, 8);
+test("solo cuentan las reglas, no los comentarios ni las líneas vacías", () => {
+  assert.equal(contarReglas("// comentario\ncom\n\n*.ck\n  \n!www.ck\n// fin\n"), 3);
 });
 
-test("convertir ordena y quita duplicados", () => {
-  assert.deepEqual(convertir("||b.com^\n||a.com^\r\n||b.com^$third-party\n"), ["a.com", "b.com"]);
+test("FUENTES.json es lo que sale de los ficheros empaquetados", () => {
+  const guardado = JSON.parse(readFileSync(join(RECURSOS, "FUENTES.json"), "utf8"));
+  const catalogo = JSON.parse(readFileSync(join(RECURSOS, "catalogo.json"), "utf8"));
+  const fecha = guardado.fuentes.find((f) => f.id === "psl").fecha;
+  assert.deepEqual(guardado, fuentes(readFileSync(join(RECURSOS, "sufijos.txt")), catalogo, fecha));
+});
+
+test("no se empaqueta ningún fichero de datos sin declarar", () => {
+  assert.deepEqual(readdirSync(RECURSOS).sort(), ["Ejemplo.ndjson", "FUENTES.json", "apps-conocidas-en.json",
+    "apps-conocidas.json", "catalogo.json", "sufijos.txt"]);
 });

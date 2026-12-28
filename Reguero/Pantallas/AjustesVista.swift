@@ -103,8 +103,8 @@ struct FilaWeb: View {
 /// Textos largos que son listas de claves del catálogo de cadenas.
 enum Textos {
     static let direccionCodigo = "https://github.com/brigghouse/informe-privacidad"
-    /// Los mismos ficheros que lleva la app, sin restricciones: lo pide CC BY-SA 3.0 (sección 4.b).
-    static let direccionListas = direccionCodigo + "/tree/main/Paquetes/Nucleo/Sources/Nucleo/Recursos"
+    /// Los mismos ficheros que lleva la app. MPL 2.0 pide decir dónde está la Public Suffix List (sección 3.2).
+    static let direccionDatos = direccionCodigo + "/tree/main/Paquetes/Nucleo/Sources/Nucleo/Recursos"
     static let direccionApache = "https://www.apache.org/licenses/LICENSE-2.0"
     /// Carpeta `docs/` del repositorio, servida por GitHub Pages. App Review exige que la política
     /// se pueda abrir desde la app (directriz 5.1.1).
@@ -115,7 +115,7 @@ enum Textos {
     static let queNoDice = (1...6).map { "quenodice.\($0)" }
     static let privacidad = (1...5).map { "privacidad.\($0)" }
     static let glosario = [
-        "dominio", "registrable", "rastreo", "senal", "apple", "lista", "catalogo", "web", "ndjson"
+        "dominio", "registrable", "rastreo", "senal", "apple", "catalogo", "web", "ndjson"
     ].map { "glosario." + $0 }
 }
 
@@ -149,10 +149,10 @@ struct FuentesVista: View {
             } header: {
                 Text(L("fuentes.seccion.datos"))
             } footer: {
-                Text(L("fuentes.listas"))
+                Text(L("fuentes.datos"))
             }
             Section {
-                FilaWeb(titulo: L("fuentes.listas.ver"), direccion: Textos.direccionListas, id: "fuentes.listas")
+                FilaWeb(titulo: L("fuentes.datos.ver"), direccion: Textos.direccionDatos, id: "fuentes.datos")
             }
             Section {
                 FilaWeb(titulo: L("fuentes.icono"), direccion: Textos.direccionApache, id: "fuentes.icono")

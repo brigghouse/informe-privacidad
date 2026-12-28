@@ -69,13 +69,11 @@ enum CategoriaEmpresaVista: String, Sendable, CaseIterable {
 /// Una señal sobre un dominio. Nunca es un veredicto: siempre lleva su fuente.
 enum SenalVista: Hashable, Sendable {
     case apple
-    case listaRastreo
-    case listaPublicidad
     case catalogo(empresa: String, servicio: String, categoria: CategoriaEmpresaVista)
 
     var cuentaComoRastreo: Bool {
         switch self {
-        case .apple, .listaRastreo, .listaPublicidad: return true
+        case .apple: return true
         case .catalogo(_, _, let categoria): return categoria.cuentaComoRastreo
         }
     }
@@ -83,8 +81,6 @@ enum SenalVista: Hashable, Sendable {
     var nombre: String {
         switch self {
         case .apple: return L("senal.apple")
-        case .listaRastreo: return L("senal.rastreo")
-        case .listaPublicidad: return L("senal.publicidad")
         case .catalogo: return L("senal.catalogo")
         }
     }
@@ -92,8 +88,6 @@ enum SenalVista: Hashable, Sendable {
     var clave: String {
         switch self {
         case .apple: return "apple"
-        case .listaRastreo: return "rastreo"
-        case .listaPublicidad: return "publicidad"
         case .catalogo: return "catalogo"
         }
     }
@@ -146,7 +140,7 @@ struct DominioVista: Identifiable, Hashable, Sendable {
     let porApp: [UsoDominioVista]
     let contextos: [String]
     let bruto: [ParBruto]
-    /// Para cada señal, los nombres de host que la tienen: una lista puede señalar solo uno de los
+    /// Para cada señal, los nombres de host que la tienen: el catálogo puede señalar solo uno de los
     /// subdominios agrupados, y la ficha tiene que decir cuál.
     var hostsPorSenal: [SenalVista: [String]] = [:]
 
@@ -242,7 +236,6 @@ struct InformeVista: Identifiable, Sendable {
     let apps: [AppVista]
     let dominios: [DominioVista]
     let hallazgos: [HallazgoVista]
-    let versionListas: String
     /// Accesos de cada sensor por día natural.
     let accesosPorDia: [CategoriaVista: [Date: Int]]
 
@@ -310,7 +303,7 @@ struct FuenteDatos: Identifiable, Hashable, Sendable {
     let direccion: String
     /// Texto de atribución que pide la licencia, si lo hay.
     var atribucion = ""
-    /// Dirección del texto de la licencia. CC BY-SA obliga a darla con cada copia.
+    /// Dirección del texto de la licencia.
     var direccionLicencia = ""
 }
 

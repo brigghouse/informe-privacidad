@@ -39,26 +39,20 @@ public struct EntradaCatalogo: Sendable, Codable, Hashable {
 public enum Senal: Hashable, Sendable, Codable {
     /// Apple lo marca en el propio informe (`domainType == 1`).
     case apple
-    /// Está en EasyPrivacy.
-    case listaRastreo
-    /// Está en la lista de servidores de anuncios de EasyList.
-    case listaPublicidad
     /// Está en el catálogo propio.
     case catalogo(empresa: String, servicio: String, categoria: CategoriaEmpresa)
 
     public var cuentaComoRastreo: Bool {
         switch self {
-        case .apple, .listaRastreo, .listaPublicidad: true
+        case .apple: true
         case .catalogo(_, _, let categoria): categoria.cuentaComoRastreo
         }
     }
 
-    /// Identificador de la fuente en `Fuentes`: `apple`, `easyprivacy`, `easylist` o `catalogo`.
+    /// Identificador de la fuente en `Fuentes`: `apple` o `catalogo`.
     public var idFuente: String {
         switch self {
         case .apple: "apple"
-        case .listaRastreo: "easyprivacy"
-        case .listaPublicidad: "easylist"
         case .catalogo: "catalogo"
         }
     }
@@ -67,41 +61,30 @@ public enum Senal: Hashable, Sendable, Codable {
     public var clave: String {
         switch self {
         case .apple: "apple"
-        case .listaRastreo: "listaRastreo"
-        case .listaPublicidad: "listaPublicidad"
         case .catalogo: "catalogo"
         }
     }
 }
 
-/// Dice qué señales tiene un dominio según las listas empaquetadas y el catálogo propio.
+/// Dice qué señales tiene un dominio según la marca de Apple y el catálogo propio.
 public struct Clasificador: Sendable {
-    private let rastreo: Set<String>
-    private let publicidad: Set<String>
     private let catalogo: [String: EntradaCatalogo]
     public let sufijos: SufijosPublicos
 
-    /// Número de dominios en la lista de rastreo, en la de publicidad y de sufijos en el catálogo.
-    public var tamanos: (rastreo: Int, publicidad: Int, catalogo: Int) {
-        (rastreo.count, publicidad.count, catalogo.count)
-    }
+    /// Número de sufijos en el catálogo.
+    public var totalCatalogo: Int { catalogo.count }
 
-    public init(rastreo: Set<String>, publicidad: Set<String>, catalogo: [EntradaCatalogo],
-                sufijos: SufijosPublicos) {
-        self.rastreo = rastreo
-        self.publicidad = publicidad
+    public init(catalogo: [EntradaCatalogo], sufijos: SufijosPublicos) {
         var porSufijo: [String: EntradaCatalogo] = [:]
         for entrada in catalogo { porSufijo[entrada.sufijo.lowercased()] = entrada }
         self.catalogo = porSufijo
         self.sufijos = sufijos
     }
 
-    /// Carga las listas del paquete. Lee unos 100 000 dominios: llámalo fuera del actor principal
-    /// y guarda el resultado.
+    /// Carga el catálogo y los sufijos del paquete. Lee unas 10 000 reglas: llámalo fuera del actor
+    /// principal y guarda el resultado.
     public static func empaquetado() throws -> Clasificador {
         Clasificador(
-            rastreo: lista(try Recursos.texto("rastreo", "txt")),
-            publicidad: lista(try Recursos.texto("publicidad", "txt")),
             catalogo: try catalogoEmpaquetado(),
             sufijos: SufijosPublicos(texto: try Recursos.texto("sufijos", "txt")))
     }
@@ -109,18 +92,6 @@ public struct Clasificador: Sendable {
     /// El catálogo propio completo.
     public static func catalogoEmpaquetado() throws -> [EntradaCatalogo] {
         try Recursos.json([EntradaCatalogo].self, "catalogo")
-    }
-
-    /// Convierte una lista de texto (un dominio por línea, `#` para comentarios) en un conjunto.
-    public static func lista(_ texto: String) -> Set<String> {
-        var conjunto = Set<String>()
-        conjunto.reserveCapacity(texto.utf8.count / 20)
-        for linea in texto.split(whereSeparator: \.isNewline) {
-            if linea.hasPrefix("#") { continue }
-            let dominio = linea.trimmingCharacters(in: .whitespaces)
-            if !dominio.isEmpty { conjunto.insert(dominio) }
-        }
-        return conjunto
     }
 
     /// Minúsculas, sin espacios alrededor y sin el punto final.
@@ -146,7 +117,7 @@ public struct Clasificador: Sendable {
         return sufijos.registrable(normal)
     }
 
-    /// Los nombres que se buscan en las listas: el dominio y cada sufijo suyo hasta el dominio
+    /// Los nombres que se buscan en el catálogo: el dominio y cada sufijo suyo hasta el dominio
     /// registrable, del más largo al más corto. Nunca el sufijo público solo.
     func candidatos(_ normal: String) -> [String] {
         if normal.isEmpty { return [] }
@@ -169,21 +140,14 @@ public struct Clasificador: Sendable {
         return nil
     }
 
-    /// Las señales de un dominio, en orden fijo: Apple, lista de rastreo, lista de publicidad,
-    /// catálogo. Lista vacía = «Sin señales conocidas».
+    /// Las señales de un dominio, en orden fijo: Apple y catálogo. Lista vacía = «Sin señales conocidas».
     /// - Parameter marcadoPorApple: algún registro de ese dominio trae `domainType == 1`.
     public func senales(dominio: String, marcadoPorApple: Bool) -> [Senal] {
-        let candidatos = candidatos(normalizar(dominio))
         var senales: [Senal] = []
         if marcadoPorApple { senales.append(.apple) }
-        if candidatos.contains(where: rastreo.contains) { senales.append(.listaRastreo) }
-        if candidatos.contains(where: publicidad.contains) { senales.append(.listaPublicidad) }
-        for candidato in candidatos {
-            if let entrada = catalogo[candidato] {
-                senales.append(.catalogo(empresa: entrada.empresa, servicio: entrada.servicio,
-                                         categoria: entrada.categoria))
-                break
-            }
+        if let entrada = entradaCatalogo(dominio) {
+            senales.append(.catalogo(empresa: entrada.empresa, servicio: entrada.servicio,
+                                     categoria: entrada.categoria))
         }
         return senales
     }

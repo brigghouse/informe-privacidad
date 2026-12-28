@@ -39,7 +39,7 @@ jobs:
       - name: Pruebas del paquete Nucleo
         run: swift test --package-path Paquetes/Nucleo
 
-      - name: Prueba del conversor de listas
+      - name: Prueba del generador de fuentes
         run: node --test Paquetes/Nucleo/Herramientas/generar-listas.test.mjs
 
       - name: Toda entrada del catálogo lleva fuente, prueba y fecha

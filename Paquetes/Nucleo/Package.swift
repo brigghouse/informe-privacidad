@@ -11,7 +11,7 @@ let package = Package(
         .library(name: "Nucleo", targets: ["Nucleo"])
     ],
     targets: [
-        // Recursos: listas de dominios, sufijos públicos, catálogo, nombres de apps, fuentes y el
+        // Recursos: sufijos públicos, catálogo, nombres de apps, fuentes y el
         // informe de ejemplo. Se copian tal cual; sus licencias están en LICENCIAS-DATOS.md.
         .target(name: "Nucleo", resources: [.copy("Recursos")]),
         .testTarget(name: "NucleoTests", dependencies: ["Nucleo"], resources: [.copy("Fixtures")])

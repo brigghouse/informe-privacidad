@@ -43,8 +43,6 @@ extension SenalVista {
     var simbolo: String {
         switch self {
         case .apple: return "flag.fill"
-        case .listaRastreo: return "list.bullet"
-        case .listaPublicidad: return "megaphone.fill"
         case .catalogo: return "book.closed.fill"
         }
     }

@@ -168,14 +168,15 @@ public enum Exportador {
 
         l.append("## " + t("Qué significa", "What this means"))
         l.append("")
-        l.append(t("Una señal de rastreo indica que Apple, una lista pública o el catálogo de Reguero señalan el dominio. No dice qué datos se enviaron ni que haya nada indebido: puede ser normal según la app.",
-                   "A tracking signal means that Apple, a public list or Reguero's catalogue flags the domain. It does not say what data was sent or that anything is wrong: it can be normal depending on the app."))
+        l.append(t("Una señal de rastreo indica que Apple o el catálogo de Reguero señalan el dominio. No dice qué datos se enviaron ni que haya nada indebido: puede ser normal según la app.",
+                   "A tracking signal means that Apple or Reguero's catalogue flags the domain. It does not say what data was sent or that anything is wrong: it can be normal depending on the app."))
+        l.append("")
+        l.append(t("El catálogo recoge servicios habituales, no todos. Si un dominio no tiene señales, es que no sabemos más de él: no quiere decir nada bueno ni malo.",
+                   "The catalogue covers common services, not all of them. If a domain has no signals, we know nothing more about it: that is neither good nor bad."))
         l.append("")
         l.append(t("Fuentes", "Sources") + " (\(Fuentes.versionListas)): "
                  + Fuentes.todas().filter { $0.id != "psl" }.map { "\($0.nombre) [\($0.licencia)]" }
                     .joined(separator: "; ") + ".")
-        l.append(t("Listas EasyPrivacy y EasyList: © The EasyList authors (https://easylist.to/), CC BY-SA 3.0.",
-                   "EasyPrivacy and EasyList: © The EasyList authors (https://easylist.to/), CC BY-SA 3.0."))
         l.append("")
         return l.joined(separator: "\n")
     }

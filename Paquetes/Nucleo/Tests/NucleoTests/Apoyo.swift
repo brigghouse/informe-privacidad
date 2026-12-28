@@ -25,11 +25,15 @@ enum Apoyo {
         FileManager.default.temporaryDirectory.appendingPathComponent("reguero-pruebas-" + nombre)
     }
 
-    /// Clasificador pequeño y fijo, para pruebas que no dependen de las listas reales.
+    /// Clasificador pequeño y fijo, para pruebas que no dependen del catálogo real.
     static let clasificador = Clasificador(
-        rastreo: ["rastreador.test", "medidor.ejemplo.co.uk"],
-        publicidad: ["anuncios.test"],
         catalogo: [
+            EntradaCatalogo(sufijo: "rastreador.test", empresa: "Rastreador", servicio: "Rastreador",
+                            categoria: .atribucion, fuente: "https://example.com", revisado: "2026-12-25"),
+            EntradaCatalogo(sufijo: "medidor.ejemplo.co.uk", empresa: "Ejemplo", servicio: "Medidor",
+                            categoria: .analitica, fuente: "https://example.com", revisado: "2026-12-25"),
+            EntradaCatalogo(sufijo: "anuncios.test", empresa: "Anuncios", servicio: "Anuncios",
+                            categoria: .publicidad, fuente: "https://example.com", revisado: "2026-12-25"),
             EntradaCatalogo(sufijo: "analitica.test", empresa: "Acme", servicio: "Acme Analytics",
                             categoria: .analitica, fuente: "https://example.com", revisado: "2026-12-25"),
             EntradaCatalogo(sufijo: "nube.test", empresa: "Nube", servicio: "Nube CDN",

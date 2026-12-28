@@ -38,7 +38,7 @@ enum Recursos {
 
 /// De dónde sale cada dato que la app muestra, con su licencia. Para «Fuentes y licencias».
 public struct FuenteDatos: Sendable, Codable, Identifiable, Hashable {
-    /// `apple`, `easyprivacy`, `easylist`, `psl` o `catalogo`.
+    /// `apple`, `psl` o `catalogo`.
     public var id: String
     public var nombre: String
     public var url: String
@@ -62,7 +62,7 @@ public enum Fuentes {
 
     private static let fichero: Fichero? = try? Recursos.json(Fichero.self, "FUENTES")
 
-    /// Fecha en que se generaron las listas de dominios, «AAAA-MM-DD».
+    /// Fecha de la última revisión del catálogo, «AAAA-MM-DD».
     public static var versionListas: String { fichero?.versionListas ?? "" }
 
     public static func todas() -> [FuenteDatos] { fichero?.fuentes ?? [] }

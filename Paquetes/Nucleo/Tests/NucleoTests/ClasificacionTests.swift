@@ -48,12 +48,15 @@ final class ClasificadorTests: XCTestCase {
     func testSenales() {
         XCTAssertEqual(c.senales(dominio: "limpio.test", marcadoPorApple: false), [])
         XCTAssertEqual(c.senales(dominio: "limpio.test", marcadoPorApple: true), [.apple])
-        XCTAssertEqual(c.senales(dominio: "A.B.Rastreador.TEST.", marcadoPorApple: false), [.listaRastreo])
-        XCTAssertEqual(c.senales(dominio: "x.anuncios.test", marcadoPorApple: true), [.apple, .listaPublicidad])
+        XCTAssertEqual(c.senales(dominio: "A.B.Rastreador.TEST.", marcadoPorApple: false),
+                       [.catalogo(empresa: "Rastreador", servicio: "Rastreador", categoria: .atribucion)])
+        XCTAssertEqual(c.senales(dominio: "x.anuncios.test", marcadoPorApple: true),
+                       [.apple, .catalogo(empresa: "Anuncios", servicio: "Anuncios", categoria: .publicidad)])
         XCTAssertEqual(c.senales(dominio: "sdk.analitica.test", marcadoPorApple: false),
                        [.catalogo(empresa: "Acme", servicio: "Acme Analytics", categoria: .analitica)])
-        // Un subdominio listado no marca al dominio padre ni a sus hermanos.
-        XCTAssertEqual(c.senales(dominio: "medidor.ejemplo.co.uk", marcadoPorApple: false), [.listaRastreo])
+        // Un subdominio del catálogo no marca al dominio padre ni a sus hermanos.
+        XCTAssertEqual(c.senales(dominio: "medidor.ejemplo.co.uk", marcadoPorApple: false),
+                       [.catalogo(empresa: "Ejemplo", servicio: "Medidor", categoria: .analitica)])
         XCTAssertEqual(c.senales(dominio: "ejemplo.co.uk", marcadoPorApple: false), [])
         XCTAssertEqual(c.senales(dominio: "otro.ejemplo.co.uk", marcadoPorApple: false), [])
         XCTAssertEqual(c.senales(dominio: "", marcadoPorApple: false), [])
@@ -61,24 +64,16 @@ final class ClasificadorTests: XCTestCase {
 
     func testQueCuentaComoRastreo() {
         XCTAssertTrue(Senal.apple.cuentaComoRastreo)
-        XCTAssertTrue(Senal.listaRastreo.cuentaComoRastreo)
-        XCTAssertTrue(Senal.listaPublicidad.cuentaComoRastreo)
         let rastrean: Set<CategoriaEmpresa> = [.analitica, .publicidad, .atribucion]
         for categoria in CategoriaEmpresa.allCases {
             XCTAssertEqual(Senal.catalogo(empresa: "e", servicio: "s", categoria: categoria).cuentaComoRastreo,
                            rastrean.contains(categoria), categoria.rawValue)
         }
-        XCTAssertEqual([Senal.apple, .listaRastreo, .listaPublicidad,
-                        .catalogo(empresa: "", servicio: "", categoria: .otros)].map(\.idFuente),
-                       ["apple", "easyprivacy", "easylist", "catalogo"])
+        XCTAssertEqual([Senal.apple, .catalogo(empresa: "", servicio: "", categoria: .otros)].map(\.idFuente),
+                       ["apple", "catalogo"])
     }
 
-    func testListaDeTexto() {
-        let lista = Clasificador.lista("# comentario\r\nuno.test\r\n\n  dos.test  \n# otro\ntres.test")
-        XCTAssertEqual(lista, ["uno.test", "dos.test", "tres.test"])
-    }
-
-    /// 20 dominios conocidos dan la señal esperada con las listas y el catálogo reales.
+    /// 20 dominios conocidos dan la señal esperada con el catálogo real.
     func testVeinteDominiosConocidos() throws {
         let r = try real
         func tipos(_ dominio: String) -> [String] { r.senales(dominio: dominio, marcadoPorApple: false).map(\.clave) }
@@ -105,14 +100,12 @@ final class ClasificadorTests: XCTestCase {
         XCTAssertEqual(categoria("cdp.cloud.unity3d.com"), .otros)
         XCTAssertNil(categoria("www.example.com"))
 
-        XCTAssertEqual(tipos("api.mixpanel.com"), ["listaRastreo", "catalogo"])
-        XCTAssertEqual(tipos("sb.scorecardresearch.com"), ["listaRastreo", "catalogo"])
-        XCTAssertEqual(tipos("c.amazon-adsystem.com"), ["listaPublicidad", "catalogo"])
-        XCTAssertEqual(tipos("ib.adnxs.com"), ["listaPublicidad", "catalogo"])
-        XCTAssertEqual(tipos("app-measurement.com"), ["catalogo"],
-                       "EasyPrivacy no lo trae como dominio: por eso existe el catálogo")
+        for rastreador in ["api.mixpanel.com", "sb.scorecardresearch.com", "c.amazon-adsystem.com", "ib.adnxs.com"] {
+            XCTAssertEqual(categoria(rastreador)?.cuentaComoRastreo, true, rastreador)
+            XCTAssertEqual(tipos(rastreador), ["catalogo"])
+        }
         XCTAssertEqual(tipos("gateway.icloud.com"), ["catalogo"])
-        XCTAssertEqual(tipos("www.example.com"), [])
+        XCTAssertEqual(tipos("www.example.com"), [], "lo que no está en el catálogo se queda sin señales")
     }
 
     func testCatalogo() throws {
@@ -137,29 +130,16 @@ final class ClasificadorTests: XCTestCase {
         }
     }
 
-    func testListasYFuentesEmpaquetadas() throws {
-        let t = try real.tamanos
-        XCTAssertGreaterThan(t.rastreo, 30_000)
-        XCTAssertGreaterThan(t.publicidad, 30_000)
+    func testFuentesEmpaquetadas() throws {
         XCTAssertNotNil(Fuentes.versionListas.range(of: #"^\d{4}-\d{2}-\d{2}$"#, options: .regularExpression))
         let fuentes = Fuentes.todas()
-        XCTAssertEqual(fuentes.map(\.id), ["apple", "easyprivacy", "easylist", "psl", "catalogo"])
-        for id in ["easyprivacy", "easylist"] {
-            let f = try XCTUnwrap(Fuentes.fuente(id))
-            XCTAssertEqual(f.licencia, "CC BY-SA 3.0")
-            XCTAssertTrue(f.atribucion.contains("The EasyList authors"), "la licencia exige atribución")
-            XCTAssertEqual(f.sha256?.count, 64)
-        }
-        XCTAssertEqual(Fuentes.fuente("easyprivacy")?.entradas, t.rastreo)
-        XCTAssertEqual(Fuentes.fuente("easylist")?.entradas, t.publicidad)
-        XCTAssertEqual(Fuentes.fuente("catalogo")?.entradas, t.catalogo)
+        XCTAssertEqual(fuentes.map(\.id), ["apple", "psl", "catalogo"])
+        XCTAssertFalse(fuentes.contains { $0.licencia.contains("BY-SA") }, "ninguna fuente obliga a compartir igual")
+        XCTAssertEqual(Fuentes.fuente("catalogo")?.entradas, try real.totalCatalogo)
+        XCTAssertEqual(Fuentes.fuente("catalogo")?.fecha, Fuentes.versionListas)
         XCTAssertEqual(Fuentes.fuente("psl")?.licencia, "MPL-2.0")
-        // La atribución viaja también dentro de cada fichero.
-        for nombre in ["rastreo", "publicidad"] {
-            let cabecera = try Recursos.texto(nombre, "txt").prefix(600)
-            XCTAssertTrue(cabecera.contains("The EasyList authors"))
-            XCTAssertTrue(cabecera.contains("creativecommons.org/licenses/by-sa/3.0"))
-        }
+        XCTAssertEqual(Fuentes.fuente("psl")?.sha256?.count, 64)
+        // El aviso de licencia viaja también dentro del fichero.
         XCTAssertTrue(try Recursos.texto("sufijos", "txt").hasPrefix("// This Source Code Form is subject to the terms of the Mozilla Public"))
     }
 

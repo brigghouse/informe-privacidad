@@ -4,8 +4,8 @@
 // debe cambiar nada. Node 22, sin dependencias.
 //
 // Todo es inventado: 14 apps ficticias `com.example.*`, una semana del 2 al 8 de noviembre de
-// 2026 en hora de Madrid (UTC+1). Los dominios de terceros son reales para que casen con las
-// listas y el catálogo; los propios de cada app usan example.com, example.net y example.org.
+// 2026 en hora de Madrid (UTC+1). Los dominios de terceros son reales para que casen con el
+// catálogo; los propios de cada app usan example.com, example.net y example.org.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

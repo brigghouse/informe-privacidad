@@ -43,7 +43,8 @@ final class MotorNucleoTests: XCTestCase {
         XCTAssertEqual(medida.dominiosRastreo, 1)
         let grupo = try XCTUnwrap(informe.dominio("google.com"))
         XCTAssertTrue(grupo.esRastreo)
-        XCTAssertEqual(grupo.hostsPorSenal[.listaRastreo], ["analytics.google.com"])
+        let senal = try XCTUnwrap(grupo.senales.first { $0.cuentaComoRastreo })
+        XCTAssertEqual(grupo.hostsPorSenal[senal], ["analytics.google.com"])
         XCTAssertTrue(grupo.bruto.isEmpty, "el fichero no trae domainType")
     }
 

@@ -1078,13 +1078,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unknown owner"
+            "value" : "We don’t know whose it is"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dueño desconocido"
+            "value" : "No sabemos de quién es"
           }
         }
       }
@@ -2336,13 +2336,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Unknown"
+            "value" : "We don’t know"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Desconocida"
+            "value" : "No lo sabemos"
           }
         }
       }
@@ -2489,13 +2489,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "That does not mean it is harmless, only that none of our sources names it."
+            "value" : "Apple does not flag it in your report and it is not in our catalog, which only covers common services. This happens with many domains, including an app’s own. It is neither good nor bad."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No quiere decir que sea inofensivo, solo que ninguna de nuestras fuentes lo nombra."
+            "value" : "Apple no lo señala en tu informe y no está en nuestro catálogo, que solo recoge servicios habituales. Pasa con muchos dominios, también con los propios de cada app. No quiere decir nada bueno ni malo."
           }
         }
       }
@@ -2585,6 +2585,40 @@
         }
       }
     },
+    "fuentes.datos" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We write the catalog ourselves. The Public Suffix List, by Mozilla and its contributors, is unmodified and under MPL 2.0: Reguero uses it to group subdomains. Both files are in the repository."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El catálogo lo escribimos nosotros. La Public Suffix List, de Mozilla y sus colaboradores, va sin modificar y con licencia MPL 2.0: sirve para agrupar los subdominios. Los dos ficheros están en el repositorio."
+          }
+        }
+      }
+    },
+    "fuentes.datos.ver" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See the data files"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver los ficheros de datos"
+          }
+        }
+      }
+    },
     "fuentes.entradas.otros" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2666,40 +2700,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Licencia: %@"
-          }
-        }
-      }
-    },
-    "fuentes.listas" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "The EasyPrivacy and EasyList lists inside Reguero are modified versions, distributed under CC BY-SA 3.0 with no warranty. You may copy, change and redistribute them under that license: the App Store terms do not take that away. Their authors do not endorse Reguero. The same files, and the Public Suffix List, are in the repository."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las listas de EasyPrivacy y EasyList que lleva Reguero son versiones modificadas y se distribuyen bajo CC BY-SA 3.0, sin garantías. Puedes copiarlas, cambiarlas y redistribuirlas con esa licencia: las condiciones de la App Store no te lo quitan. Sus autores no avalan Reguero. Los mismos ficheros, y la Public Suffix List, están en el repositorio."
-          }
-        }
-      }
-    },
-    "fuentes.listas.ver" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "See the list files"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ver los ficheros de las listas"
           }
         }
       }
@@ -2795,13 +2795,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Our own list of companies and services common in apps. We checked each entry against the company’s own site, its official SDK or the domain registry, and it carries its date. It may still contain errors or fall behind. If you spot one, write to us from Support."
+            "value" : "Our own list of companies and services common in apps. It does not cover them all: when a domain is missing, we say we don’t know whose it is. We checked each entry against the company’s own site, its official SDK or the domain registry, and it carries its date. It may still contain errors or fall behind. If you spot one, write to us from Support."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lista propia de empresas y servicios habituales en apps. Cada entrada se comprobó en la web de la empresa, en su SDK oficial o en el registro del dominio, y lleva su fecha. Aun así puede tener errores o quedarse atrás. Si ves uno, escríbenos desde Soporte."
+            "value" : "Lista propia de empresas y servicios habituales en apps. No están todos: si falta un dominio, decimos que no sabemos de quién es. Cada entrada se comprobó en la web de la empresa, en su SDK oficial o en el registro del dominio, y lleva su fecha. Aun así puede tener errores o quedarse atrás. Si ves uno, escríbenos desde Soporte."
           }
         }
       }
@@ -2853,40 +2853,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dominio"
-          }
-        }
-      }
-    },
-    "glosario.lista.texto" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Public lists (EasyPrivacy and EasyList) kept by volunteers for blockers. They were made for websites, so they do not cover everything."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Listas públicas (EasyPrivacy y EasyList) que mantienen voluntarios para bloqueadores. Se pensaron para webs, así que no lo cubren todo."
-          }
-        }
-      }
-    },
-    "glosario.lista.titulo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tracking or ad list"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lista de rastreo o de publicidad"
           }
         }
       }
@@ -3594,13 +3560,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "That does not mean they are harmless, only that no source names their domains."
+            "value" : "That does not mean they are harmless: our catalog does not cover every domain."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No quiere decir que sean inofensivas, solo que ninguna fuente nombra sus dominios."
+            "value" : "No quiere decir que sean inofensivas: nuestro catálogo no cubre todos los dominios."
           }
         }
       }
@@ -4308,13 +4274,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“No known signals” means none of our sources names it. It is not a guarantee."
+            "value" : "“No known signals” means that Apple does not flag it and it is not in our catalog, which does not cover everything. It is not a guarantee, and it is no reason to worry either."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "«Sin señales conocidas» quiere decir que ninguna de nuestras fuentes lo nombra. No es una garantía."
+            "value" : "«Sin señales conocidas» quiere decir que Apple no lo señala y que no está en nuestro catálogo, que no lo cubre todo. No es una garantía, pero tampoco un motivo de alarma."
           }
         }
       }
@@ -4774,74 +4740,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Sin señales conocidas"
-          }
-        }
-      }
-    },
-    "senal.publicidad" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ad list"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lista de publicidad"
-          }
-        }
-      }
-    },
-    "senal.publicidad.fuente" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EasyList, list dated %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EasyList, lista del %@"
-          }
-        }
-      }
-    },
-    "senal.rastreo" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tracking list"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lista de rastreo"
-          }
-        }
-      }
-    },
-    "senal.rastreo.fuente" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EasyPrivacy, list dated %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EasyPrivacy, lista del %@"
           }
         }
       }

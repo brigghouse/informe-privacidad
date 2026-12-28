@@ -176,7 +176,7 @@ actor MotorNucleo: MotorInformes {
 
     // MARK: Análisis
 
-    /// Las listas (unos 100.000 dominios) se leen la primera vez que hacen falta.
+    /// El catálogo y los sufijos públicos se leen la primera vez que hacen falta.
     private func clasificadorListo() throws -> Clasificador {
         if let clasificador { return clasificador }
         let nuevo = try Clasificador.empaquetado()
@@ -240,8 +240,6 @@ actor MotorNucleo: MotorInformes {
     private static func senal(_ senal: Senal) -> SenalVista {
         switch senal {
         case .apple: return .apple
-        case .listaRastreo: return .listaRastreo
-        case .listaPublicidad: return .listaPublicidad
         case .catalogo(let empresa, let servicio, let categoria):
             return .catalogo(
                 empresa: empresa, servicio: nombreDeServicio(servicio),
@@ -380,14 +378,12 @@ actor MotorNucleo: MotorInformes {
             esEjemplo: informe.esEjemplo, desde: informe.desde, hasta: informe.hasta,
             lineasIlegibles: informe.lectura.lineasIlegibles + informe.lectura.registrosNoReconocidos,
             apps: apps, dominios: dominios, hallazgos: hallazgos,
-            // Las señales salen de las listas de esta versión, no de las del día en que se importó.
-            versionListas: Fuentes.versionListas,
             accesosPorDia: InformeVista.contarPorDia(apps)
         )
     }
 
     private static func ordenadas(_ senales: [SenalVista]) -> [SenalVista] {
-        let orden = ["apple", "rastreo", "publicidad", "catalogo"]
+        let orden = ["apple", "catalogo"]
         return orden.flatMap { clave in senales.filter { $0.clave == clave } }
     }
 }

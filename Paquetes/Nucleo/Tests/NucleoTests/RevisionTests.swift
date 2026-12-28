@@ -68,9 +68,9 @@ final class RevisionTests: XCTestCase {
         XCTAssertTrue(Comparador.comparar(actual: ahora, anterior: antes).sinCambios)
     }
 
-    /// Las señales se recalculan con las listas de la versión instalada, no con las del día en que
-    /// se importó: la fecha exportada tiene que ser la de esas listas.
-    func testElResumenCitaLaFechaDeLasListasQueUsa() {
+    /// Las señales se recalculan con el catálogo de la versión instalada, no con el del día en
+    /// que se importó: la fecha exportada tiene que ser la de ese catálogo.
+    func testElResumenCitaLaFechaDelCatalogoQueUsa() {
         let a = Apoyo.analisis(red: [Apoyo.red("a", "x.rastreador.test")])   // versionListas: "prueba"
         let md = Exportador.markdown(a, idioma: .es, calendario: Apoyo.calendario())
         XCTAssertTrue(md.contains("Fuentes (\(Fuentes.versionListas))"))

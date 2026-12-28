@@ -17,11 +17,11 @@ final class AnalisisDelEjemploTests: XCTestCase {
         XCTAssertEqual(a.informe.lectura.lineasIlegibles, 0)
         XCTAssertEqual(a.informe.lectura.registrosNoReconocidos, 0)
         // 14 apps; 300 sesiones normales + la de 45 min + la de madrugada; 66 dominios distintos.
-        // Rastreo: los 19 dominios de terceros que no son infraestructura, mapas, pagos ni Apple.
-        XCTAssertEqual(a.totales, Totales(apps: 14, accesos: 302, dominios: 66, dominiosRastreo: 19,
-                                          registrables: 27, registrablesRastreo: 17))
+        // Rastreo: los 17 dominios que marca Apple o que el catálogo da como analítica, publicidad o atribución.
+        XCTAssertEqual(a.totales, Totales(apps: 14, accesos: 302, dominios: 66, dominiosRastreo: 17,
+                                          registrables: 27, registrablesRastreo: 15))
         XCTAssertEqual(a.grupos().count, 27, "los totales agrupados coinciden con grupos()")
-        XCTAssertEqual(a.grupos().filter(\.esRastreo).count, 17)
+        XCTAssertEqual(a.grupos().filter(\.esRastreo).count, 15)
         XCTAssertEqual(a.dominios.reduce(0) { $0 + $1.vecesTotales }, 18_916, "suma de hits del fichero")
         XCTAssertEqual(a.dominios.reduce(0) { $0 + $1.porApp.count }, 88, "pares app–dominio")
         XCTAssertEqual(a.dias.count, 7)
@@ -33,9 +33,9 @@ final class AnalisisDelEjemploTests: XCTestCase {
         let a = try a
         // id: (dominios de rastreo, dominios, sesiones)
         let tabla: [String: (Int, Int, Int)] = [
-            "linterna": (9, 11, 17), "noticias": (6, 9, 2), "juego": (5, 9, 1), "compras": (4, 8, 7),
-            "navegador": (4, 10, 0), "tiempo": (3, 6, 80), "deporte": (3, 6, 30), "musica": (2, 6, 20),
-            "videollamadas": (1, 4, 15), "mensajes": (0, 4, 50), "fotos": (0, 4, 40), "mapas": (0, 5, 40),
+            "linterna": (9, 11, 17), "noticias": (5, 9, 2), "juego": (5, 9, 1), "compras": (4, 8, 7),
+            "navegador": (3, 10, 0), "tiempo": (3, 6, 80), "deporte": (3, 6, 30), "musica": (2, 6, 20),
+            "videollamadas": (0, 4, 15), "mensajes": (0, 4, 50), "fotos": (0, 4, 40), "mapas": (0, 5, 40),
             "banco": (0, 4, 0), "notas": (0, 2, 0)
         ]
         XCTAssertEqual(a.apps.count, tabla.count)
@@ -47,7 +47,7 @@ final class AnalisisDelEjemploTests: XCTestCase {
         }
         XCTAssertEqual(a.apps.first?.id, "com.example.linterna", "la primera es la de más rastreo")
         XCTAssertEqual(a.apps.first?.nombre, "Linterna")
-        XCTAssertEqual(a.apps.prefix(5).map(\.id), ["linterna", "noticias", "juego", "compras", "navegador"].map { "com.example." + $0 })
+        XCTAssertEqual(a.apps.prefix(5).map(\.id), ["linterna", "noticias", "juego", "compras", "deporte"].map { "com.example." + $0 })
         let linterna = try XCTUnwrap(a.app("com.example.linterna"))
         XCTAssertEqual(linterna.reguero.count, 11)
         XCTAssertEqual(linterna.reguero.filter(\.esRastreo).count, 9)
@@ -134,8 +134,8 @@ final class AnalisisDelEjemploTests: XCTestCase {
         XCTAssertEqual(h[3].valor, 45 * 60)
         XCTAssertEqual(h[4].valor, 6)
         XCTAssertEqual(h[4].detalle.first, "app-measurement.com")
-        XCTAssertEqual(h[5].valor, 5)
-        XCTAssertEqual(h[5].detalle, ["banco", "fotos", "mapas", "mensajes", "notas"].map { "com.example." + $0 })
+        XCTAssertEqual(h[5].valor, 6)
+        XCTAssertEqual(h[5].detalle, ["banco", "fotos", "mapas", "mensajes", "notas", "videollamadas"].map { "com.example." + $0 })
         XCTAssertEqual(Set(h.map(\.id)).count, h.count)
     }
 

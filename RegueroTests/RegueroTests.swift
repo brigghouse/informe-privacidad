@@ -18,7 +18,7 @@ final class RegueroTests: XCTestCase {
             .camara, .contactos, .ubicacion, .multimedia, .microfono, .fotos, .grabacionPantalla, .otra("x")
         ]
         let senales: [SenalVista] = [
-            .apple, .listaRastreo, .listaPublicidad, .catalogo(empresa: "", servicio: "", categoria: .otros)
+            .apple, .catalogo(empresa: "", servicio: "", categoria: .otros)
         ]
         let sueltos = [
             "network", "lock.iphone", "globe", "app.dashed", "tray.full", "ellipsis", "moon.fill",

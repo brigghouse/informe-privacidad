@@ -95,7 +95,7 @@ struct FichaDominioVista: View {
                     .accessibilityIdentifier("dominio.senal.ninguna")
             }
             ForEach(dominio.senales, id: \.self) { senal in
-                FilaSenal(senal: senal, versionListas: informe.versionListas, soloHosts: soloHosts(senal, dominio))
+                FilaSenal(senal: senal, soloHosts: soloHosts(senal, dominio))
             }
         }
         .headerProminence(.increased)
@@ -131,18 +131,15 @@ struct FichaDominioVista: View {
     }
 }
 
-/// Una señal con su fuente y la fecha de la lista.
+/// Una señal con su fuente.
 struct FilaSenal: View {
     let senal: SenalVista
-    let versionListas: String
     /// Hosts que tienen esta señal, si no son todos los del grupo.
     var soloHosts: [String] = []
 
     private var fuente: String {
         switch senal {
         case .apple: return L("senal.apple.fuente")
-        case .listaRastreo: return L("senal.rastreo.fuente", versionListas)
-        case .listaPublicidad: return L("senal.publicidad.fuente", versionListas)
         case .catalogo(_, let servicio, let categoria):
             return L("senal.catalogo.fuente", servicio.isEmpty ? categoria.nombre : servicio + ", " + categoria.nombre)
         }
