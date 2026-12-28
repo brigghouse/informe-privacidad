@@ -4,7 +4,10 @@ abre -reiniciar
 toca inicio.importar
 ve App_Privacy_Report = Explorar, En mi iPhone
 pausa 2
+captura antes de elegir
 toca App_Privacy_Report
+pausa 1
+captura recien elegido
 espera resumen.sensor.ubicacion
 captura informe importado
 fichero informe-raro
