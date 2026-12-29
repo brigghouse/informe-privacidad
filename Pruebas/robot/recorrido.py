@@ -33,17 +33,24 @@ def recorre(s, lineas, idioma, escenas=None):
 def _haz(s, orden, todo, a, b, idioma, escenas):
     def encuentra(x, seg=15):
         n = s.espera(x, seg / 3)
+        rastro = []      # qué se veía en cada parada: sin esto, un «no aparece» no dice si falla la app o la lectura
         cerraria = de_ios(s.nodos())      # en una hoja de iOS, tirar hacia abajo la cierra
-        for arriba, abajo in ((.7, .4),) if cerraria else ((.7, .4), (.3, .65)):      # baja hasta el final y luego sube
+        for arriba, abajo in ((.65, .42),) if cerraria else ((.65, .42), (.35, .58)):      # baja hasta el final y luego sube
             quieta, antes = 0, s.huella()
-            for _ in range(30):
+            for _ in range(45):
                 if n: break
                 s.desliza(.5, arriba, .5, abajo); s.quieto(2); n = s.busca(x)
                 if not n and getattr(s, "ciegas", 0): time.sleep(3 * LENTO); n = s.busca(x)      # no se ha leído: mirar otra vez antes de seguir bajando
+                if not n:
+                    vistos = [f"{v.nombre[:28]}@{v.y:.0f}" for v in s.nodos() if v.nombre and s.visible(v) and v.y > 20]
+                    rastro.append(("↓" if arriba > abajo else "↑") + " · ".join(vistos) if vistos else "(sin lectura)")
                 ahora = s.huella()
                 quieta = quieta + 1 if ahora == antes else 0; antes = ahora
                 if quieta == 3: break      # el final de la lista
-        if not n: raise RuntimeError(f"no aparece «{x}»")
+            if not n: s.foto(f"tope-{'abajo' if arriba > abajo else 'arriba'}-{x}")
+        if not n:
+            print(f"   rastro de «{x}»:", *rastro, sep="\n     ", flush=True)
+            raise RuntimeError(f"no aparece «{x}»")
         for _ in range(3):      # detrás de la barra de abajo: se sube un poco, como haría cualquiera
             if not tapado(s, n, s.nodos()): break
             s.desliza(.5, .6, .5, .42); s.quieto(2); n = s.busca(x) or n
