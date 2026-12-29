@@ -94,6 +94,7 @@ class Sim:
 
     def visible(self, n):
         cx, cy = n.centro
+        if n.h > self.alto / 3: cy = min(max(cy, 0), self.alto) if min(n.y + n.h, self.alto) - max(n.y, 0) > 90 else cy      # un texto alto: basta con ver un trozo
         return n.w > 0 and n.h > 0 and 0 <= cx <= self.ancho and 0 <= cy <= self.alto
 
     def busca(self, que, nodos=None):

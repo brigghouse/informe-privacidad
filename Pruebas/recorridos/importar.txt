@@ -1,4 +1,6 @@
 # Un informe con el formato de Apple, desde Archivos. Y tres que no valen.
+# El fichero se elige con letra normal: el selector es de Apple y con la máxima el robot no acierta. Lo nuestro se mira con la máxima.
+letra large
 fichero App_Privacy_Report_v4_2026-12-26T10_00_00
 abre -reiniciar
 toca inicio.importar
@@ -10,6 +12,10 @@ pausa 1
 captura recien elegido
 espera resumen.sensor.ubicacion
 captura informe importado
+letra accessibility-extra-extra-extra-large
+espera resumen.sensor.ubicacion
+captura informe letra maxima
+letra large
 fichero informe-raro
 fichero informe-vacio
 fichero informe-cortado
@@ -20,3 +26,7 @@ pausa 2
 toca informe-vacio
 espera importando.otro
 captura informe vacio
+letra accessibility-extra-extra-extra-large
+espera importando.otro
+espera importando.guia
+captura informe vacio letra maxima
