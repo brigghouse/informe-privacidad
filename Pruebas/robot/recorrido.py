@@ -34,11 +34,13 @@ def _haz(s, orden, todo, a, b, idioma, escenas):
     def encuentra(x, seg=15):
         n = s.espera(x, seg / 3)
         cerraria = de_ios(s.nodos())      # en una hoja de iOS, tirar hacia abajo la cierra
-        for arriba, abajo in ((.7, .3),) if cerraria else ((.7, .3), (.3, .75)):      # baja hasta el final y luego sube
+        for arriba, abajo in ((.7, .4),) if cerraria else ((.7, .4), (.3, .65)):      # baja hasta el final y luego sube
             quieta, antes = 0, s.huella()
             for _ in range(30):
                 if n: break
-                s.desliza(.5, arriba, .5, abajo); s.quieto(2); n = s.busca(x); ahora = s.huella()
+                s.desliza(.5, arriba, .5, abajo); s.quieto(2); n = s.busca(x)
+                if not n and getattr(s, "ciegas", 0): time.sleep(3 * LENTO); n = s.busca(x)      # no se ha leído: mirar otra vez antes de seguir bajando
+                ahora = s.huella()
                 quieta = quieta + 1 if ahora == antes else 0; antes = ahora
                 if quieta == 3: break      # el final de la lista
         if not n: raise RuntimeError(f"no aparece «{x}»")
