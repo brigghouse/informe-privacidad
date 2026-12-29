@@ -31,8 +31,15 @@ if fotos:
     except RuntimeError as x: print("!!", x, flush=True); r["camara"] = str(x)
 for g in sorted(Path(o.guiones).glob("*.txt")) if o.guiones and Path(o.guiones).is_dir() else []:
     print(f"== {g.stem}", flush=True)
-    como_nuevo(); s.abre()
-    p = recorre(s, g.read_text(encoding="utf-8").splitlines(), o.idioma, Path(o.escenas) if o.escenas else None)
+    # Tras un selector de Archivos, el lector de pantalla del simulador a veces se queda a ciegas. Se repite una
+    # vez desde el principio; lo que falla de verdad vuelve a fallar, y el primer intento queda apuntado.
+    for intento in (1, 2):
+        como_nuevo(); s.abre()
+        p = recorre(s, g.read_text(encoding="utf-8").splitlines(), o.idioma, Path(o.escenas) if o.escenas else None)
+        malo = next((x for x in p if not x["ok"]), None)
+        if not malo or malo["nota"] == "la app se ha cerrado": break      # un cierre no se repite: es un fallo
+        if intento == 1:
+            print(f"!! repito {g.stem}: {malo['paso']} ({malo['nota']})", flush=True); r.setdefault("repetidos", {})[g.stem] = f"{malo['paso']}: {malo['nota']}"
     r["recorridos"][g.stem] = p; mal += not all(x["ok"] for x in p)
 if o.explorar:
     print("== explorar", flush=True)

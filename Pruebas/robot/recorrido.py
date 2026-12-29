@@ -21,6 +21,7 @@ def recorre(s, lineas, idioma, escenas=None):
             if not s.viva() and orden not in ("permiso", "escena"): ok, nota = False, "la app se ha cerrado"
         except Exception as e:
             ok, nota = False, str(e)[:300]
+            if getattr(s, "ciegas", 0): nota += " [pantalla ilegible: fallo del lector, no de la app]"
         foto = s.foto(("mal-" if not ok else "") + linea) if (not ok or orden == "captura") else None
         pasos.append({"paso": linea, "ok": ok, "nota": nota, "seg": round(time.time() - t, 1), "foto": foto})
         print(("bien " if ok else "MAL  ") + linea + (f"   ({nota})" if nota else ""), flush=True)
@@ -61,6 +62,9 @@ def _haz(s, orden, todo, a, b, idioma, escenas):
         for paso in ([""] + [x.strip() for x in b.split(",")]) * 3:
             if paso and (n := s.espera(paso, 4)): s.toca(n); s.quieto(4)
             if s.espera(a, 4): return
+        for _ in range(8):      # la lista de Archivos es larga con letra grande
+            s.desliza(.5, .75, .5, .5); s.quieto(3)
+            if s.busca(a): return
         raise RuntimeError(f"no llego a «{a}»")
     elif orden == "espera":
         if not s.espera(todo, 25): encuentra(todo)      # puede estar más abajo
