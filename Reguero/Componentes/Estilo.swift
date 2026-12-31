@@ -49,6 +49,19 @@ struct RotuloBoton: View {
     }
 }
 
+/// Texto de un botón sin fondo. El alto va dentro: puesto por fuera del botón solo reserva hueco y no responde al dedo.
+struct RotuloEnlace: View {
+    let titulo: String
+
+    init(_ titulo: String) { self.titulo = titulo }
+
+    var body: some View {
+        Text(titulo)
+            .frame(minWidth: 44, minHeight: 44)
+            .contentShape(.rect)
+    }
+}
+
 /// Símbolo a la izquierda y texto a la derecha. Con letra de accesibilidad, el símbolo va encima:
 /// al lado dejaría el texto en una columna de dos palabras.
 struct FilaSimbolo<Contenido: View>: View {

@@ -36,8 +36,7 @@ struct ImportandoVista: View {
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .monospacedDigit()
-            Button(L("comun.cancelar")) { almacen.cancelarImportacion() }
-                .frame(minHeight: 44)
+            Button { almacen.cancelarImportacion() } label: { RotuloEnlace(L("comun.cancelar")) }
                 .accessibilityIdentifier("importando.cancelar")
         }
         .padding(32)
@@ -63,8 +62,7 @@ struct ImportandoVista: View {
             Button { eligiendo = true } label: { RotuloBoton(L("importando.otro"), sobreTinte: true) }
                 .botonPrincipal()
                 .accessibilityIdentifier("importando.otro")
-            Button(L("inicio.guia")) { enGuia = true }
-                .frame(minHeight: 44)
+            Button { enGuia = true } label: { RotuloEnlace(L("inicio.guia")) }
                 .accessibilityIdentifier("importando.guia")
         }
         .toolbar {

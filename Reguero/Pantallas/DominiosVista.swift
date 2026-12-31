@@ -56,7 +56,7 @@ struct DominiosVista: View {
                     ContentUnavailableView {
                         Label(L("dominios.vacio.titulo"), systemImage: "globe")
                     } actions: {
-                        Button(L("dominios.vacio.todos")) { filtro = .todos }
+                        Button { filtro = .todos } label: { RotuloEnlace(L("dominios.vacio.todos")) }
                     }
                 } else {
                     ContentUnavailableView.search(text: busqueda)
